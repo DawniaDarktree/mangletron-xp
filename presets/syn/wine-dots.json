@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "wine-dots",
+ "name": "Wine Dots",
+ "description": "Colours cluster into wine, green and white dots; the figure is a shadow in the noise.",
+ "look": "shattered",
+ "console": "syn",
+ "suits": [
+  "syn-cart"
+ ],
+ "made_on": {
+  "name": "round1-syn.gba",
+  "sha1": "19d69aceb55b2ce8b243cf6f5c93fcab60bb0e8f",
+  "size": 124416,
+  "path": "roms/starters/round1-syn.gba"
+ },
+ "recipe": {
+  "seed": 1253239405,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "palette",
+    "engine": "cluster",
+    "mode": "random",
+    "start": 8448,
+    "end": 8960,
+    "step": 1,
+    "intensity": 64,
+    "radius": "burst",
+    "seed": 663781408,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "6d746be48f0786950a8adc7ac3a3259d6e0e6970",
+ "static_sha1": "91b46fe8c83390e27d1090379a3efc3a07b446be",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 24.82,
+  "colours": 142.0,
+  "edge": 31.8,
+  "motion": 11.56,
+  "score": 1.0,
+  "related": 0.811
+ },
+ "source": "cluster/palette:2100-2300 x64",
+ "why": "Hunted on the round-1 syn cart, picked by eye."
+}

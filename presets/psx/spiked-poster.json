@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "spiked-poster",
+ "name": "Spiked Poster",
+ "description": "Draw order scrambled hard: spikes of the picture shoot out of the poster.",
+ "look": "shattered",
+ "console": "psx",
+ "suits": [
+  "psx-cart"
+ ],
+ "made_on": {
+  "name": "round1-psx.exe",
+  "sha1": "89fc847dd986486c24e3bf117bc67c7373d1aad2",
+  "size": 464896,
+  "path": "roms/starters/round1-psx.exe"
+ },
+ "recipe": {
+  "seed": 2004331705,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "order",
+    "engine": "swap",
+    "mode": "random",
+    "start": 53392,
+    "end": 330352,
+    "step": 1,
+    "intensity": 16384,
+    "radius": "spread",
+    "seed": 1180490766,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "11acc0b2438d96ce9f0060db6e8967d4f65fb586",
+ "static_sha1": "f469ec02a8ffe28855158440810e83fce085e1b9",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 30.86,
+  "colours": 566.8,
+  "edge": 6.72,
+  "motion": 25.38,
+  "score": 0.8177,
+  "related": 0.681
+ },
+ "source": "swap/order:D090-50A70 x16384",
+ "why": "Hunted on the round-1 psx cart, picked by eye."
+}

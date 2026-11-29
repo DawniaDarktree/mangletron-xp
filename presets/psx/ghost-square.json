@@ -1,0 +1,99 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "ghost-square",
+ "name": "Ghost Square",
+ "description": "Draw order, texture and a live RAM write together: the picture dissolves into a ghost of a square.",
+ "look": "shattered",
+ "console": "psx",
+ "suits": [
+  "psx-cart"
+ ],
+ "made_on": {
+  "name": "round1-psx.exe",
+  "sha1": "89fc847dd986486c24e3bf117bc67c7373d1aad2",
+  "size": 464896,
+  "path": "roms/starters/round1-psx.exe"
+ },
+ "recipe": {
+  "seed": 3180972072,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "order",
+    "engine": "swap",
+    "mode": "random",
+    "start": 53392,
+    "end": 330352,
+    "step": 1,
+    "intensity": 8192,
+    "radius": "spread",
+    "seed": 1180490766,
+    "length": 16
+   },
+   {
+    "zone_name": "texture",
+    "engine": "freeze",
+    "mode": "random",
+    "start": 332852,
+    "end": 463924,
+    "step": 1,
+    "intensity": 4096,
+    "radius": "spread",
+    "seed": 1641177543,
+    "length": 16
+   }
+  ],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "hellgenie",
+     "domain": "ram",
+     "intensity": 32,
+     "every": 1,
+     "radius": "spread",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    },
+    {
+     "engine": "hellgenie",
+     "domain": "state:vram",
+     "intensity": 2048,
+     "every": 30,
+     "radius": "chunk",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": [
+   [
+    94,
+    "rewind_to=18"
+   ],
+   [
+    94,
+    "backoff"
+   ]
+  ]
+ },
+ "frames_sha1": "e2f75233e397b21bba2d7601d55d7073e651476e",
+ "static_sha1": "af85d16978d89e8ff0b2df5e3bf18399e1b52f20",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 32.06,
+  "colours": 815.7,
+  "edge": 5.37,
+  "motion": 17.34,
+  "score": 0.7136,
+  "related": 0.678
+ },
+ "source": "swap/order:D090-50A70 x8192 + freeze/texture:51434-71434 x4096 + live hellgenie/ram x32 e1 + live hellgenie/state:vram x2048 e30",
+ "why": "Hunted on the round-1 psx cart, picked by eye."
+}

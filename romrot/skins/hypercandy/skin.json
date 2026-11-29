@@ -1,0 +1,21 @@
+{
+  "name": "hypercandy",
+  "product": "MANGLETRON XP",
+  "version": "v2.0.04 HYPERCANDY TURBO",
+  "tagline": "!!! NOW WITH 3D MEGA-BLAST TECHNOLOGY !!!  ~ skinned by xX_d4wn_Xx ~",
+  "sticker": "TURBO|100%|EXTREME",
+  "screen_label": "MEGA VISION",
+  "seed": 1999,
+  "logo_size": 60,
+  "logo_gradient": ["#fff7a1", "#ffd000", "#ff6a00", "#ff007b", "#8a00ff", "#00f0ff"],
+  "fonts": {"logo": "impact,arialblack", "button": "arialblack,impact", "lcd": "menlo,courier"},
+  "colors": {
+    "bevel_hi": "#fffbe0", "bevel_lo": "#3a0040", "engrave": "#2a003a", "label": "#fff36b",
+    "panel": "#2b0a4a", "bezel": "#ff2fa6", "screw": "#ffd000",
+    "button": "#00d5ff", "button_down": "#0093b8", "button_text": "#2a003a", "button_text_lit": "#ffffff",
+    "lit": "#ff00a8", "knob": "#ffcc33", "knob_mark": "#7a00ff",
+    "led": "#00ffd5", "led2": "#ff00f0", "led_off": "#2b1840", "led_bg": "#0d0418", "vu_mid": "#fff200", "vu_hot": "#ff2a6d",
+    "lcd_bg": "#140030", "lcd_text": "#ff6bf3",
+    "logo_outline": "#1a0033", "sticker": "#00ff6a", "sticker_text": "#3a0060"
+  }
+}

@@ -1,0 +1,80 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "faint-flicker",
+ "name": "Faint Flicker",
+ "description": "Almost the clip, with odd flecks of colour blinking through.",
+ "look": "subtle",
+ "console": "gba",
+ "suits": [
+  "gba-video"
+ ],
+ "made_on": {
+  "name": "sample-clip-mode4.gba",
+  "sha1": "eded773f86165c935b9cae8b9b4bf5b83583e4ac",
+  "size": 9308416,
+  "path": "sample-clip-mode4.gba"
+ },
+ "recipe": {
+  "seed": 2736399096,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "frames",
+    "engine": "shift",
+    "mode": "random",
+    "start": 8448,
+    "end": 2608448,
+    "step": 1,
+    "intensity": 16384,
+    "radius": "spread",
+    "seed": 1175385188,
+    "length": 16
+   },
+   {
+    "zone_name": "frames",
+    "engine": "vector",
+    "mode": "random",
+    "start": 8448,
+    "end": 2608448,
+    "step": 1,
+    "intensity": 32768,
+    "radius": "burst",
+    "seed": 865347793,
+    "length": 16
+   }
+  ],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "pipe",
+     "domain": "rom",
+     "intensity": 2048,
+     "every": 15,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "ab1eb20a030b0b2b7da66e546b8fe9825afb7f25",
+ "static_sha1": "2dd94b8a8079d7a1c5c7adaab4c8a915d9d46b4f",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 14.5,
+  "colours": 141.4,
+  "edge": 32.67,
+  "motion": 66.84,
+  "score": 0.9125,
+  "related": 0.888
+ },
+ "source": "video-pool #c019: shift/frames:2100-27CD40 x16384 + vector/frames:2100-27CD40 x32768 + live pipe/rom x2048 e15",
+ "why": "The subtle GBA option; frames damaged sparsely."
+}

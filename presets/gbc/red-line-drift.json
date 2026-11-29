@@ -1,0 +1,69 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "red-line-drift",
+ "name": "Red Line Drift",
+ "description": "Red Lines as the base while green tiles drift and scatter on top.",
+ "look": "rhythmic",
+ "console": "gbc",
+ "suits": [
+  "gb-game",
+  "gb-art"
+ ],
+ "made_on": {
+  "name": "cgb-acid2.gbc",
+  "sha1": "c2514e74e80e10b5a6294ff49ece4ac58ca2ef0d",
+  "size": 32768,
+  "path": "roms/thirdparty/cgb-acid2.gbc"
+ },
+ "recipe": {
+  "seed": 2419563072,
+  "warm": 200,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "bank0",
+    "engine": "cluster",
+    "mode": "random",
+    "start": 336,
+    "end": 16384,
+    "step": 1,
+    "intensity": 512,
+    "radius": "chunk",
+    "seed": 1443234472,
+    "length": 16
+   }
+  ],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "cluster",
+     "domain": "vram",
+     "intensity": 181,
+     "every": 2,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "09a92a04485b15e2116ad481b3ded325d0e3c3c2",
+ "static_sha1": "da8f03a4ddf2c17174417ec0ab1e90e451650061",
+ "metrics": {
+  "blank": 0.1,
+  "coverage": 0.9,
+  "diff": 48.52,
+  "colours": 3.7,
+  "edge": 17.55,
+  "motion": 22.84,
+  "score": 0.41,
+  "related": 0.638
+ },
+ "source": "hand stack: first-pool/c140 + first-pool/c142 (swap 30): cluster/bank0:150-4000 x512 + live cluster/vram x181 e2",
+ "why": "Hand stack: Red Lines static base + a halved live VRAM cluster; busier than either alone, still a face."
+}

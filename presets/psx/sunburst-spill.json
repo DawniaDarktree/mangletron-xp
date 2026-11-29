@@ -1,0 +1,55 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "sunburst-spill",
+ "name": "Sunburst Spill",
+ "description": "A live write into the console's RAM bends the corners; the picture smears out in rays as it turns.",
+ "look": "melty",
+ "console": "psx",
+ "suits": [
+  "psx-cart"
+ ],
+ "made_on": {
+  "name": "round1-psx.exe",
+  "sha1": "89fc847dd986486c24e3bf117bc67c7373d1aad2",
+  "size": 464896,
+  "path": "roms/starters/round1-psx.exe"
+ },
+ "recipe": {
+  "seed": 1962774183,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "hellgenie",
+     "domain": "ram",
+     "intensity": 64,
+     "every": 1,
+     "radius": "spread",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "edc5738d9988008b9e2e5b3e82867c8e03224e76",
+ "static_sha1": "89fc847dd986486c24e3bf117bc67c7373d1aad2",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 0.9,
+  "diff": 44.49,
+  "colours": 718.5,
+  "edge": 15.18,
+  "motion": 26.88,
+  "score": 0.58,
+  "related": 0.53
+ },
+ "source": "live hellgenie/ram x64 e1",
+ "why": "Hunted on the round-1 psx cart, picked by eye."
+}

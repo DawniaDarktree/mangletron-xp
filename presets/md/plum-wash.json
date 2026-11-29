@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "plum-wash",
+ "name": "Plum Wash",
+ "description": "Every colour on the Mega Drive palette slides to plum and violet; the picture shapes stay.",
+ "look": "chaos",
+ "console": "md",
+ "suits": [
+  "md-cart"
+ ],
+ "made_on": {
+  "name": "round1-md.gen",
+  "sha1": "a07f738bb8789ed0155702ea830c9665f67eb1b2",
+  "size": 139264,
+  "path": "roms/starters/round1-md.gen"
+ },
+ "recipe": {
+  "seed": 1167342590,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "palette",
+    "engine": "shift",
+    "mode": "random",
+    "start": 2048,
+    "end": 2176,
+    "step": 1,
+    "intensity": 64,
+    "radius": "spread",
+    "seed": 367010833,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "6b1ba9f9d59e7a4408b7dd1293e801e717b0a683",
+ "static_sha1": "7ba3dff730c64bc59cfbf8d00f744cc6d1ade719",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 60.57,
+  "colours": 43.0,
+  "edge": 12.02,
+  "motion": 0.0,
+  "score": 0.6247,
+  "related": 0.689
+ },
+ "source": "shift/palette:800-880 x64",
+ "why": "Hunted on the round-1 md cart, picked by eye."
+}

@@ -1,0 +1,80 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "hiss-and-pop",
+ "name": "Hiss and Pop",
+ "description": "Samples, colours and a live pipe all at once: picture and sound fall apart together.",
+ "look": "shattered",
+ "console": "syn",
+ "suits": [
+  "syn-cart"
+ ],
+ "made_on": {
+  "name": "round1-syn.gba",
+  "sha1": "19d69aceb55b2ce8b243cf6f5c93fcab60bb0e8f",
+  "size": 124416,
+  "path": "roms/starters/round1-syn.gba"
+ },
+ "recipe": {
+  "seed": 1953266857,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "samples",
+    "engine": "pipe",
+    "mode": "random",
+    "start": 9216,
+    "end": 86016,
+    "step": 1,
+    "intensity": 128,
+    "radius": "chunk",
+    "seed": 2120133344,
+    "length": 16
+   },
+   {
+    "zone_name": "palette",
+    "engine": "cluster",
+    "mode": "random",
+    "start": 8448,
+    "end": 8960,
+    "step": 1,
+    "intensity": 724,
+    "radius": "burst",
+    "seed": 244440351,
+    "length": 16
+   }
+  ],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "pipe",
+     "domain": "rom",
+     "intensity": 4,
+     "every": 1,
+     "radius": "spread",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "cbe6c6660bba9cc5e45d3377958bdb5f2f1d355b",
+ "static_sha1": "16f37e30c17754734f1a31e1d27d4faebb3805c8",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 42.17,
+  "colours": 162.1,
+  "edge": 31.07,
+  "motion": 11.18,
+  "score": 1.0,
+  "related": 0.731
+ },
+ "source": "pipe/samples:2400-15000 x128 + cluster/palette:2100-2300 x724 + live pipe/rom x4 e1",
+ "why": "Hunted on the round-1 syn cart, picked by eye."
+}

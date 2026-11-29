@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "neon-blades",
+ "name": "Neon Blades",
+ "description": "Triangle corners clustered wrongly: neon pink and violet blades slice across the screen.",
+ "look": "chaos",
+ "console": "psx",
+ "suits": [
+  "psx-cart"
+ ],
+ "made_on": {
+  "name": "round1-psx.exe",
+  "sha1": "89fc847dd986486c24e3bf117bc67c7373d1aad2",
+  "size": 464896,
+  "path": "roms/starters/round1-psx.exe"
+ },
+ "recipe": {
+  "seed": 1120996795,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "faces",
+    "engine": "cluster",
+    "mode": "random",
+    "start": 11920,
+    "end": 53392,
+    "step": 1,
+    "intensity": 512,
+    "radius": "chunk",
+    "seed": 1864386671,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "9a513ee4acdb595a23f44a9a7071f836b2db3162",
+ "static_sha1": "74467169f2c733063b6cdd9d49abfd9f0893e739",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 44.94,
+  "colours": 1300.8,
+  "edge": 13.29,
+  "motion": 44.01,
+  "score": 1.0,
+  "related": 0.568
+ },
+ "source": "cluster/faces:2E90-D090 x512",
+ "why": "Hunted on the round-1 psx cart, picked by eye."
+}

@@ -1,0 +1,79 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "broken-mask",
+ "name": "Broken Mask",
+ "description": "The face breaks apart into floating green chunks with tiny sprites.",
+ "look": "shattered",
+ "console": "gbc",
+ "suits": [
+  "gb-game",
+  "gb-art"
+ ],
+ "made_on": {
+  "name": "cgb-acid2.gbc",
+  "sha1": "c2514e74e80e10b5a6294ff49ece4ac58ca2ef0d",
+  "size": 32768,
+  "path": "roms/thirdparty/cgb-acid2.gbc"
+ },
+ "recipe": {
+  "seed": 1549936459,
+  "warm": 200,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "bank0",
+    "engine": "tileflip",
+    "mode": "random",
+    "start": 336,
+    "end": 16384,
+    "step": 1,
+    "intensity": 32,
+    "radius": "spread",
+    "seed": 1959457715,
+    "length": 16
+   }
+  ],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "nightmare",
+     "domain": "oam",
+     "intensity": 8,
+     "every": 1,
+     "radius": "spread",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    },
+    {
+     "engine": "cluster",
+     "domain": "vram",
+     "intensity": 181,
+     "every": 2,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "675df2bdce01c7b5806fa64d9e492310722549cb",
+ "static_sha1": "7fa8c6473a5896e644d639e283d33c26f4556de9",
+ "metrics": {
+  "blank": 0.1,
+  "coverage": 0.9,
+  "diff": 28.8,
+  "colours": 3.7,
+  "edge": 9.82,
+  "motion": 15.65,
+  "score": 0.3747,
+  "related": 0.771
+ },
+ "source": "first-pool #c148: tileflip/bank0:150-4000 x32 + live nightmare/oam x8 e1 + live cluster/vram x181 e2",
+ "why": "Combo of tileflip + OAM + VRAM: shattered but every piece is from the original."
+}

@@ -1,0 +1,2 @@
+# Presets the random picks never choose (naming one yourself, e.g. `--preset name`, still works).
+# One name per line: the slug or the display name. Blank lines and # comments are ignored.

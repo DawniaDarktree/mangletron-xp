@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "blue-slab",
+ "name": "Blue Slab",
+ "description": "One huge flat blue slab and a green wedge; the poster peeks out behind it.",
+ "look": "chaos",
+ "console": "psx",
+ "suits": [
+  "psx-cart"
+ ],
+ "made_on": {
+  "name": "round1-psx.exe",
+  "sha1": "89fc847dd986486c24e3bf117bc67c7373d1aad2",
+  "size": 464896,
+  "path": "roms/starters/round1-psx.exe"
+ },
+ "recipe": {
+  "seed": 934452186,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "faces",
+    "engine": "cluster",
+    "mode": "random",
+    "start": 11920,
+    "end": 53392,
+    "step": 1,
+    "intensity": 4096,
+    "radius": "chunk",
+    "seed": 437307236,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "85db42b5d010403cdcc003d31d6dd6cd7b27185a",
+ "static_sha1": "518e61e5cb84ef6331695de06ef93b7257ea2c5d",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 20.91,
+  "colours": 741.2,
+  "edge": 5.86,
+  "motion": 36.18,
+  "score": 0.7514,
+  "related": 0.798
+ },
+ "source": "cluster/faces:2E90-D090 x4096",
+ "why": "Hunted on the round-1 psx cart, picked by eye."
+}

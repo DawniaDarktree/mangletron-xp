@@ -1,0 +1,74 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "wine-stain",
+ "name": "Wine Stain",
+ "description": "Magenta soaks through the frame while grey tiles drift over the silhouette.",
+ "look": "melty",
+ "console": "nes",
+ "suits": [
+  "nes-art",
+  "nes-game"
+ ],
+ "made_on": {
+  "name": "sample-art-diffusion.nes",
+  "sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+  "size": 131088,
+  "path": "sample-art-diffusion.nes"
+ },
+ "recipe": {
+  "seed": 3287646090,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "freeze",
+     "domain": "palette",
+     "intensity": 512,
+     "every": 15,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    },
+    {
+     "engine": "cluster",
+     "domain": "nametable",
+     "intensity": 512,
+     "every": 30,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": [
+   [
+    156,
+    "rewind_to=80"
+   ],
+   [
+    156,
+    "backoff"
+   ]
+  ]
+ },
+ "frames_sha1": "a42f970715bb4d93c073f068356225ef656e380b",
+ "static_sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 102.18,
+  "colours": 8.0,
+  "edge": 15.6,
+  "motion": 34.43,
+  "score": 0.1398
+ },
+ "source": "hand stack: first-pool/c022 + first-pool/c013 (swap 30): live freeze/palette x512 e15 + live cluster/nametable x512 e30",
+ "why": "Hand stack of Rust Belt's frozen palette slot and a nametable cluster; over-the-line by the numbers, but the figure re-forms in the middle of the clip."
+}

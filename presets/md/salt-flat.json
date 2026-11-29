@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "salt-flat",
+ "name": "Salt Flat",
+ "description": "Colours bleached to white and chalk; the figure goes ghostly.",
+ "look": "melty",
+ "console": "md",
+ "suits": [
+  "md-cart"
+ ],
+ "made_on": {
+  "name": "round1-md.gen",
+  "sha1": "a07f738bb8789ed0155702ea830c9665f67eb1b2",
+  "size": 139264,
+  "path": "roms/starters/round1-md.gen"
+ },
+ "recipe": {
+  "seed": 538304711,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "palette",
+    "engine": "tileflip",
+    "mode": "random",
+    "start": 2048,
+    "end": 2176,
+    "step": 1,
+    "intensity": 4,
+    "radius": "spread",
+    "seed": 778746153,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "f95dcb76ada0fed34ebea8f4b41d6ae1bd746073",
+ "static_sha1": "92a319009c7996ab027b1151c6c5f9906b3c35f2",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 60.95,
+  "colours": 34.0,
+  "edge": 18.01,
+  "motion": 0.0,
+  "score": 0.637,
+  "related": 0.332
+ },
+ "source": "tileflip/palette:800-880 x4",
+ "why": "Hunted on the round-1 md cart, picked by eye."
+}

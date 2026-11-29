@@ -1,0 +1,64 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "ink-edge",
+ "name": "Ink Edge",
+ "description": "A live pipe through the ROM leaves ink-like edges around the figure.",
+ "look": "subtle",
+ "console": "syn",
+ "suits": [
+  "syn-cart"
+ ],
+ "made_on": {
+  "name": "round1-syn.gba",
+  "sha1": "19d69aceb55b2ce8b243cf6f5c93fcab60bb0e8f",
+  "size": 124416,
+  "path": "roms/starters/round1-syn.gba"
+ },
+ "recipe": {
+  "seed": 1913621298,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "pipe",
+     "domain": "rom",
+     "intensity": 16,
+     "every": 1,
+     "radius": "spread",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": [
+   [
+    149,
+    "rewind_to=73"
+   ],
+   [
+    149,
+    "backoff"
+   ]
+  ]
+ },
+ "frames_sha1": "83de6d890b1ee31f6c04a4212eeb16982bb1c884",
+ "static_sha1": "19d69aceb55b2ce8b243cf6f5c93fcab60bb0e8f",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 0.9,
+  "diff": 54.42,
+  "colours": 111.1,
+  "edge": 19.06,
+  "motion": 15.44,
+  "score": 0.9642,
+  "related": 0.275
+ },
+ "source": "live pipe/rom x16 e1",
+ "why": "Hunted on the round-1 syn cart, picked by eye."
+}

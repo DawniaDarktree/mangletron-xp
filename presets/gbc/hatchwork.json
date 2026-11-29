@@ -1,0 +1,53 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "hatchwork",
+ "name": "Hatchwork",
+ "description": "The face dissolves into dense typewriter hatching.",
+ "look": "chaos",
+ "console": "gbc",
+ "suits": [
+  "gb-game",
+  "gb-art"
+ ],
+ "made_on": {
+  "name": "dmg-acid2.gb",
+  "sha1": "e04b6f1b754fca299bea97fc54d00763a6f6b3ef",
+  "size": 32768,
+  "path": "roms/thirdparty/dmg-acid2.gb"
+ },
+ "recipe": {
+  "seed": 633923075,
+  "warm": 200,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "bank0",
+    "engine": "pipe",
+    "mode": "random",
+    "start": 336,
+    "end": 16384,
+    "step": 1,
+    "intensity": 64,
+    "radius": "chunk",
+    "seed": 1131478721,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "3c092a69d2119caf4ae6229cb1f4a364442f23d1",
+ "static_sha1": "fd32df0d249a46d6e434726019cb3c928beb1b79",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 60.65,
+  "colours": 4.0,
+  "edge": 48.48,
+  "motion": 0.0,
+  "score": 0.1868,
+  "related": 0.561
+ },
+ "source": "first-pool #c093: pipe/bank0:150-4000 x64",
+ "why": "Static pipe on bank0: busiest Game Boy look that is still recognisably the original."
+}

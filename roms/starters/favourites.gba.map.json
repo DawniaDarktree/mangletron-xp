@@ -1,0 +1,26 @@
+{
+  "sources": [
+    "fav0.png",
+    "fav1.png",
+    "fav2.png",
+    "fav3.png",
+    "fav4.png",
+    "fav5.png",
+    "fav6.png",
+    "fav7.png"
+  ],
+  "screens": 8,
+  "seconds": 4.0,
+  "vblanks_per_screen": 240,
+  "tiles": 256,
+  "screen_size": 18976,
+  "header_at": 8192,
+  "data_at": 8448,
+  "rom_bytes": 160256,
+  "layout": {
+    "regs": 0,
+    "palette": 32,
+    "map": 544,
+    "tiles": 2592
+  }
+}

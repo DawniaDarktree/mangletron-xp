@@ -1,0 +1,56 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "wet-plaster",
+ "name": "Wet Plaster",
+ "description": "Tiles slide out of place and settle again, like a fresco loosening off the wall.",
+ "look": "melty",
+ "console": "nes",
+ "suits": [
+  "nes-art",
+  "nes-game"
+ ],
+ "made_on": {
+  "name": "sample-art-diffusion.nes",
+  "sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+  "size": 131088,
+  "path": "sample-art-diffusion.nes"
+ },
+ "recipe": {
+  "seed": 784529661,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "distortion",
+     "domain": "nametable",
+     "intensity": 256,
+     "every": 15,
+     "radius": "spread",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "4fe8c6d0e3452c67e95316f7a0fd96d9b5c5f90e",
+ "static_sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 0.7,
+  "diff": 16.04,
+  "colours": 6.3,
+  "edge": 19.79,
+  "motion": 48.32,
+  "score": 0.4423,
+  "related": 0.91
+ },
+ "source": "first-pool #c007: live distortion/nametable x256 e15",
+ "why": "Nametable distortion at the sweet spot: the torso stays readable while its edges keep crumbling into neighbouring tiles."
+}

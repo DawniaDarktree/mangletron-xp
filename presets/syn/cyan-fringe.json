@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "cyan-fringe",
+ "name": "Cyan Fringe",
+ "description": "The colour table is nudged so edges grow cyan and blue fringes; picture and sound both stay close to clean.",
+ "look": "subtle",
+ "console": "syn",
+ "suits": [
+  "syn-cart"
+ ],
+ "made_on": {
+  "name": "round1-syn.gba",
+  "sha1": "19d69aceb55b2ce8b243cf6f5c93fcab60bb0e8f",
+  "size": 124416,
+  "path": "roms/starters/round1-syn.gba"
+ },
+ "recipe": {
+  "seed": 835050300,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "palette",
+    "engine": "lerp",
+    "mode": "random",
+    "start": 8448,
+    "end": 8960,
+    "step": 1,
+    "intensity": 91,
+    "radius": "chunk",
+    "seed": 1503366751,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "7768b401f86666d817545ff51d4890fd9c6e766f",
+ "static_sha1": "f6af61a5826bbe5020bbab5d3abc8476c528337c",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 49.37,
+  "colours": 151.0,
+  "edge": 27.72,
+  "motion": 9.07,
+  "score": 1.0,
+  "related": 0.473
+ },
+ "source": "lerp/palette:2100-2300 x91",
+ "why": "Hunted on the round-1 syn cart, picked by eye."
+}

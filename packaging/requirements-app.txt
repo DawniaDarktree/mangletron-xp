@@ -1,0 +1,6 @@
+# Pinned build environment for Mangletron XP.app (scripts/build_app.sh installs these into a scratch venv).
+# Versions match the source runs the tests use (Xcode Python 3.9.6).
+pyinstaller==6.16.0
+numpy==2.0.2
+pillow==11.3.0
+pygame==2.6.1

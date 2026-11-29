@@ -1,0 +1,56 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "pool-party",
+ "name": "Pool Party",
+ "description": "Deep blue floods in and the figure turns to pink-and-teal pixel coral.",
+ "look": "melty",
+ "console": "nes",
+ "suits": [
+  "nes-art",
+  "nes-game"
+ ],
+ "made_on": {
+  "name": "sample-art-diffusion.nes",
+  "sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+  "size": 131088,
+  "path": "sample-art-diffusion.nes"
+ },
+ "recipe": {
+  "seed": 378175111,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "hellgenie",
+     "domain": "palette",
+     "intensity": 8,
+     "every": 4,
+     "radius": "chunk",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "5fd28eb4900a60259d40bcd814090dcc3672f8aa",
+ "static_sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 0.9,
+  "diff": 66.35,
+  "colours": 9.8,
+  "edge": 22.7,
+  "motion": 91.03,
+  "score": 0.5372,
+  "related": 0.504
+ },
+ "source": "first-pool #c017: live hellgenie/palette x8 e4",
+ "why": "Best colour swap of the pool: full-screen mood change with the figure intact."
+}

@@ -1,0 +1,56 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "fridge-magnets",
+ "name": "Fridge Magnets",
+ "description": "Letters and bits wander around the face like fridge magnets.",
+ "look": "subtle",
+ "console": "gbc",
+ "suits": [
+  "gb-game",
+  "gb-art"
+ ],
+ "made_on": {
+  "name": "dmg-acid2.gb",
+  "sha1": "e04b6f1b754fca299bea97fc54d00763a6f6b3ef",
+  "size": 32768,
+  "path": "roms/thirdparty/dmg-acid2.gb"
+ },
+ "recipe": {
+  "seed": 777902006,
+  "warm": 200,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "cluster",
+     "domain": "oam",
+     "intensity": 16,
+     "every": 4,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "e6b69f8b07e21f74367e110b4c8e7c3f8825d640",
+ "static_sha1": "e04b6f1b754fca299bea97fc54d00763a6f6b3ef",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 11.89,
+  "colours": 4.0,
+  "edge": 12.12,
+  "motion": 7.9,
+  "score": 0.3466,
+  "related": 0.862
+ },
+ "source": "first-pool #c099: live cluster/oam x16 e4",
+ "why": "Live OAM cluster: only sprites move, so the picture stays whole."
+}

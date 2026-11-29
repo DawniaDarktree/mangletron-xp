@@ -1,0 +1,367 @@
+{
+  "dither": "diffusion",
+  "strength": 1.0,
+  "advance_seconds": 4.0,
+  "images": [
+    {
+      "source": "fav0.png",
+      "bank": 0,
+      "tiles": [
+        16,
+        4112
+      ],
+      "nametable": [
+        4112,
+        5072
+      ],
+      "attributes": [
+        5072,
+        5136
+      ],
+      "palette": [
+        5136,
+        5152
+      ],
+      "tiles_used": 256,
+      "unique_tiles_before_merge": 929,
+      "backdrop": 48,
+      "palettes": [
+        [
+          0,
+          43,
+          29
+        ],
+        [
+          0,
+          43,
+          29
+        ],
+        [
+          0,
+          43,
+          29
+        ],
+        [
+          0,
+          43,
+          29
+        ]
+      ]
+    },
+    {
+      "source": "fav1.png",
+      "bank": 0,
+      "tiles": [
+        5152,
+        9248
+      ],
+      "nametable": [
+        9248,
+        10208
+      ],
+      "attributes": [
+        10208,
+        10272
+      ],
+      "palette": [
+        10272,
+        10288
+      ],
+      "tiles_used": 256,
+      "unique_tiles_before_merge": 960,
+      "backdrop": 29,
+      "palettes": [
+        [
+          16,
+          0,
+          55
+        ],
+        [
+          40,
+          0,
+          56
+        ],
+        [
+          39,
+          23,
+          56
+        ],
+        [
+          40,
+          0,
+          55
+        ]
+      ]
+    },
+    {
+      "source": "fav2.png",
+      "bank": 0,
+      "tiles": [
+        10288,
+        14384
+      ],
+      "nametable": [
+        14384,
+        15344
+      ],
+      "attributes": [
+        15344,
+        15408
+      ],
+      "palette": [
+        15408,
+        15424
+      ],
+      "tiles_used": 256,
+      "unique_tiles_before_merge": 945,
+      "backdrop": 0,
+      "palettes": [
+        [
+          29,
+          16,
+          23
+        ],
+        [
+          15,
+          41,
+          8
+        ],
+        [
+          15,
+          61,
+          21
+        ],
+        [
+          29,
+          43,
+          40
+        ]
+      ]
+    },
+    {
+      "source": "fav3.png",
+      "bank": 1,
+      "tiles": [
+        16400,
+        20496
+      ],
+      "nametable": [
+        20496,
+        21456
+      ],
+      "attributes": [
+        21456,
+        21520
+      ],
+      "palette": [
+        21520,
+        21536
+      ],
+      "tiles_used": 256,
+      "unique_tiles_before_merge": 775,
+      "backdrop": 55,
+      "palettes": [
+        [
+          28,
+          38,
+          16
+        ],
+        [
+          0,
+          16,
+          8
+        ],
+        [
+          0,
+          16,
+          8
+        ],
+        [
+          0,
+          16,
+          8
+        ]
+      ]
+    },
+    {
+      "source": "fav4.png",
+      "bank": 1,
+      "tiles": [
+        21536,
+        25632
+      ],
+      "nametable": [
+        25632,
+        26592
+      ],
+      "attributes": [
+        26592,
+        26656
+      ],
+      "palette": [
+        26656,
+        26672
+      ],
+      "tiles_used": 256,
+      "unique_tiles_before_merge": 869,
+      "backdrop": 55,
+      "palettes": [
+        [
+          22,
+          29,
+          16
+        ],
+        [
+          0,
+          39,
+          8
+        ],
+        [
+          29,
+          45,
+          16
+        ],
+        [
+          23,
+          16,
+          45
+        ]
+      ]
+    },
+    {
+      "source": "fav5.png",
+      "bank": 1,
+      "tiles": [
+        26672,
+        30768
+      ],
+      "nametable": [
+        30768,
+        31728
+      ],
+      "attributes": [
+        31728,
+        31792
+      ],
+      "palette": [
+        31792,
+        31808
+      ],
+      "tiles_used": 256,
+      "unique_tiles_before_merge": 927,
+      "backdrop": 56,
+      "palettes": [
+        [
+          43,
+          22,
+          29
+        ],
+        [
+          1,
+          21,
+          43
+        ],
+        [
+          15,
+          22,
+          1
+        ],
+        [
+          22,
+          42,
+          12
+        ]
+      ]
+    },
+    {
+      "source": "fav6.png",
+      "bank": 2,
+      "tiles": [
+        32784,
+        36880
+      ],
+      "nametable": [
+        36880,
+        37840
+      ],
+      "attributes": [
+        37840,
+        37904
+      ],
+      "palette": [
+        37904,
+        37920
+      ],
+      "tiles_used": 256,
+      "unique_tiles_before_merge": 845,
+      "backdrop": 55,
+      "palettes": [
+        [
+          0,
+          39,
+          16
+        ],
+        [
+          28,
+          38,
+          16
+        ],
+        [
+          0,
+          8,
+          16
+        ],
+        [
+          0,
+          16,
+          12
+        ]
+      ]
+    },
+    {
+      "source": "fav7.png",
+      "bank": 2,
+      "tiles": [
+        37920,
+        42016
+      ],
+      "nametable": [
+        42016,
+        42976
+      ],
+      "attributes": [
+        42976,
+        43040
+      ],
+      "palette": [
+        43040,
+        43056
+      ],
+      "tiles_used": 256,
+      "unique_tiles_before_merge": 902,
+      "backdrop": 29,
+      "palettes": [
+        [
+          0,
+          20,
+          41
+        ],
+        [
+          55,
+          0,
+          20
+        ],
+        [
+          0,
+          43,
+          20
+        ],
+        [
+          20,
+          43,
+          4
+        ]
+      ]
+    }
+  ]
+}

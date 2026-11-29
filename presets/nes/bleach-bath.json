@@ -1,0 +1,56 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "bleach-bath",
+ "name": "Bleach Bath",
+ "description": "The backdrop bleaches white and the body lights up in electric blue and orange.",
+ "look": "chaos",
+ "console": "nes",
+ "suits": [
+  "nes-art",
+  "nes-game"
+ ],
+ "made_on": {
+  "name": "sample-art-diffusion.nes",
+  "sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+  "size": 131088,
+  "path": "sample-art-diffusion.nes"
+ },
+ "recipe": {
+  "seed": 208976350,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "hellgenie",
+     "domain": "palette",
+     "intensity": 2,
+     "every": 4,
+     "radius": "chunk",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "17148f101fb45cb4a524fcb3f53093202edf1708",
+ "static_sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 67.44,
+  "colours": 10.3,
+  "edge": 23.81,
+  "motion": 72.74,
+  "score": 0.5545,
+  "related": 0.589
+ },
+ "source": "first-pool #c015: live hellgenie/palette x2 e4",
+ "why": "Palette hellgenie: one live write flips the backdrop, the shapes stay. Loud and still recognisable."
+}

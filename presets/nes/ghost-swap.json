@@ -1,0 +1,56 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "ghost-swap",
+ "name": "Ghost Swap",
+ "description": "The picture stays put while a handful of tiles quietly forget their colours.",
+ "look": "subtle",
+ "console": "nes",
+ "suits": [
+  "nes-art",
+  "nes-game"
+ ],
+ "made_on": {
+  "name": "sample-art-diffusion.nes",
+  "sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+  "size": 131088,
+  "path": "sample-art-diffusion.nes"
+ },
+ "recipe": {
+  "seed": 1295013380,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "shift",
+     "domain": "palette",
+     "intensity": 1,
+     "every": 2,
+     "radius": "spread",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "722eb4215e4c12b7b9e7a9211fb371c3e0a34867",
+ "static_sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 0.8,
+  "diff": 31.51,
+  "colours": 6.1,
+  "edge": 18.72,
+  "motion": 73.36,
+  "score": 0.424,
+  "related": 0.896
+ },
+ "source": "first-pool #c004: live shift/palette x1 e2",
+ "why": "The gentlest look in the pool that is still clearly a glitch: blocks of the figure drop to grey or peach, the backdrop never changes. A safe opener."
+}

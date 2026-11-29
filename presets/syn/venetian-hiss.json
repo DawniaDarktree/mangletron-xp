@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "venetian-hiss",
+ "name": "Venetian Hiss",
+ "description": "The sound samples are piped over themselves, so the picture streaks into horizontal blinds and the cart hisses.",
+ "look": "melty",
+ "console": "syn",
+ "suits": [
+  "syn-cart"
+ ],
+ "made_on": {
+  "name": "round1-syn.gba",
+  "sha1": "19d69aceb55b2ce8b243cf6f5c93fcab60bb0e8f",
+  "size": 124416,
+  "path": "roms/starters/round1-syn.gba"
+ },
+ "recipe": {
+  "seed": 1201684474,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "samples",
+    "engine": "pipe",
+    "mode": "random",
+    "start": 9216,
+    "end": 86016,
+    "step": 1,
+    "intensity": 2896,
+    "radius": "burst",
+    "seed": 2106431580,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "547f652f62336f928fc2340248ad671c489e8e29",
+ "static_sha1": "cc45abadb222eaad3b4a90833474ea5a649c1d90",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 20.75,
+  "colours": 99.0,
+  "edge": 26.97,
+  "motion": 14.41,
+  "score": 1.0,
+  "related": 0.935
+ },
+ "source": "pipe/samples:2400-15000 x2896",
+ "why": "Hunted on the round-1 syn cart, picked by eye."
+}

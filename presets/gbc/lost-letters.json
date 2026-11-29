@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "lost-letters",
+ "name": "Lost Letters",
+ "description": "Stray text spills across the face like a ransom note.",
+ "look": "shattered",
+ "console": "gbc",
+ "suits": [
+  "gb-game"
+ ],
+ "made_on": {
+  "name": "dmg-acid2.gb",
+  "sha1": "e04b6f1b754fca299bea97fc54d00763a6f6b3ef",
+  "size": 32768,
+  "path": "roms/thirdparty/dmg-acid2.gb"
+ },
+ "recipe": {
+  "seed": 439509752,
+  "warm": 200,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "bank0",
+    "engine": "lerp",
+    "mode": "random",
+    "start": 336,
+    "end": 16384,
+    "step": 1,
+    "intensity": 128,
+    "radius": "burst",
+    "seed": 1558725920,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "bb9b4be38d0738c01b44427c154e12fe177328a0",
+ "static_sha1": "3ed5470038b9b9a753d2293dcffbc948de9c00f9",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 28.2,
+  "colours": 4.0,
+  "edge": 25.74,
+  "motion": 0.0,
+  "score": 0.322,
+  "related": 0.859
+ },
+ "source": "first-pool #c098: lerp/bank0:150-4000 x128",
+ "why": "Static lerp on bank0 points the map at the font tiles."
+}

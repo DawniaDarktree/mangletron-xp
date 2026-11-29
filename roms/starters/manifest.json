@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "artist": "Dawnia Darkstone / Letsglitchit",
+  "sources": [
+    "/favourites-recovered/fav0.png",
+    "/favourites-recovered/fav1.png",
+    "/favourites-recovered/fav2.png",
+    "/favourites-recovered/fav3.png",
+    "/favourites-recovered/fav4.png",
+    "/favourites-recovered/fav5.png",
+    "/favourites-recovered/fav6.png",
+    "/favourites-recovered/fav7.png",
+    "/favourites-recovered/fav8.png",
+    "/favourites-recovered/fav9.png"
+  ],
+  "roms": [
+    {
+      "console": "nes",
+      "file": "favourites.nes",
+      "sha256": "40d7343d41b5aa026350a921d4830f0623c1ca8fef44bd7062643df3954e7ec8",
+      "map_sha256": "e4c11618cf094892ba3b8f1820f65bcb8ee8b117f2efb61db1fffe7c318de706",
+      "origin": "/from-art/roms/art.nes"
+    },
+    {
+      "console": "gbc",
+      "file": "favourites.gbc",
+      "sha256": "070f341ca6e636419ec5c2e52a4db4156978e9099000947d5c40ad6a7fa3db40",
+      "map_sha256": "62dbfee752f55a1b267d245324c852904e6332a5b7890587d50273d149e246d5",
+      "origin": "/gbc-tiles/art.gbc"
+    },
+    {
+      "console": "gba",
+      "file": "favourites.gba",
+      "sha256": "461a79810b913aef85f8c807a5bc4bba15be6fb5ac83c4753b2e5ae93860343d",
+      "map_sha256": "a317d74c2c2f273f2f5830572ed71067adc6cf039bc4eeeae4989c3af3c96183",
+      "origin": "/from-art/roms/art.gba"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "crumbling-ground",
+ "name": "Crumbling Ground",
+ "description": "The floor chews itself; blocks pop into the sky and settle.",
+ "look": "melty",
+ "console": "nes",
+ "suits": [
+  "nes-game",
+  "nes-art"
+ ],
+ "made_on": {
+  "name": "nrom-template.nes",
+  "sha1": "48ca8aab712fb735052eb46e31258273abf06ac2",
+  "size": 24592,
+  "path": "roms/thirdparty/nrom-template.nes"
+ },
+ "recipe": {
+  "seed": 744094588,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "cluster",
+     "domain": "nametable",
+     "intensity": 362,
+     "every": 2,
+     "radius": "spread",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "2c6b0dad114a7cecd93abc29746535e7ceaba242",
+ "static_sha1": "48ca8aab712fb735052eb46e31258273abf06ac2",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 7.34,
+  "colours": 8.9,
+  "edge": 1.77,
+  "motion": 8.72,
+  "score": 0.3263,
+  "related": 0.831
+ },
+ "source": "first-pool #c066: live cluster/nametable x362 e2",
+ "why": "Live nametable cluster: slow, local damage, very watchable. Mutants (--mutate) all stayed alive, so it's robust."
+}

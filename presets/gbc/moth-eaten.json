@@ -1,0 +1,56 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "moth-eaten",
+ "name": "Moth Eaten",
+ "description": "The face loses bites and scatters crumbs around the edges.",
+ "look": "melty",
+ "console": "gbc",
+ "suits": [
+  "gb-game",
+  "gb-art"
+ ],
+ "made_on": {
+  "name": "dmg-acid2.gb",
+  "sha1": "e04b6f1b754fca299bea97fc54d00763a6f6b3ef",
+  "size": 32768,
+  "path": "roms/thirdparty/dmg-acid2.gb"
+ },
+ "recipe": {
+  "seed": 362332366,
+  "warm": 200,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "cluster",
+     "domain": "vram",
+     "intensity": 256,
+     "every": 15,
+     "radius": "chunk",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "db92af4ac52390199e3f92610d701c97a74092bf",
+ "static_sha1": "e04b6f1b754fca299bea97fc54d00763a6f6b3ef",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 0.9,
+  "diff": 38.89,
+  "colours": 4.0,
+  "edge": 15.7,
+  "motion": 10.92,
+  "score": 0.4125,
+  "related": 0.743
+ },
+ "source": "first-pool #c086: live cluster/vram x256 e15",
+ "why": "Live VRAM cluster: tile data erodes in patches, face still a face."
+}

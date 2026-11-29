@@ -1,0 +1,23 @@
+Mangletron XP
+Copyright (C) 2026 Dawnia Darkstone (Letsglitchit)
+
+LICENCE
+The program's code (the romrot/ package, scripts/, packaging/, tests/ and the preset recipes in presets/) is free
+software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published
+by the Free Software Foundation, either version 2 of the License, or (at your option) any later version. The
+licence text is in GPL-2.0.txt (and GPL-3.0.txt, for the "or any later version" option).
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for details.
+
+What that means in plain words: use it, change it, build on it, share it. If you give a changed version to other
+people (free or paid), they get the source and the same licence. You can't take it, close it up and sell it as yours.
+
+NOT COVERED BY THE GPL
+The starter artwork and starter cartridges, the app icon and the name "Mangletron XP" belong to Dawnia Darkstone
+and are all rights reserved. They are included so the app runs and may be redistributed unchanged with it.
+A modified version needs its own name, icon and starter art.
+
+OTHER PEOPLE'S PARTS
+The emulator cores, FFmpeg and the libraries bundled in the app keep their own licences. They are listed with the
+exact source revisions in SOURCES.txt and THIRD-PARTY-LIBRARIES.txt.

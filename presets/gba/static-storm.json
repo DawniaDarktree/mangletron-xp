@@ -1,0 +1,68 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "static-storm",
+ "name": "Static Storm",
+ "description": "Pink Static plus a live ROM pipe: a full colour storm with the motion inside.",
+ "look": "chaos",
+ "console": "gba",
+ "suits": [
+  "gba-video"
+ ],
+ "made_on": {
+  "name": "sample-clip-mode4.gba",
+  "sha1": "eded773f86165c935b9cae8b9b4bf5b83583e4ac",
+  "size": 9308416,
+  "path": "sample-clip-mode4.gba"
+ },
+ "recipe": {
+  "seed": 502134961,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "frames",
+    "engine": "shift",
+    "mode": "random",
+    "start": 8448,
+    "end": 2608448,
+    "step": 1,
+    "intensity": 131072,
+    "radius": "spread",
+    "seed": 1601031792,
+    "length": 16
+   }
+  ],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "pipe",
+     "domain": "rom",
+     "intensity": 4096,
+     "every": 15,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "d80c210e4b5446909f54fbd33b470254794c24de",
+ "static_sha1": "d1781df28b25ebee8a63b79f61ad707b4e5f87e1",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 45.82,
+  "colours": 168.8,
+  "edge": 41.6,
+  "motion": 77.84,
+  "score": 1.0,
+  "related": 0.767
+ },
+ "source": "hand stack: video-pool/c004 + video-pool/c009 (swap 30): shift/frames:2100-27CD40 x131072 + live pipe/rom x4096 e15",
+ "why": "Hand stack: static frames base + live pipe on ROM; the storm changes colour every few seconds."
+}

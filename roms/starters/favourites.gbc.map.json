@@ -1,0 +1,39 @@
+{
+  "sources": [
+    "fav0.png",
+    "fav1.png",
+    "fav2.png",
+    "fav3.png",
+    "fav4.png",
+    "fav5.png",
+    "fav6.png",
+    "fav7.png",
+    "fav8.png",
+    "fav9.png"
+  ],
+  "screens": 10,
+  "seconds": 4.0,
+  "vblanks_per_screen": 239,
+  "tiles": 192,
+  "screen_size": 6400,
+  "screen_offsets": [
+    16384,
+    22784,
+    32768,
+    39168,
+    49152,
+    55552,
+    65536,
+    71936,
+    81920,
+    88320
+  ],
+  "rom_bytes": 131072,
+  "layout": {
+    "regs": 0,
+    "palette": 16,
+    "map": 80,
+    "attr": 1104,
+    "tiles": 2128
+  }
+}

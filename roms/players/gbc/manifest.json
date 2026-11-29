@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "file": "players.bin.zlib",
+  "size": 908,
+  "sha256": "d6e77617e3cf3ab50541ae6d2cf6e332788d96529ae1cd2926cbfbbdedbcfe43",
+  "unpacked_size": 49152,
+  "sources": {
+    "gbvideo.asm": "8b78bcb4bcd36a648dfda5618564d2e01b863a40cc3e8e1c10d9c79644ab84e7",
+    "tiles.asm": "293bc7efd142afb6b41ccd02aaf2c002ecbee70c9c06b23ebdcd3301d2ff2145"
+  },
+  "tools": {
+    "rgbasm": "rgbasm v1.0.4",
+    "rgblink": "rgblink v1.0.4",
+    "rgbfix": "rgbfix v1.0.4"
+  },
+  "players": {
+    "video": {
+      "offset": 0,
+      "sha256": "12ba14095f554a4e3e0622ce79819b41d3396a1b95bdde47a6518155883c9830",
+      "data_at": 812,
+      "patches": {
+        "count": [
+          {
+            "offset": 792,
+            "shift": 0,
+            "original": 52
+          },
+          {
+            "offset": 796,
+            "shift": 8,
+            "original": 18
+          }
+        ],
+        "frame_size": [
+          {
+            "offset": 738,
+            "shift": 0,
+            "original": 0
+          },
+          {
+            "offset": 744,
+            "shift": 8,
+            "original": 25
+          }
+        ],
+        "per_bank": [
+          {
+            "offset": 730,
+            "shift": 0,
+            "original": 2
+          }
+        ],
+        "map_at": [
+          {
+            "offset": 390,
+            "shift": 0,
+            "original": 104
+          },
+          {
+            "offset": 391,
+            "shift": 8,
+            "original": 3
+          }
+        ]
+      }
+    },
+    "tiles-single": {
+      "offset": 16384,
+      "sha256": "6150e708a1a7526f07a9b2de0e146a9b51da04e55e13f3f8da8f996176fde66f",
+      "patches": {
+        "delay": [
+          {
+            "offset": 16133,
+            "shift": 0,
+            "original": 52
+          },
+          {
+            "offset": 16134,
+            "shift": 8,
+            "original": 18
+          }
+        ]
+      }
+    },
+    "tiles-multi": {
+      "offset": 32768,
+      "sha256": "27055cd0b81334551ec8ce620547e3a40939c698cd96c2613f271b578173ca92",
+      "patches": {
+        "delay": [
+          {
+            "offset": 457,
+            "shift": 0,
+            "original": 52
+          },
+          {
+            "offset": 16133,
+            "shift": 0,
+            "original": 52
+          },
+          {
+            "offset": 463,
+            "shift": 8,
+            "original": 18
+          },
+          {
+            "offset": 16134,
+            "shift": 8,
+            "original": 18
+          }
+        ],
+        "count": [
+          {
+            "offset": 518,
+            "shift": 0,
+            "original": 35
+          },
+          {
+            "offset": 16132,
+            "shift": 0,
+            "original": 35
+          }
+        ]
+      }
+    }
+  }
+}

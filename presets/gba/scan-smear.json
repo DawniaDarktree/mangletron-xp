@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "scan-smear",
+ "name": "Scan Smear",
+ "description": "Pink smears and white scan streaks drag across the clip.",
+ "look": "shattered",
+ "console": "gba",
+ "suits": [
+  "gba-video"
+ ],
+ "made_on": {
+  "name": "sample-clip-mode4.gba",
+  "sha1": "eded773f86165c935b9cae8b9b4bf5b83583e4ac",
+  "size": 9308416,
+  "path": "sample-clip-mode4.gba"
+ },
+ "recipe": {
+  "seed": 418013037,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "frames",
+    "engine": "shift",
+    "mode": "random",
+    "start": 8448,
+    "end": 2608448,
+    "step": 1,
+    "intensity": 132013,
+    "radius": "burst",
+    "seed": 22408948,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "4e96a8ccf7865720b7940d24a0a5ddfe00d9572d",
+ "static_sha1": "ceccdb47caf9df6befdad003cee935f5cd6d1701",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 38.65,
+  "colours": 159.2,
+  "edge": 38.02,
+  "motion": 74.34,
+  "score": 1.0,
+  "related": 0.879
+ },
+ "source": "romrot hunt --mutate video-pool/c004, neighbour c003: shift/frames:2100-27CD40 x132013",
+ "why": "Mutant of Pink Static with a burst radius: damage in horizontal runs."
+}

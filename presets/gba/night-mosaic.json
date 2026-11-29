@@ -1,0 +1,89 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "night-mosaic",
+ "name": "Night Mosaic",
+ "description": "A deep blue mosaic of the clip, broken into little moving tiles.",
+ "look": "chaos",
+ "console": "gba",
+ "suits": [
+  "gba-video"
+ ],
+ "made_on": {
+  "name": "sample-clip-mode4.gba",
+  "sha1": "eded773f86165c935b9cae8b9b4bf5b83583e4ac",
+  "size": 9308416,
+  "path": "sample-clip-mode4.gba"
+ },
+ "recipe": {
+  "seed": 1480590066,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "frames",
+    "engine": "shift",
+    "mode": "random",
+    "start": 8448,
+    "end": 2608448,
+    "step": 1,
+    "intensity": 17310,
+    "radius": "spread",
+    "seed": 1992792872,
+    "length": 16
+   },
+   {
+    "zone_name": "frames",
+    "engine": "shift",
+    "mode": "random",
+    "start": 8448,
+    "end": 2608448,
+    "step": 1,
+    "intensity": 52242,
+    "radius": "burst",
+    "seed": 1838497965,
+    "length": 16
+   }
+  ],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "pipe",
+     "domain": "rom",
+     "intensity": 2043,
+     "every": 24,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": [
+   [
+    87,
+    "rewind_to=11"
+   ],
+   [
+    87,
+    "backoff"
+   ]
+  ]
+ },
+ "frames_sha1": "7c23657b39718da77d09909e8c06d19f82304459",
+ "static_sha1": "80eebc0e0e366d181c1acc856e953399655583e4",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 62.6,
+  "colours": 147.3,
+  "edge": 34.14,
+  "motion": 63.77,
+  "score": 0.9402,
+  "related": 0.533
+ },
+ "source": "romrot hunt --mutate video-pool/c015, neighbour c006: shift/frames:2100-27CD40 x17310 + shift/frames:2100-27CD40 x52242 + live pipe/rom x2043 e24",
+ "why": "Mutant of Blue Hour's sibling (video-pool c015): stronger frame damage + the palette swap. Best GBA look of the run."
+}

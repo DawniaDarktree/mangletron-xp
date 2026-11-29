@@ -1,0 +1,89 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "hot-brick",
+ "name": "Hot Brick",
+ "description": "Dark red with cream blocks; tiles and palette break while the layout holds.",
+ "look": "shattered",
+ "console": "md",
+ "suits": [
+  "md-cart"
+ ],
+ "made_on": {
+  "name": "round1-md.gen",
+  "sha1": "a07f738bb8789ed0155702ea830c9665f67eb1b2",
+  "size": 139264,
+  "path": "roms/starters/round1-md.gen"
+ },
+ "recipe": {
+  "seed": 473096541,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "tiles",
+    "engine": "cluster",
+    "mode": "random",
+    "start": 2182,
+    "end": 38022,
+    "step": 1,
+    "intensity": 1448,
+    "radius": "burst",
+    "seed": 853831701,
+    "length": 16
+   },
+   {
+    "zone_name": "palette",
+    "engine": "shift",
+    "mode": "random",
+    "start": 2048,
+    "end": 2176,
+    "step": 1,
+    "intensity": 256,
+    "radius": "spread",
+    "seed": 257642595,
+    "length": 16
+   }
+  ],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "shift",
+     "domain": "rom",
+     "intensity": 256,
+     "every": 4,
+     "radius": "chunk",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": [
+   [
+    176,
+    "rewind_to=100"
+   ],
+   [
+    176,
+    "backoff"
+   ]
+  ]
+ },
+ "frames_sha1": "540ed64a1ddc9421efbf0ae669d75c32c0767356",
+ "static_sha1": "35839a4cfc7d2b84a5ae3f5b0ffcac67beb64ae0",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 70.57,
+  "colours": 43.0,
+  "edge": 24.37,
+  "motion": 0.97,
+  "score": 0.4441,
+  "related": 0.73
+ },
+ "source": "cluster/tiles:886-9486 x1448 + shift/palette:800-880 x256 + live shift/rom x256 e4",
+ "why": "Hunted on the round-1 md cart, picked by eye."
+}

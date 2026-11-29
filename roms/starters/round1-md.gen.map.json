@@ -1,0 +1,145 @@
+{
+ "kind": "md-art",
+ "console": "md",
+ "sources": [
+  "04-takes-torso-a.png",
+  "09-folk-relic-shrine.jpg",
+  "10-chain-pix-damage.jpg"
+ ],
+ "slides": 3,
+ "seconds": 4.0,
+ "refreshes_per_slide": 240,
+ "rom_bytes": 139264,
+ "ram_copy": "the vars..hscroll block is copied to RAM offset 0 at start-up, in the same order; live corruption of work RAM hits the copies",
+ "ram_words_swapped": "both Mega Drive cores show 68000 RAM as host-order 16-bit words: each byte pair is swapped compared with the file",
+ "ram_regions": {
+  "vars": [
+   0,
+   16
+  ],
+  "regs": [
+   16,
+   54
+  ],
+  "palette": [
+   62,
+   190
+  ],
+  "vscroll": [
+   196,
+   276
+  ],
+  "hscroll": [
+   282,
+   1178
+  ]
+ },
+ "regions": {
+  "vars": {
+   "ranges": [
+    [
+     856,
+     872
+    ]
+   ],
+   "unit": 2,
+   "what": "frame counter, then switch+speed mask for the hscroll roll, vscroll roll and colour cycle, then slide length"
+  },
+  "regs": {
+   "ranges": [
+    [
+     872,
+     910
+    ]
+   ],
+   "unit": 2,
+   "what": "the 19 video registers as 0x8Nvv words (N = register, vv = value)"
+  },
+  "vscroll": {
+   "ranges": [
+    [
+     1052,
+     1132
+    ]
+   ],
+   "unit": 4,
+   "what": "vertical scroll: 20 columns x (plane A, plane B), 2 bytes each"
+  },
+  "hscroll": {
+   "ranges": [
+    [
+     1138,
+     2034
+    ]
+   ],
+   "unit": 4,
+   "what": "horizontal scroll: 224 lines x (plane A, plane B), 2 bytes each"
+  },
+  "palette": {
+   "ranges": [
+    [
+     2048,
+     2176
+    ],
+    [
+     46228,
+     46356
+    ],
+    [
+     90408,
+     90536
+    ]
+   ],
+   "unit": 2,
+   "what": "64 colours, 2 bytes each (0000BBB0GGG0RRR0), per slide"
+  },
+  "tiles": {
+   "ranges": [
+    [
+     2182,
+     38022
+    ],
+    [
+     46362,
+     82202
+    ],
+    [
+     90542,
+     126382
+    ]
+   ],
+   "unit": 32,
+   "what": "tile pictures: 32 bytes each, 4 bits per pixel, per slide"
+  },
+  "map": {
+   "ranges": [
+    [
+     38028,
+     42124
+    ],
+    [
+     42130,
+     46226
+    ],
+    [
+     82208,
+     86304
+    ],
+    [
+     86310,
+     90406
+    ],
+    [
+     126388,
+     130484
+    ],
+    [
+     130490,
+     134586
+    ]
+   ],
+   "unit": 2,
+   "what": "which tile sits where: 2 bytes per cell (priority, palette, flips, tile number), plane A then plane B"
+  }
+ }
+}

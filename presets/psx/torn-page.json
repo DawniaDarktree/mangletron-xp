@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "torn-page",
+ "name": "Torn Page",
+ "description": "Some triangles draw in the wrong order, so the spinning picture shows black tears and a loose sliver.",
+ "look": "subtle",
+ "console": "psx",
+ "suits": [
+  "psx-cart"
+ ],
+ "made_on": {
+  "name": "round1-psx.exe",
+  "sha1": "89fc847dd986486c24e3bf117bc67c7373d1aad2",
+  "size": 464896,
+  "path": "roms/starters/round1-psx.exe"
+ },
+ "recipe": {
+  "seed": 1067380037,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "order",
+    "engine": "swap",
+    "mode": "random",
+    "start": 53392,
+    "end": 330352,
+    "step": 1,
+    "intensity": 8192,
+    "radius": "spread",
+    "seed": 174357229,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "47516a2352466bac351fdb76cb9967898ddcb675",
+ "static_sha1": "e0adc60b0543f0fe7ae94230737aa7eaa13d0e0f",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 23.63,
+  "colours": 574.1,
+  "edge": 8.21,
+  "motion": 28.35,
+  "score": 0.9323,
+  "related": 0.78
+ },
+ "source": "swap/order:D090-50A70 x8192",
+ "why": "Hunted on the round-1 psx cart, picked by eye."
+}

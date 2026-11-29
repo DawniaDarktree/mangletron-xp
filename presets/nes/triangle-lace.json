@@ -1,0 +1,95 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "triangle-lace",
+ "name": "Triangle Lace",
+ "description": "The picture shatters into peach triangles and black lace; total chaos, still breathing.",
+ "look": "chaos",
+ "console": "nes",
+ "suits": [
+  "nes-art",
+  "nes-game"
+ ],
+ "made_on": {
+  "name": "sample-art-diffusion.nes",
+  "sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+  "size": 131088,
+  "path": "sample-art-diffusion.nes"
+ },
+ "recipe": {
+  "seed": 2065941772,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "hellgenie",
+     "domain": "palette",
+     "intensity": 4,
+     "every": 4,
+     "radius": "chunk",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    },
+    {
+     "engine": "pipe",
+     "domain": "oam",
+     "intensity": 128,
+     "every": 1,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    },
+    {
+     "engine": "smash",
+     "domain": "ram",
+     "intensity": 64,
+     "every": 30,
+     "radius": "chunk",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    },
+    {
+     "engine": "pipe",
+     "domain": "rom",
+     "intensity": 8,
+     "every": 15,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": [
+   [
+    210,
+    "rewind_to=134"
+   ],
+   [
+    210,
+    "backoff"
+   ]
+  ]
+ },
+ "frames_sha1": "17a53cb8df7f9eec73304400bb4122dbf69f1a1f",
+ "static_sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 0.8,
+  "diff": 63.1,
+  "colours": 7.2,
+  "edge": 21.99,
+  "motion": 47.48,
+  "score": 0.488,
+  "related": 0.691
+ },
+ "source": "first-pool #c027: live hellgenie/palette x4 e4 + live pipe/oam x128 e1 + live smash/ram x64 e30 + live pipe/rom x8 e15",
+ "why": "The wildest NES keeper: a four-layer stack where the triangle pattern comes from the RAM pipe; it never goes black or freezes."
+}

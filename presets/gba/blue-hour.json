@@ -1,0 +1,89 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "blue-hour",
+ "name": "Blue Hour",
+ "description": "The greens turn deep blue and the pinks turn yellow, mid-clip.",
+ "look": "melty",
+ "console": "gba",
+ "suits": [
+  "gba-video"
+ ],
+ "made_on": {
+  "name": "sample-clip-mode4.gba",
+  "sha1": "eded773f86165c935b9cae8b9b4bf5b83583e4ac",
+  "size": 9308416,
+  "path": "sample-clip-mode4.gba"
+ },
+ "recipe": {
+  "seed": 1348889941,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "frames",
+    "engine": "shift",
+    "mode": "random",
+    "start": 8448,
+    "end": 2608448,
+    "step": 1,
+    "intensity": 2048,
+    "radius": "spread",
+    "seed": 811078231,
+    "length": 16
+   },
+   {
+    "zone_name": "frames",
+    "engine": "vector",
+    "mode": "random",
+    "start": 8448,
+    "end": 2608448,
+    "step": 1,
+    "intensity": 32768,
+    "radius": "burst",
+    "seed": 1755549236,
+    "length": 16
+   }
+  ],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "pipe",
+     "domain": "rom",
+     "intensity": 1024,
+     "every": 15,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": [
+   [
+    115,
+    "rewind_to=39"
+   ],
+   [
+    115,
+    "backoff"
+   ]
+  ]
+ },
+ "frames_sha1": "71b8ff977104b160d296baed7ea4b809d5da4ed9",
+ "static_sha1": "ba5932c32799a4916df1deb0228662babb6b1b70",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 0.8,
+  "diff": 45.66,
+  "colours": 126.8,
+  "edge": 26.16,
+  "motion": 40.92,
+  "score": 0.7905,
+  "related": 0.597
+ },
+ "source": "video-pool #c011: shift/frames:2100-27CD40 x2048 + vector/frames:2100-27CD40 x32768 + live pipe/rom x1024 e15",
+ "why": "Combo whose ROM pipe reaches the palette: a whole new colourway on the motion."
+}

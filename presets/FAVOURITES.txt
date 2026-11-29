@@ -1,0 +1,3 @@
+# Presets the random picks (vj --presets, gallery/from-art --preset, the Glitch Collective producers) favour.
+# One name per line: the slug (see `python3 -m romrot presets list`) or the display name. Blank lines and # comments are ignored.
+# A favourite is about 5x likelier than an ordinary preset. Empty = no bias. A name in REJECTED.txt as well counts as rejected.

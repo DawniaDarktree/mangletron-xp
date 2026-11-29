@@ -1,0 +1,89 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "big-bite",
+ "name": "Big Bite",
+ "description": "The two halves of the face merge into one big munching blob.",
+ "look": "melty",
+ "console": "gbc",
+ "suits": [
+  "gb-game",
+  "gb-art"
+ ],
+ "made_on": {
+  "name": "cgb-acid2.gbc",
+  "sha1": "c2514e74e80e10b5a6294ff49ece4ac58ca2ef0d",
+  "size": 32768,
+  "path": "roms/thirdparty/cgb-acid2.gbc"
+ },
+ "recipe": {
+  "seed": 456698205,
+  "warm": 200,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "bank0",
+    "engine": "tileflip",
+    "mode": "random",
+    "start": 336,
+    "end": 16384,
+    "step": 1,
+    "intensity": 32,
+    "radius": "spread",
+    "seed": 1959457715,
+    "length": 16
+   }
+  ],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "cluster",
+     "domain": "oam",
+     "intensity": 64,
+     "every": 30,
+     "radius": "spread",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    },
+    {
+     "engine": "pipe",
+     "domain": "rom",
+     "intensity": 64,
+     "every": 1,
+     "radius": "spread",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    },
+    {
+     "engine": "cluster",
+     "domain": "vram",
+     "intensity": 128,
+     "every": 15,
+     "radius": "chunk",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "d3d231b8b6b1a24934121241f13cdb1f37296a5e",
+ "static_sha1": "7fa8c6473a5896e644d639e283d33c26f4556de9",
+ "metrics": {
+  "blank": 0.1,
+  "coverage": 0.8,
+  "diff": 32.23,
+  "colours": 2.9,
+  "edge": 5.09,
+  "motion": 11.56,
+  "score": 0.2467,
+  "related": 0.728
+ },
+ "source": "first-pool #c146: tileflip/bank0:150-4000 x32 + live cluster/oam x64 e30 + live pipe/rom x64 e1 + live cluster/vram x128 e15",
+ "why": "Four-layer combo where the map gets merged: the strangest new shape in the pool."
+}

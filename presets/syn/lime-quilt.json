@@ -1,0 +1,64 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "lime-quilt",
+ "name": "Lime Quilt",
+ "description": "Colours and sound samples damaged together: a lime patchwork with a hiss underneath.",
+ "look": "melty",
+ "console": "syn",
+ "suits": [
+  "syn-cart"
+ ],
+ "made_on": {
+  "name": "round1-syn.gba",
+  "sha1": "19d69aceb55b2ce8b243cf6f5c93fcab60bb0e8f",
+  "size": 124416,
+  "path": "roms/starters/round1-syn.gba"
+ },
+ "recipe": {
+  "seed": 420443430,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "palette",
+    "engine": "lerp",
+    "mode": "random",
+    "start": 8448,
+    "end": 8960,
+    "step": 1,
+    "intensity": 32,
+    "radius": "burst",
+    "seed": 1846890081,
+    "length": 16
+   },
+   {
+    "zone_name": "samples",
+    "engine": "pipe",
+    "mode": "random",
+    "start": 9216,
+    "end": 86016,
+    "step": 1,
+    "intensity": 256,
+    "radius": "chunk",
+    "seed": 2120133344,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "029542aa4f01890fa9a87c33232c9b346d11b795",
+ "static_sha1": "f6de5390ce9518faf8d0bc8d8eab6e3b85db8096",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 45.19,
+  "colours": 156.0,
+  "edge": 37.97,
+  "motion": 9.86,
+  "score": 0.58,
+  "related": 0.651
+ },
+ "source": "lerp/palette:2100-2300 x32 + pipe/samples:2400-15000 x256",
+ "why": "Hunted on the round-1 syn cart, picked by eye."
+}

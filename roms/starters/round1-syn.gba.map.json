@@ -1,0 +1,37 @@
+{
+ "kind": "synesthesia",
+ "console": "gba",
+ "way_in": "picture",
+ "sources": [
+  "04-takes-torso-a.png",
+  "10-chain-pix-damage.jpg"
+ ],
+ "sample_rate": 18157.160173160173,
+ "bytes_per_refresh": 304,
+ "refreshes_per_pass": 253,
+ "seconds": 4.235904734000251,
+ "view_step": 304,
+ "snap": 38400,
+ "flags": 0,
+ "rom_bytes": 124416,
+ "regions": {
+  "samples": {
+   "offset": 9216,
+   "length": 76800,
+   "unit": 1,
+   "what": "the shared bytes: each one is a pixel on screen and a sample in the speaker"
+  },
+  "palette": {
+   "offset": 8448,
+   "length": 512,
+   "unit": 2,
+   "what": "256 colours, 2 bytes each (changes the look, not the sound)"
+  },
+  "header": {
+   "offset": 8196,
+   "length": 24,
+   "unit": 4,
+   "what": "refreshes per pass, sample clock, sound bytes per refresh, view step, view snap, flags"
+  }
+ }
+}

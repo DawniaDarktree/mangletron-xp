@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "magenta-fizz",
+ "name": "Magenta Fizz",
+ "description": "Fully fizzing magenta colours over the picture; loud to look at, the shapes survive.",
+ "look": "chaos",
+ "console": "syn",
+ "suits": [
+  "syn-cart"
+ ],
+ "made_on": {
+  "name": "round1-syn.gba",
+  "sha1": "19d69aceb55b2ce8b243cf6f5c93fcab60bb0e8f",
+  "size": 124416,
+  "path": "roms/starters/round1-syn.gba"
+ },
+ "recipe": {
+  "seed": 1760736535,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "palette",
+    "engine": "cluster",
+    "mode": "random",
+    "start": 8448,
+    "end": 8960,
+    "step": 1,
+    "intensity": 512,
+    "radius": "burst",
+    "seed": 1151277624,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "77d497beeda362b26c1ddd41a6c512ed55d0d12f",
+ "static_sha1": "c9c9a61325a409c913e7a15766348617794ae254",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 42.47,
+  "colours": 156.5,
+  "edge": 30.69,
+  "motion": 11.03,
+  "score": 1.0,
+  "related": 0.705
+ },
+ "source": "cluster/palette:2100-2300 x512",
+ "why": "Hunted on the round-1 syn cart, picked by eye."
+}

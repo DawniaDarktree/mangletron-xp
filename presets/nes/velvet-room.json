@@ -1,0 +1,65 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "velvet-room",
+ "name": "Velvet Room",
+ "description": "Wine-dark backdrop with green flecks; the figure stays grey and calm.",
+ "look": "subtle",
+ "console": "nes",
+ "suits": [
+  "nes-art",
+  "nes-game"
+ ],
+ "made_on": {
+  "name": "sample-art-diffusion.nes",
+  "sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+  "size": 131088,
+  "path": "sample-art-diffusion.nes"
+ },
+ "recipe": {
+  "seed": 430103106,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "freeze",
+     "domain": "palette",
+     "intensity": 256,
+     "every": 15,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": [
+   [
+    142,
+    "rewind_to=66"
+   ],
+   [
+    142,
+    "backoff"
+   ]
+  ]
+ },
+ "frames_sha1": "b1fbec07c14ba2ac15eecd2f47ee3e3692585be0",
+ "static_sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 0.9,
+  "diff": 58.3,
+  "colours": 7.3,
+  "edge": 12.27,
+  "motion": 38.24,
+  "score": 0.3407,
+  "related": 0.443
+ },
+ "source": "first-pool #c021: live freeze/palette x256 e15",
+ "why": "Palette freeze: a single colour slot stuck, giving a whole new room tone without touching the drawing."
+}

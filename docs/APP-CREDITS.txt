@@ -1,0 +1,30 @@
+MANGLETRON XP — Workbench v2.0.04
+Dawnia Darkstone (Letsglitchit)
+
+Starter artwork: Dawnia Darkstone / Letsglitchit.
+NES, GBC and GBA favourites carts were made from Dawnia's artwork.
+Their provenance and hashes are recorded in roms/starters/manifest.json.
+The chrome and hypercandy skins are drawn in code.
+
+Emulation cores bundled in the app (libretro builds, loaded at run time):
+  FCEUmm (NES) ............ GPL-2.0
+  SameBoy (GB/GBC) ........ Expat (MIT)
+  mGBA (GBA) .............. MPL-2.0
+  PCSX ReARMed (PlayStation) GPL-2.0
+  BlastEm (Mega Drive) .... GPL-3.0
+Video: FFmpeg 9.0.2 (GPL build: libx264, libx265 and other codecs), run as a separate program.
+Runtime: Python 3.9 (PSF), pygame 2.6.1 (LGPL-2.1) with SDL2 (zlib),
+numpy 2.0.2 (BSD-3-Clause), Pillow 11.3.0 (MIT-CMU) and their bundled libraries.
+57 further libraries (audio/video codecs, image libraries, SDL2 add-ons, GLib, OpenSSL ...) are listed with
+their licences and source addresses in licences/THIRD-PARTY-LIBRARIES.txt.
+Packaged with PyInstaller (GPL-2.0 with bootloader exception).
+Player build tools (not shipped): cc65, RGBDS, ARM GCC and binutils.
+Corruption-engine inspiration: Real-Time Corruptor / RTCV, Red Scientist Labs (MIT).
+
+The full licence texts, and the exact source revision of every bundled part
+(the GPL source offer), are in the app's licences/ folder: SOURCES.txt plus one
+file per licence (inside the app: Contents/Resources/licences/; print them all
+with --licences).
+
+Mangletron XP's own code is free software under the GPL-2.0-or-later (licences/Mangletron-LICENSE.txt). The starter
+artwork, the icon and the name are not covered by that licence.

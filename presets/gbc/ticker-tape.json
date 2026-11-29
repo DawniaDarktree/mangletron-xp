@@ -1,0 +1,53 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "ticker-tape",
+ "name": "Ticker Tape",
+ "description": "The screen fills with scrolling ticker-tape rows in red and green.",
+ "look": "chaos",
+ "console": "gbc",
+ "suits": [
+  "gb-game",
+  "gb-art"
+ ],
+ "made_on": {
+  "name": "cgb-acid2.gbc",
+  "sha1": "c2514e74e80e10b5a6294ff49ece4ac58ca2ef0d",
+  "size": 32768,
+  "path": "roms/thirdparty/cgb-acid2.gbc"
+ },
+ "recipe": {
+  "seed": 1066795527,
+  "warm": 200,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "bank0",
+    "engine": "pipe",
+    "mode": "random",
+    "start": 336,
+    "end": 16384,
+    "step": 1,
+    "intensity": 2048,
+    "radius": "chunk",
+    "seed": 1088891100,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "33cae9d7ad6f98df604566aab33bff5c3e266da7",
+ "static_sha1": "a373c397962b47ac869e9e14b14bedceb291cdee",
+ "metrics": {
+  "blank": 0.1,
+  "coverage": 0.9,
+  "diff": 71.61,
+  "colours": 3.7,
+  "edge": 44.5,
+  "motion": 8.08,
+  "score": 0.2314,
+  "related": 0.389
+ },
+ "source": "first-pool #c129: pipe/bank0:150-4000 x2048",
+ "why": "Static pipe on bank0 of the colour test ROM; loud but the face's position survives."
+}

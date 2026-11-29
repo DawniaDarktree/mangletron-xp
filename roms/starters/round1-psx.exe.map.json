@@ -1,0 +1,109 @@
+{
+ "kind": "ps1-mesh",
+ "console": "psx",
+ "source": null,
+ "shape": "relief",
+ "texture": "09-folk-relic-shrine.jpg",
+ "verts": 625,
+ "faces": 1152,
+ "frames": 120,
+ "path": "wobble",
+ "refreshes_per_frame": 2,
+ "order_stride": 2308,
+ "exe_bytes": 464896,
+ "ram_offset_of_file_offset": "ram = file - 0x800 + 0x10000",
+ "ram_regions": {
+  "pre": [
+   66488,
+   66552
+  ],
+  "lens": [
+   66552,
+   66564
+  ],
+  "timing": [
+   66564,
+   66568
+  ],
+  "frames": [
+   66568,
+   70408
+  ],
+  "verts": [
+   70408,
+   75408
+  ],
+  "faces": [
+   75408,
+   116880
+  ],
+  "order": [
+   116880,
+   393840
+  ],
+  "xy": [
+   393840,
+   396340
+  ],
+  "texture": [
+   396340,
+   527412
+  ]
+ },
+ "regions": {
+  "pre": {
+   "offset": 3000,
+   "length": 64,
+   "unit": 4,
+   "what": "two screen set-up lists: draw area, offset, clear colour and size, which buffer is shown"
+  },
+  "lens": {
+   "offset": 3064,
+   "length": 12,
+   "unit": 4,
+   "what": "screen centre x, y (16.16) and focal length"
+  },
+  "timing": {
+   "offset": 3076,
+   "length": 4,
+   "unit": 4,
+   "what": "screen refreshes per animation frame, minus one (low 5 bits)"
+  },
+  "frames": {
+   "offset": 3080,
+   "length": 3840,
+   "unit": 32,
+   "what": "camera path: per frame a 3x3 rotation matrix (4.12 fixed point) and x, y, z position"
+  },
+  "verts": {
+   "offset": 6920,
+   "length": 5000,
+   "unit": 8,
+   "what": "the model: x, y, z per corner (signed 16-bit each, then 2 spare bytes)"
+  },
+  "faces": {
+   "offset": 11920,
+   "length": 41472,
+   "unit": 36,
+   "what": "one GPU packet per triangle: command+colour, corner slot, texture u,v (x3)"
+  },
+  "order": {
+   "offset": 53392,
+   "length": 276960,
+   "unit": 2,
+   "what": "per frame: triangle numbers in drawing order, 0xFFFF ends the frame"
+  },
+  "xy": {
+   "offset": 330352,
+   "length": 2500,
+   "unit": 4,
+   "what": "scratch: screen positions the console works out each frame (changes while it runs)"
+  },
+  "texture": {
+   "offset": 332852,
+   "length": 131072,
+   "unit": 2,
+   "what": "the picture, 256x256 pixels, 15-bit colour, 2 bytes per pixel"
+  }
+ }
+}

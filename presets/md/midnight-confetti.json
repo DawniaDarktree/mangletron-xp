@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "midnight-confetti",
+ "name": "Midnight Confetti",
+ "description": "Palette slid to deep navy with yellow flecks, like confetti on a dark floor.",
+ "look": "chaos",
+ "console": "md",
+ "suits": [
+  "md-cart"
+ ],
+ "made_on": {
+  "name": "round1-md.gen",
+  "sha1": "a07f738bb8789ed0155702ea830c9665f67eb1b2",
+  "size": 139264,
+  "path": "roms/starters/round1-md.gen"
+ },
+ "recipe": {
+  "seed": 1645862899,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "palette",
+    "engine": "shift",
+    "mode": "random",
+    "start": 2048,
+    "end": 2176,
+    "step": 1,
+    "intensity": 512,
+    "radius": "spread",
+    "seed": 257642595,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "71d69fecb327dae0756e99decafe111a2958d085",
+ "static_sha1": "c7ae6a42c75db7fbe7f13897253cfb9d909a75a3",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 57.82,
+  "colours": 46.0,
+  "edge": 20.74,
+  "motion": 0.0,
+  "score": 0.7,
+  "related": 0.691
+ },
+ "source": "shift/palette:800-880 x512",
+ "why": "Hunted on the round-1 md cart, picked by eye."
+}

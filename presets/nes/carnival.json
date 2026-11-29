@@ -1,0 +1,66 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "carnival",
+ "name": "Carnival",
+ "description": "Blue and green palette blasts trade places every quarter second.",
+ "look": "rhythmic",
+ "console": "nes",
+ "suits": [
+  "nes-art",
+  "nes-game"
+ ],
+ "made_on": {
+  "name": "sample-art-diffusion.nes",
+  "sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+  "size": 131088,
+  "path": "sample-art-diffusion.nes"
+ },
+ "recipe": {
+  "seed": 2190866880,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 15,
+   "layers": [
+    {
+     "engine": "hellgenie",
+     "domain": "palette",
+     "intensity": 8,
+     "every": 4,
+     "radius": "chunk",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    },
+    {
+     "engine": "freeze",
+     "domain": "palette",
+     "intensity": 16,
+     "every": 15,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "46acba30e4f9c817ff82af6c9035f512bca9a6e3",
+ "static_sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 0.9,
+  "diff": 69.06,
+  "colours": 10.1,
+  "edge": 20.18,
+  "motion": 74.34,
+  "score": 0.4999,
+  "related": 0.488
+ },
+ "source": "hand stack: first-pool/c017 + first-pool/c019 (swap 15): live hellgenie/palette x8 e4 + live freeze/palette x16 e15",
+ "why": "Hand stack: Pool Party and a green palette freeze alternating every 15 frames. The fastest rhythm in the library."
+}

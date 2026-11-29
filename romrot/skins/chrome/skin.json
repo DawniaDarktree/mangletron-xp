@@ -1,0 +1,24 @@
+{
+  "name": "chrome",
+  "product": "MANGLETRON XP",
+  "version": "v2.0.04 PLATINUM",
+  "tagline": "REAL-TIME CARTRIDGE DESTROYER  //  dawnsoft audio-visual labs",
+  "sticker": "NEW!|PRO|EDITION",
+  "screen_label": "VIDEO OUT  (c) 2002",
+  "painter": "brushed",
+  "seed": 2002,
+  "brush": 9,
+  "face_top": "#c9ced6",
+  "face_bottom": "#7d848f",
+  "logo_size": 58,
+  "logo_gradient": ["#ffffff", "#eef4fb", "#9cb0c6", "#56677c", "#d3e0ee", "#ffffff"],
+  "colors": {
+    "bevel_hi": "#ffffff", "bevel_lo": "#30343a", "engrave": "#f2f4f7", "label": "#1d2633",
+    "panel": "#5d636c", "bezel": "#3b4048", "screw": "#a9b0ba",
+    "button": "#8e96a2", "button_down": "#6c737d", "button_text": "#10161e", "button_text_lit": "#fff6e8",
+    "lit": "#ff3b1f", "knob": "#c3cad4", "knob_mark": "#ff3b1f",
+    "led": "#39ff6a", "led2": "#ffb21c", "led_off": "#1d3324", "led_bg": "#0a0f0b", "vu_mid": "#ffe23a", "vu_hot": "#ff3b1f",
+    "lcd_bg": "#9fc27a", "lcd_text": "#1a2a12",
+    "logo_outline": "#0b1a33", "sticker": "#ffd21f", "sticker_text": "#c4001a"
+  }
+}

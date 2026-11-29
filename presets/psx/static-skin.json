@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "static-skin",
+ "name": "Static Skin",
+ "description": "The texture is frozen into television static while the 3D shape keeps spinning clean underneath.",
+ "look": "chaos",
+ "console": "psx",
+ "suits": [
+  "psx-cart"
+ ],
+ "made_on": {
+  "name": "round1-psx.exe",
+  "sha1": "89fc847dd986486c24e3bf117bc67c7373d1aad2",
+  "size": 464896,
+  "path": "roms/starters/round1-psx.exe"
+ },
+ "recipe": {
+  "seed": 1039726761,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "texture",
+    "engine": "freeze",
+    "mode": "random",
+    "start": 332852,
+    "end": 463924,
+    "step": 1,
+    "intensity": 8192,
+    "radius": "spread",
+    "seed": 1641177543,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "b3069e95cc74ce5c60e46823bd3175d0a8490bd7",
+ "static_sha1": "ecae01b03a1d426661d07990dc928778b23602e0",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 8.63,
+  "colours": 1513.0,
+  "edge": 8.31,
+  "motion": 27.31,
+  "score": 0.6758,
+  "related": 0.958
+ },
+ "source": "freeze/texture:51434-71434 x8192",
+ "why": "Hunted on the round-1 psx cart, picked by eye."
+}

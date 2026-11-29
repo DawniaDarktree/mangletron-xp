@@ -1,0 +1,53 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "red-lines",
+ "name": "Red Lines",
+ "description": "Red and black scanlines streak through the green face.",
+ "look": "shattered",
+ "console": "gbc",
+ "suits": [
+  "gb-game",
+  "gb-art"
+ ],
+ "made_on": {
+  "name": "cgb-acid2.gbc",
+  "sha1": "c2514e74e80e10b5a6294ff49ece4ac58ca2ef0d",
+  "size": 32768,
+  "path": "roms/thirdparty/cgb-acid2.gbc"
+ },
+ "recipe": {
+  "seed": 1277438780,
+  "warm": 200,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "bank0",
+    "engine": "cluster",
+    "mode": "random",
+    "start": 336,
+    "end": 16384,
+    "step": 1,
+    "intensity": 512,
+    "radius": "chunk",
+    "seed": 1443234472,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "9910361abdf956b62736353d9410e5cd3ee8ad38",
+ "static_sha1": "da8f03a4ddf2c17174417ec0ab1e90e451650061",
+ "metrics": {
+  "blank": 0.1,
+  "coverage": 0.9,
+  "diff": 27.05,
+  "colours": 3.7,
+  "edge": 14.91,
+  "motion": 6.69,
+  "score": 0.41,
+  "related": 0.809
+ },
+ "source": "first-pool #c140: cluster/bank0:150-4000 x512",
+ "why": "Static cluster on bank0: colour attribute damage that looks like a broken CRT."
+}

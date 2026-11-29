@@ -1,0 +1,56 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "mosaic-collapse",
+ "name": "Mosaic Collapse",
+ "description": "The whole image breaks into a grid of borrowed tiles; the figure is a rumour.",
+ "look": "shattered",
+ "console": "nes",
+ "suits": [
+  "nes-art",
+  "nes-game"
+ ],
+ "made_on": {
+  "name": "sample-art-diffusion.nes",
+  "sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+  "size": 131088,
+  "path": "sample-art-diffusion.nes"
+ },
+ "recipe": {
+  "seed": 1437863695,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "distortion",
+     "domain": "nametable",
+     "intensity": 362,
+     "every": 2,
+     "radius": "spread",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": []
+ },
+ "frames_sha1": "ee04db8925f50ad70a45505a4e9d50128df4df01",
+ "static_sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 0.7,
+  "diff": 35.59,
+  "colours": 6.3,
+  "edge": 24.72,
+  "motion": 69.78,
+  "score": 0.4945,
+  "related": 0.683
+ },
+ "source": "first-pool #c009: live distortion/nametable x362 e2",
+ "why": "The furthest a nametable hit goes before it's just noise: the silhouette is still findable, everything else is a tile storm."
+}

@@ -1,0 +1,147 @@
+{
+  "app": "Mangletron XP",
+  "version": "2.0.04",
+  "pinned": "2026-11-15",
+  "notes": [
+    "Exact revisions of every third-party part that ships inside Mangletron XP.app, for the GPL source offer.",
+    "scripts/pin_sources.py checks the cores on disk against this file before every build and renders packaging/licences/SOURCES.txt from it.",
+    "Core sha256/version come from the binary (--write refreshes them); the commit fields were resolved by hand from each core's version string via the GitHub API and must be re-resolved whenever a core is re-downloaded.",
+    "genesis_plus_gx is never bundled (non-commercial licence)."
+  ],
+  "buildbot": "https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/",
+  "cores": {
+    "fceumm": {
+      "library": "FCEUmm",
+      "system": "NES",
+      "version": "(SVN) ac0d00a",
+      "sha256": "5d1db7d31c0dc810ad44888d7a00ea1b77897f9d0d883ec81954694cbfb6fc60",
+      "downloaded": "2026-10-15",
+      "licence": "GPL-2.0",
+      "licence_file": "FCEUmm-COPYING.txt",
+      "repo": "https://github.com/libretro/libretro-fceumm",
+      "commit": "ac0d00a7fc01166f84c7bac01d1084ebfd2b865e",
+      "commit_date": "2026-10-11"
+    },
+    "sameboy": {
+      "library": "SameBoy",
+      "system": "Game Boy / Game Boy Color",
+      "version": "1.0.4 c87d256",
+      "sha256": "10b15b7acddd18414d066a4a90f7cf0ea0999ac1ffa66deec7d6ef609060977a",
+      "downloaded": "2026-10-15",
+      "licence": "Expat (MIT)",
+      "licence_file": "SameBoy-LICENSE.txt",
+      "repo": "https://github.com/LIJI32/SameBoy",
+      "commit": "c87d2565ea2eef1d342d0828c041ca71b5784aff",
+      "commit_date": "2026-10-09"
+    },
+    "mgba": {
+      "library": "mGBA",
+      "system": "Game Boy Advance",
+      "version": "0.11-212-7a12d6d",
+      "sha256": "54ae92e80b012013f6d777fb3158b9f925be22c97896049b8549614d7514f505",
+      "downloaded": "2026-10-15",
+      "licence": "MPL-2.0",
+      "licence_file": "mGBA-LICENSE.txt",
+      "repo": "https://github.com/mgba-emu/mgba",
+      "commit": "7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6",
+      "commit_date": "2026-09-17"
+    },
+    "pcsx_rearmed": {
+      "library": "PCSX-ReARMed",
+      "system": "PlayStation",
+      "version": "r26 c881679",
+      "sha256": "7f5aaf84d5dc74ab36cdab2817a5125bb956ba750aeb84a17c1989c5efffb19d",
+      "downloaded": "2026-10-15",
+      "licence": "GPL-2.0",
+      "licence_file": "PCSX-ReARMed-COPYING.txt",
+      "repo": "https://github.com/libretro/pcsx_rearmed",
+      "commit": "c8816799b50388e61cfe237fe2cdbb7d8175f20a",
+      "commit_date": "2026-10-01"
+    },
+    "blastem": {
+      "library": "BlastEm",
+      "system": "Mega Drive / Genesis",
+      "version": "1.0.1-pre",
+      "sha256": "399f023beb929bef8c75221e8408f2d36430af61da304fa082dc584fe264fdff",
+      "downloaded": "2026-11-13",
+      "licence": "GPL-3.0",
+      "licence_file": "BlastEm-COPYING.txt",
+      "repo": "https://github.com/libretro/blastem",
+      "commit": "ec73825ece2a",
+      "commit_date": "2026-11-08",
+      "commit_note": "BlastEm's version string carries no git hash. This is the newest commit on libretro/blastem (branch libretro) before the 2026-11-13 download, so it is the best available pin, not a proof. Upstream Mercurial: https://www.retrodev.com/repos/blastem"
+    }
+  },
+  "programs": {
+    "ffmpeg": {
+      "version": "9.0.2",
+      "package": "Homebrew ffmpeg 9.0.2_1 (GPL build: --enable-gpl --enable-version3), relinked into the app by PyInstaller",
+      "licence": "GPL-3.0-or-later (this build)",
+      "licence_file": "FFmpeg-LICENSE.md",
+      "also": [
+        "GPL-2.0.txt",
+        "GPL-3.0.txt",
+        "LGPL-2.1.txt",
+        "LGPL-3.0.txt"
+      ],
+      "source": "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz",
+      "formula": "https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/f/ffmpeg.rb"
+    },
+    "x264": {
+      "version": "r3222",
+      "package": "Homebrew x264 r3222 (libx264, used by REC and HARVEST clips)",
+      "licence": "GPL-2.0-or-later",
+      "licence_file": "x264-COPYING.txt",
+      "repo": "https://code.videolan.org/videolan/x264",
+      "commit": "b35605ace3ddf7c1a5d67a2eb553f034aef41d55",
+      "source": "https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.gz"
+    },
+    "x265": {
+      "version": "4.3",
+      "package": "Homebrew x265 4.3 (libx265)",
+      "licence": "GPL-2.0-or-later",
+      "licence_file": "x265-COPYING.txt",
+      "source": "https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz"
+    }
+  },
+  "runtime": {
+    "python": {
+      "version": "3.9.6",
+      "package": "Python3.framework from Xcode command line tools",
+      "licence": "PSF-2.0",
+      "licence_file": "Python-LICENSE.txt",
+      "source": "https://www.python.org/ftp/python/3.9.6/Python-3.9.6.tar.xz"
+    },
+    "pygame": {
+      "version": "2.6.1",
+      "package": "pygame 2.6.1 wheel (bundles SDL2 2.28.4, SDL2_image, SDL2_mixer, SDL2_ttf and their codecs)",
+      "licence": "LGPL-2.1",
+      "licence_file": "pygame-LGPL.txt",
+      "also": [
+        "SDL2-LICENSE.txt"
+      ],
+      "source": "https://github.com/pygame/pygame/archive/refs/tags/2.6.1.zip"
+    },
+    "numpy": {
+      "version": "2.0.2",
+      "package": "numpy 2.0.2 wheel (bundles OpenBLAS and the gfortran runtime; their notices are in the licence file)",
+      "licence": "BSD-3-Clause",
+      "licence_file": "numpy-LICENSE.txt",
+      "source": "https://github.com/numpy/numpy/releases/tag/v2.0.2"
+    },
+    "pillow": {
+      "version": "11.3.0",
+      "package": "Pillow 11.3.0 wheel (bundles libjpeg, libpng, libtiff, libwebp, openjpeg, freetype, harfbuzz, lcms2, libavif, zlib-ng, xz; notices in the licence file)",
+      "licence": "MIT-CMU",
+      "licence_file": "Pillow-LICENSE.txt",
+      "source": "https://github.com/python-pillow/Pillow/releases/tag/11.3.0"
+    },
+    "pyinstaller": {
+      "version": "6.16.0",
+      "package": "PyInstaller 6.16.0 bootloader (GPL-2.0 with the bootloader exception: the app it starts is not bound by the GPL)",
+      "licence": "GPL-2.0 with exception",
+      "licence_file": "PyInstaller-COPYING.txt",
+      "source": "https://github.com/pyinstaller/pyinstaller/releases/tag/v6.16.0"
+    }
+  }
+}

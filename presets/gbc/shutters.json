@@ -1,0 +1,53 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "shutters",
+ "name": "Shutters",
+ "description": "Grey bars slice through the face like half-open shutters.",
+ "look": "shattered",
+ "console": "gbc",
+ "suits": [
+  "gb-game",
+  "gb-art"
+ ],
+ "made_on": {
+  "name": "dmg-acid2.gb",
+  "sha1": "e04b6f1b754fca299bea97fc54d00763a6f6b3ef",
+  "size": 32768,
+  "path": "roms/thirdparty/dmg-acid2.gb"
+ },
+ "recipe": {
+  "seed": 408084568,
+  "warm": 200,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "bank0",
+    "engine": "vector",
+    "mode": "random",
+    "start": 336,
+    "end": 16384,
+    "step": 1,
+    "intensity": 256,
+    "radius": "burst",
+    "seed": 342900125,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "0f3fc2824d82fcad30d1d679df307ebfad83634f",
+ "static_sha1": "6d00ac126687e52f3d446be93a94a82fe80c77b8",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 7.87,
+  "colours": 4.0,
+  "edge": 17.55,
+  "motion": 0.0,
+  "score": 0.2041,
+  "related": 0.876
+ },
+ "source": "first-pool #c084: vector/bank0:150-4000 x256",
+ "why": "Static vector on bank0: hits the map-drawing code so whole rows repeat. Clear and graphic."
+}

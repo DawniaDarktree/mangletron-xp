@@ -1,0 +1,65 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "rust-belt",
+ "name": "Rust Belt",
+ "description": "Everything oxidises to burnt orange; the figure survives as grey stone.",
+ "look": "melty",
+ "console": "nes",
+ "suits": [
+  "nes-art",
+  "nes-game"
+ ],
+ "made_on": {
+  "name": "sample-art-diffusion.nes",
+  "sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+  "size": 131088,
+  "path": "sample-art-diffusion.nes"
+ },
+ "recipe": {
+  "seed": 319728525,
+  "warm": 0,
+  "frames": 240,
+  "static": [],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "freeze",
+     "domain": "palette",
+     "intensity": 512,
+     "every": 15,
+     "radius": "burst",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": [
+   [
+    142,
+    "rewind_to=66"
+   ],
+   [
+    142,
+    "backoff"
+   ]
+  ]
+ },
+ "frames_sha1": "426e90e9a5655d29d3587dbf6bea81d0003b12c1",
+ "static_sha1": "ec5fc0080ec7ac8e8e2a98949c09d3905fb3e7df",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 0.8,
+  "diff": 50.78,
+  "colours": 6.9,
+  "edge": 16.09,
+  "motion": 45.44,
+  "score": 0.3944,
+  "related": 0.548
+ },
+ "source": "first-pool #c022: live freeze/palette x512 e15",
+ "why": "Same mechanism as Velvet Room on another slot; warm where that one is cold, so they pair well in a set."
+}

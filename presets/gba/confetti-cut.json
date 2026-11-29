@@ -1,0 +1,89 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "confetti-cut",
+ "name": "Confetti Cut",
+ "description": "Rainbow confetti flickers through the clip.",
+ "look": "rhythmic",
+ "console": "gba",
+ "suits": [
+  "gba-video"
+ ],
+ "made_on": {
+  "name": "sample-clip-mode4.gba",
+  "sha1": "eded773f86165c935b9cae8b9b4bf5b83583e4ac",
+  "size": 9308416,
+  "path": "sample-clip-mode4.gba"
+ },
+ "recipe": {
+  "seed": 610302922,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "frames",
+    "engine": "shift",
+    "mode": "random",
+    "start": 8448,
+    "end": 2608448,
+    "step": 1,
+    "intensity": 13293,
+    "radius": "spread",
+    "seed": 1743830816,
+    "length": 16
+   },
+   {
+    "zone_name": "frames",
+    "engine": "shift",
+    "mode": "random",
+    "start": 8448,
+    "end": 2608448,
+    "step": 1,
+    "intensity": 47933,
+    "radius": "spread",
+    "seed": 1442847761,
+    "length": 16
+   }
+  ],
+  "live": {
+   "start_at": 20,
+   "swap": 30,
+   "layers": [
+    {
+     "engine": "pipe",
+     "domain": "rom",
+     "intensity": 3751,
+     "every": 8,
+     "radius": "spread",
+     "step": 1,
+     "mode": "random",
+     "length": 4
+    }
+   ]
+  },
+  "events": [
+   [
+    231,
+    "rewind_to=155"
+   ],
+   [
+    231,
+    "backoff"
+   ]
+  ]
+ },
+ "frames_sha1": "b0215b615b8e96a7b40b4ce27559f2731e26630f",
+ "static_sha1": "ad893dc40882611293da6f76c0a1722da160b2ac",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 44.5,
+  "colours": 152.3,
+  "edge": 34.56,
+  "motion": 61.49,
+  "score": 0.948,
+  "related": 0.784
+ },
+ "source": "romrot hunt --mutate video-pool/c015, neighbour c002: shift/frames:2100-27CD40 x13293 + shift/frames:2100-27CD40 x47933 + live pipe/rom x3751 e8",
+ "why": "Mutant of video-pool c015: lighter frame damage than Night Mosaic, so the clip stays green and pink under the flecks."
+}

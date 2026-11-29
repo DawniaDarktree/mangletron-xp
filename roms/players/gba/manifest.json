@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "sources": {
+    "crt0.s": "4853e783e9a9119ef75a7074aaea91fed871aa92fef9c20374e940448359e8fd",
+    "gba.ld": "eaf2d0cf449e2d0ef41963c0c8fe25d034022cb9037d04801d76ca9630e54c9d",
+    "player.c": "aa33a13fddc70b7fe2fc6483f435f462e3dd4c24cde47d69877bba9cbd8053cc",
+    "tiles.c": "714651e5c0000834f0eb26531fcb5fc3e252c8e48a4ad4998ec6ac186692075e",
+    "synesthesia.c": "57191b7208a9846b09435db57ba21d322086820ad5325b41aae268940f621c97"
+  },
+  "tools": {
+    "arm-none-eabi-gcc": "arm-none-eabi-gcc (GCC) 16.2.0",
+    "arm-none-eabi-objcopy": "GNU objcopy (GNU Binutils) 2.47.20260726"
+  },
+  "flags": [
+    "-mcpu=arm7tdmi",
+    "-marm",
+    "-O2",
+    "-ffreestanding",
+    "-nostdlib",
+    "-fno-builtin",
+    "-fno-tree-loop-distribute-patterns",
+    "-Wall",
+    "-Werror"
+  ],
+  "players": {
+    "player.c": {
+      "file": "video.bin",
+      "size": 556,
+      "sha256": "327d0863995a6d8185f79f3fb516a58a46dfaa0bf72aee0dc77977e8184e043e"
+    },
+    "tiles.c": {
+      "file": "tiles.bin",
+      "size": 812,
+      "sha256": "ce69c6fa3d643c10fe37c17050ce1f8ff00567acf8494d61ee921c7d7ad58508"
+    },
+    "synesthesia.c": {
+      "file": "synesthesia.bin",
+      "size": 724,
+      "sha256": "e873010c1d59ebf355c7a4da9d3aa59922ded0be28cf5e5226a062be427c0da5"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+ "romrot_preset": 1,
+ "origin": "curated",
+ "slug": "violet-shard",
+ "name": "Violet Shard",
+ "description": "Smashed draw order with a violet blade across the frame; the relief is still there.",
+ "look": "shattered",
+ "console": "psx",
+ "suits": [
+  "psx-cart"
+ ],
+ "made_on": {
+  "name": "round1-psx.exe",
+  "sha1": "89fc847dd986486c24e3bf117bc67c7373d1aad2",
+  "size": 464896,
+  "path": "roms/starters/round1-psx.exe"
+ },
+ "recipe": {
+  "seed": 241907855,
+  "warm": 0,
+  "frames": 240,
+  "static": [
+   {
+    "zone_name": "order",
+    "engine": "smash",
+    "mode": "random",
+    "start": 53392,
+    "end": 330352,
+    "step": 1,
+    "intensity": 8192,
+    "radius": "spread",
+    "seed": 853454832,
+    "length": 16
+   }
+  ],
+  "events": []
+ },
+ "frames_sha1": "60fbfd61c3206714f46b6b5363d6f9748b815de8",
+ "static_sha1": "490c3c2ffa6b2e0f02012d228395c31b3a8cc8ec",
+ "metrics": {
+  "blank": 0.0,
+  "coverage": 1.0,
+  "diff": 20.61,
+  "colours": 615.5,
+  "edge": 7.66,
+  "motion": 33.08,
+  "score": 0.8896,
+  "related": 0.797
+ },
+ "source": "smash/order:D090-50A70 x8192",
+ "why": "Hunted on the round-1 psx cart, picked by eye."
+}

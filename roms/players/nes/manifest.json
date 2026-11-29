@@ -1,0 +1,595 @@
+{
+  "schema": 1,
+  "file": "slideshow.bin.zlib",
+  "size": 8585,
+  "sha256": "123fa8505dcb939b35cf9f74a5a2bd8684e9ea950b4a22fa9c98dbcc1a4c1319",
+  "unpacked_size": 1458176,
+  "sources": {
+    "slideshow.s": "ef7745dc594dfeef62fd57def68bc8b3bf213baa572b4fdf88c950648ec38740",
+    "slideshow.cfg": "cb766606cea5b74d1ef587171be69f7df97adb9afccf53feb999718dbcdea5ee"
+  },
+  "tools": {
+    "ca65": "ca65 V2.18 - N/A",
+    "ld65": "ld65 V2.18 - N/A"
+  },
+  "base_delay": 4660,
+  "players": {
+    "1-manual": {
+      "offset": 0,
+      "sha256": "de955469bb4b7cc3b049a3707da1b7b5c82ea77e9e92ed3c0a1b092fa096b902",
+      "delay_offsets": []
+    },
+    "2-manual": {
+      "offset": 16384,
+      "sha256": "c7bb10b2d85ef3b7dbb16136c85e713abd3faae1556d9d5391ccd8d13be38f12",
+      "delay_offsets": []
+    },
+    "2-timed": {
+      "offset": 32768,
+      "sha256": "9673ee354e2cc5783e25f40c91d8bb5976732ebcdaa1df4c88ce50a5caa7a81c",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "3-manual": {
+      "offset": 49152,
+      "sha256": "6b9eef834266aee29e8eb0c5b91fc252f7cf9b54e88272123f2ffdf41ad32be9",
+      "delay_offsets": []
+    },
+    "3-timed": {
+      "offset": 65536,
+      "sha256": "f62d40ff7d29040b614911fd9d75766914aea3efbffdc2b36cc8e949d57fd316",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "4-manual": {
+      "offset": 81920,
+      "sha256": "54a128b0817052159cf4555ae2407d1ce6b5a1f70fbca5adec1868cc0e1eeeeb",
+      "delay_offsets": []
+    },
+    "4-timed": {
+      "offset": 98304,
+      "sha256": "a75225cd1caf1c85add5c7a9122912c211bf52b3ecc6d5205e5355bc96af406c",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "5-manual": {
+      "offset": 114688,
+      "sha256": "47e99d233d0f5ed8a5834d326c0b22da239028db759a835ba082b470b0630315",
+      "delay_offsets": []
+    },
+    "5-timed": {
+      "offset": 131072,
+      "sha256": "6028d714c153b767571ef62826056382fc3a84fa9a043408b5136d3905f723af",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "6-manual": {
+      "offset": 147456,
+      "sha256": "0f2ca927287e498480e22d066fb4c9c02c915c5d708492786da4af2c7cf0b906",
+      "delay_offsets": []
+    },
+    "6-timed": {
+      "offset": 163840,
+      "sha256": "99f6d09fbe6c568143e6d657477fdad6d494129e335e92cdb266a71439b03cc9",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "7-manual": {
+      "offset": 180224,
+      "sha256": "ddcbf9d8063f9a5e93828568254f8c0055b5803d509b188f39fafa0463770af9",
+      "delay_offsets": []
+    },
+    "7-timed": {
+      "offset": 196608,
+      "sha256": "bfdd0946c54042f1e3b207381a3517d8bfa7ad639caab3c0f26161f7eda4d2f4",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "8-manual": {
+      "offset": 212992,
+      "sha256": "1c7d7fdeccbd417df8c435120467e2280086c11a37c7c9fc2f90a62dfc2150f9",
+      "delay_offsets": []
+    },
+    "8-timed": {
+      "offset": 229376,
+      "sha256": "260b272c32a7992c5d31390389c6f94b3dbf651bf73a066b03f0de353ef72065",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "9-manual": {
+      "offset": 245760,
+      "sha256": "282c978f91f8dfdba425c4e1b49c8c6bc3c0fa45f3834befe2554cb250b0ac78",
+      "delay_offsets": []
+    },
+    "9-timed": {
+      "offset": 262144,
+      "sha256": "cf81c66750a2b58ac491dcce38d8c3a2ea5107708f18a13041e4e8e006064ea2",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "10-manual": {
+      "offset": 278528,
+      "sha256": "330b9825dd6553203b535f54ee3ec20f92b34f2c6c8d6d7677087318ea4724ce",
+      "delay_offsets": []
+    },
+    "10-timed": {
+      "offset": 294912,
+      "sha256": "dada5af57c6a60ac656e70c7eaa5c0fa7cbdf1c90b44bdf3537019743becd022",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "11-manual": {
+      "offset": 311296,
+      "sha256": "0e0e600683f744e7c13a80dfc7105c1c2803a47bc125c80cb4d1ed29b256a8b4",
+      "delay_offsets": []
+    },
+    "11-timed": {
+      "offset": 327680,
+      "sha256": "67463ba162f6f945c3a6722f15052e61594ed027316898df02b7fb33e253049b",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "12-manual": {
+      "offset": 344064,
+      "sha256": "cb28f388cfdd11353169a79a4d02ad833a8bf7c3d42c4f37ac9f24f5a8f6975f",
+      "delay_offsets": []
+    },
+    "12-timed": {
+      "offset": 360448,
+      "sha256": "51baeab40ba5626d6c48a436a025f35bd7e0047b1493293ce7a01e0c9aa2aaa3",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "13-manual": {
+      "offset": 376832,
+      "sha256": "404d0aae6307abd7604ced7ece6af500c5e7235a2f4ce8a8e90abf45b75f2061",
+      "delay_offsets": []
+    },
+    "13-timed": {
+      "offset": 393216,
+      "sha256": "a8fdca0c6edfd9701a2f2acaa2026efad3fdb9c81e5bebd8b52f0defd3f7b32e",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "14-manual": {
+      "offset": 409600,
+      "sha256": "3e9738b9e1909f546ffdf9a8e5a02c1985113ef8cfe1dcb322a38dc6dc165945",
+      "delay_offsets": []
+    },
+    "14-timed": {
+      "offset": 425984,
+      "sha256": "e5e79219ef4a6680bedd293de2efbea2a70f304863049e8a4e7a74909fd4f761",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "15-manual": {
+      "offset": 442368,
+      "sha256": "8df0d2ab2b82df89141fb8d25475997b718d4941b00b80f1154b3357eea88fbc",
+      "delay_offsets": []
+    },
+    "15-timed": {
+      "offset": 458752,
+      "sha256": "f41dee58863a1d6a747bb9e460d29381a063f79f0130817c18c652f18b36e572",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "16-manual": {
+      "offset": 475136,
+      "sha256": "e7d5a8a348a6b659c457ae0c47da20982ca6a35b80e89e68d04b72a4c751b778",
+      "delay_offsets": []
+    },
+    "16-timed": {
+      "offset": 491520,
+      "sha256": "8b4d9bc313ac275883c2408f750ccbfcc61c566f4d812a7b929c93d457b66d82",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "17-manual": {
+      "offset": 507904,
+      "sha256": "46faf0e4b981e43f1366b87eda7848f94267ee257f855e6dd8bd0edad1ca8a3d",
+      "delay_offsets": []
+    },
+    "17-timed": {
+      "offset": 524288,
+      "sha256": "b3295d0b357d1fc91f7ef0e7590f3c388414d77fafd25ecc8f720ad2588276e9",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "18-manual": {
+      "offset": 540672,
+      "sha256": "0b7389a26df5f313d8d40bdbe0f0c12ffd511c05b5cc6a234d64ab6d6539d296",
+      "delay_offsets": []
+    },
+    "18-timed": {
+      "offset": 557056,
+      "sha256": "b9a0007a45acfab4862aff25f05e4ea3c2395e5b7d14b8bb2cddf268ceb96f53",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "19-manual": {
+      "offset": 573440,
+      "sha256": "3d300da6094a7913408ccf6de21e0cde4d91fe26f7acb3d77b8118355f57759e",
+      "delay_offsets": []
+    },
+    "19-timed": {
+      "offset": 589824,
+      "sha256": "b955cb80394efd9d2162bde16ffa25d1ab7e53aa74b7e08afa2916ad487d0718",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "20-manual": {
+      "offset": 606208,
+      "sha256": "3b3babc67bc12c4527dffac10fb19385674a76680862eb9c1ec6c15e98058a9c",
+      "delay_offsets": []
+    },
+    "20-timed": {
+      "offset": 622592,
+      "sha256": "271eca3d47e3586743608a23ad34ac7403b92b35eb17a8e95e43ebfb33a7f091",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "21-manual": {
+      "offset": 638976,
+      "sha256": "0503c3e87bc14dc0c3d87d749f2ee1ee06beb33c76dad4a117ba3fbc0dcf649f",
+      "delay_offsets": []
+    },
+    "21-timed": {
+      "offset": 655360,
+      "sha256": "1a2505d91c2e6ed50909b841df85bc7eaaea48b2d169e10648e1a42445259ed7",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "22-manual": {
+      "offset": 671744,
+      "sha256": "abaf7e10ed48c56be867727d34b2151e4fde7aad15881bfb3fafdc9ae59bbb03",
+      "delay_offsets": []
+    },
+    "22-timed": {
+      "offset": 688128,
+      "sha256": "61b0ff82a3748c0a5871a7bb727dbb2b6dc923a46779fc63687b9bb88465a56b",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "23-manual": {
+      "offset": 704512,
+      "sha256": "223e1b6192d7e9f57a40f3adfa87cb72d177b36cce1c37d26ca26b9cf4f53c58",
+      "delay_offsets": []
+    },
+    "23-timed": {
+      "offset": 720896,
+      "sha256": "c6be6189e4959952667c31973bd8153af4af6a05f3b64fd3b4e9b16484cde1e8",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "24-manual": {
+      "offset": 737280,
+      "sha256": "9d96fc42f4ef4e573ebb08a7e95e20815ec0f1893ca0ac3cbdf36096db9990de",
+      "delay_offsets": []
+    },
+    "24-timed": {
+      "offset": 753664,
+      "sha256": "bd0aefb4363d9b06a10cae3d97812e60fd3ba71ac120b43696b589c016147db7",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "25-manual": {
+      "offset": 770048,
+      "sha256": "b11fd79c3d5e2f6a1ea70cc982126c485f95fa98ffd446522dd1dc769c3248ff",
+      "delay_offsets": []
+    },
+    "25-timed": {
+      "offset": 786432,
+      "sha256": "e37e182759723724ea01f2a241263cf02ab40ddfc003a94a9dcbf689a229de2a",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "26-manual": {
+      "offset": 802816,
+      "sha256": "56532bcbfbb753dedf6a9c3e54f4117cbd8b3160755cc0e6090ade94daf4639a",
+      "delay_offsets": []
+    },
+    "26-timed": {
+      "offset": 819200,
+      "sha256": "9a1929090de6dabc690088c6983bfaf908391efabb6066b520e0ca772666d6f6",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "27-manual": {
+      "offset": 835584,
+      "sha256": "46edf118f2154eadbc3d01dd4288a7de2af1fd4620daa3cdb3d19ed5ec2fa939",
+      "delay_offsets": []
+    },
+    "27-timed": {
+      "offset": 851968,
+      "sha256": "a71aa29317685921f05ca04dfe14644f3abc8f6f77e666b36e4ecdcb65e24aab",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "28-manual": {
+      "offset": 868352,
+      "sha256": "1ea4da1788257ddc91c93bcfacb51d806b6319d36b383664aabe119e55782f55",
+      "delay_offsets": []
+    },
+    "28-timed": {
+      "offset": 884736,
+      "sha256": "15070b5ee33cc568e0e314d64cedcd42d546336ebcf087b502bec46da3b209a2",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "29-manual": {
+      "offset": 901120,
+      "sha256": "fe5de04d43c86114b6c438d41835b5042fb5b25aca9275d31f5a65d84f02a245",
+      "delay_offsets": []
+    },
+    "29-timed": {
+      "offset": 917504,
+      "sha256": "e6db6286ebb7a0595c2180452a7d8572c7f5790839b3750312385004dde126f3",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "30-manual": {
+      "offset": 933888,
+      "sha256": "ea29af83d09f99d55dac56c009bb5f08571ef02b3e4a05c04d2d8dbedc1be031",
+      "delay_offsets": []
+    },
+    "30-timed": {
+      "offset": 950272,
+      "sha256": "60699769b5e897ff40b6c266482c60e7c151da5e2a5f95883fbfc6ccd3fa45ca",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "31-manual": {
+      "offset": 966656,
+      "sha256": "74fbdea7f894e3d5e1565741f1072f17246d6a2a921e2912e09c0a099c170745",
+      "delay_offsets": []
+    },
+    "31-timed": {
+      "offset": 983040,
+      "sha256": "ede751f428bac932f7f70cf89da067088231547bad82c4ddcbd18743d919459b",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "32-manual": {
+      "offset": 999424,
+      "sha256": "9c16ace1e3677185e04f28f55723175fe49d676849df2dbb7433dc5172f50e13",
+      "delay_offsets": []
+    },
+    "32-timed": {
+      "offset": 1015808,
+      "sha256": "55b85557567fa04f5966132b7bd97427ec7a5e19e52dc0fe1073cf5a145fac80",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "33-manual": {
+      "offset": 1032192,
+      "sha256": "ec3a213af122e76f3325323225d28111c92d64670b146ad2926a0c253b6c2f1e",
+      "delay_offsets": []
+    },
+    "33-timed": {
+      "offset": 1048576,
+      "sha256": "8aaea9fad6d9847174ea44895e8058787a25fe3af9fd602741d3aa933c6c590e",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "34-manual": {
+      "offset": 1064960,
+      "sha256": "18cf834dd950c005a7689dfb79421310efae6513fa4160e04ddceeba4ab9fef6",
+      "delay_offsets": []
+    },
+    "34-timed": {
+      "offset": 1081344,
+      "sha256": "e723d292d2fe4969e675239463c55f673c329c36e1933ab8a66749031703b1bd",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "35-manual": {
+      "offset": 1097728,
+      "sha256": "a408e2826c255af81d4ce4f47cb1237dc53c688497f76f15577e63ac894a7c07",
+      "delay_offsets": []
+    },
+    "35-timed": {
+      "offset": 1114112,
+      "sha256": "f9a2adf0d4e9e549b8e1ddbc360a346beeae95c72f8d467d5f6fba5143f0a8f3",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "36-manual": {
+      "offset": 1130496,
+      "sha256": "f760a9385b6a5a28fb8852cc308544794a8f7e63cfa6270e8a7b7918554db30d",
+      "delay_offsets": []
+    },
+    "36-timed": {
+      "offset": 1146880,
+      "sha256": "0e8cf818e7c16dc30aa3f7cdc81500913d75de3da57627eea2e914c9bc0b5dc4",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "37-manual": {
+      "offset": 1163264,
+      "sha256": "a46ce9e37e1d31abe597ac89e82705acbb9d7272b821961413a87638f1a812c9",
+      "delay_offsets": []
+    },
+    "37-timed": {
+      "offset": 1179648,
+      "sha256": "a1a139934e0db50a7acbe7909adb66ac4944f920bfc3fc7ed8465364d0ebf177",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "38-manual": {
+      "offset": 1196032,
+      "sha256": "25a4f94c9e45cd3f2c6885651e43dac3bbebe08532c4c8455afa715b67f3bc1f",
+      "delay_offsets": []
+    },
+    "38-timed": {
+      "offset": 1212416,
+      "sha256": "2b91842fa2477d6c01663875f75a7a14b0118a957bc2c6116c1d2cd5331a2049",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "39-manual": {
+      "offset": 1228800,
+      "sha256": "32f2d93a898b15bdae6811cd9254648037b393ca67f7e141ab6957bd0f41816a",
+      "delay_offsets": []
+    },
+    "39-timed": {
+      "offset": 1245184,
+      "sha256": "f39aaee7e4d037e4d19374002e15dd63e377c03ee4a01517303e47f708960642",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "40-manual": {
+      "offset": 1261568,
+      "sha256": "42f90c8905e26c90e69c66d73fb8d19e2c44bb6d5c20d8f216b39661993231c4",
+      "delay_offsets": []
+    },
+    "40-timed": {
+      "offset": 1277952,
+      "sha256": "c5660b9df5d84d4258dada41fe7913107a61ebfee8238bc1688976d47047394a",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "41-manual": {
+      "offset": 1294336,
+      "sha256": "7b3dd990989a9f5cb5e5af938129918efdc764eeaaf03d7a1eaf30a7066dcd03",
+      "delay_offsets": []
+    },
+    "41-timed": {
+      "offset": 1310720,
+      "sha256": "c072dc78a10898e3c192ef5e2f94a7461466264352b55e472c834ff73ce9aca2",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "42-manual": {
+      "offset": 1327104,
+      "sha256": "7a2aee0a2d8c9d94ab845cd09595a2cee38cfe6000d6dfab30f260963e7030fa",
+      "delay_offsets": []
+    },
+    "42-timed": {
+      "offset": 1343488,
+      "sha256": "fa4ddc1f2d072ba5fa679f691e480a199c41f22bee7481d6640d3093577e1ccd",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "43-manual": {
+      "offset": 1359872,
+      "sha256": "1dccd3be590f6cefb38ab8f19f327cdc44f1b12c2c08fba6c3f6039e06dedf93",
+      "delay_offsets": []
+    },
+    "43-timed": {
+      "offset": 1376256,
+      "sha256": "cdfd926f726f76aab934dca396554b0a7c79732abd24cd420ee94065355a5848",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "44-manual": {
+      "offset": 1392640,
+      "sha256": "498f26dc9fd3acfd4feebd09b2551dc3655c24cf8c9dc166a8a67f177c379da6",
+      "delay_offsets": []
+    },
+    "44-timed": {
+      "offset": 1409024,
+      "sha256": "8cd86832166ccf887d2ae59633cd1a30114c4fcbc575f6797646c5b9adb0fd54",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    },
+    "45-manual": {
+      "offset": 1425408,
+      "sha256": "22cd84976a09cc058a74e8a08bbf9076b332b7ee693a189fa4689a1308ccdb30",
+      "delay_offsets": []
+    },
+    "45-timed": {
+      "offset": 1441792,
+      "sha256": "abcbdcc53299ced345c4261e77fce5512a47645d874d7bf610acf8adebaabecc",
+      "delay_offsets": [
+        81,
+        85
+      ]
+    }
+  }
+}
