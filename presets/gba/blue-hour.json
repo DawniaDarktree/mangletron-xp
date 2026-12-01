@@ -84,6 +84,6 @@
   "score": 0.7905,
   "related": 0.597
  },
- "source": "video-pool #c011: shift/frames:2100-27CD40 x2048 + vector/frames:2100-27CD40 x32768 + live pipe/rom x1024 e15",
+ "source": " video-pool #c011: shift/frames:2100-27CD40 x2048 + vector/frames:2100-27CD40 x32768 + live pipe/rom x1024 e15",
  "why": "Combo whose ROM pipe reaches the palette: a whole new colourway on the motion."
 }

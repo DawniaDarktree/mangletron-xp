@@ -84,6 +84,6 @@
   "score": 0.2467,
   "related": 0.728
  },
- "source": "first-pool #c146: tileflip/bank0:150-4000 x32 + live cluster/oam x64 e30 + live pipe/rom x64 e1 + live cluster/vram x128 e15",
+ "source": " first-pool #c146: tileflip/bank0:150-4000 x32 + live cluster/oam x64 e30 + live pipe/rom x64 e1 + live cluster/vram x128 e15",
  "why": "Four-layer combo where the map gets merged: the strangest new shape in the pool."
 }

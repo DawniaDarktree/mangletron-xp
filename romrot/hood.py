@@ -23,6 +23,7 @@ Two things for people who want to tinker past the knobs:
    writes are stored in the recipe, so a piece made with your engine replays on a machine that doesn't have it.
    Full guide: docs/HOOD.md.
 """
+from . import platform
 import importlib.util
 import json
 import os
@@ -34,7 +35,7 @@ ENGINE_DIRS_ENV = "ROMROT_ENGINES"
 def engine_dirs():
     """Folders searched for drop-in engines, in order. Missing folders are skipped."""
     out = [Path(p) for p in os.environ.get(ENGINE_DIRS_ENV, "").split(os.pathsep) if p]
-    out.append(Path.home() / "Library" / "Application Support" / "Mangletron XP" / "Engines")
+    out.append(platform.user_data_dir() / "Engines")
     return out
 
 

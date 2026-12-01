@@ -1,5 +1,6 @@
 """Workbench factory: the art -> a playable NES / GBC / GBA ROM (the `from-art` converters, minus the gallery),
 and HARVEST file writing. No pygame here; `bench.Bench` calls these and the tests drive them headlessly."""
+from . import platform
 import json
 import shutil
 import subprocess
@@ -20,9 +21,9 @@ def is_art(path):
 
 
 def _still_to_video(still, out, seconds):
-    ff = shutil.which("ffmpeg")
+    ff = platform.which_ffmpeg()
     if not ff:
-        raise RuntimeError("ffmpeg not found (brew install ffmpeg)")
+        raise RuntimeError(platform.ffmpeg_missing_message())
     r = subprocess.run([ff, "-y", "-loglevel", "error", "-loop", "1", "-i", str(still), "-t", str(seconds), "-r", "15",
                         "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-pix_fmt", "yuv420p", str(out)],
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
@@ -117,5 +118,5 @@ def write_piece(d, frame, meta):
     th = im.copy()
     th.thumbnail((240, 200), Image.NEAREST)
     th.save(str(d / "thumb.png"))
-    (d / "meta.json").write_text(json.dumps(meta, indent=1))
+    (d / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return still

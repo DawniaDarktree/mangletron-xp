@@ -1,4 +1,4 @@
-"""wiggle the cart: transient damage shows, then every frame after it is identical to a clean run; bursts,
+""" wiggle the cart: transient damage shows, then every frame after it is identical to a clean run; bursts,
 sag and taps replay from the recipe / bus log. Each emulator run is its own process (one libretro core per process)."""
 import json
 import subprocess

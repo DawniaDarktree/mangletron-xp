@@ -2,7 +2,7 @@
 
 Every third-party ROM, tool or code idea we use, with licence and URL.
 
-## Third-party test-ROM shelf (, 2026-10-15)
+## Third-party test-ROM shelf (-10-15)
 
 Built from source by `python3 -m romrot shelf` (= `roms/thirdparty/build.sh`, pinned commits). Built ROMs + `SHA1SUMS` live in `roms/thirdparty/`.
 
@@ -15,11 +15,11 @@ Built from source by `python3 -m romrot shelf` (= `roms/thirdparty/build.sh`, pi
 Build tool: rgbds v0.4.2 (https://github.com/gbdev/rgbds @ ede982b, MIT), built locally in `~/.cache/romrot/src` because the acid2 sources use pre-1.0 syntax that brew's rgbds 1.0.4 rejects. Needs `brew install pkgconf libpng`.
 Skipped: super-tilt-bro (not attempted this run, bigger toolchain); christopherpow/nes-test-roms (no licence, never used).
 
-## RTCV engine ideas (, 2026-10-15)
+## RTCV engine ideas (-10-15)
 
 `romrot/corrupt.py` re-implements, in Python, the *behaviour* of the Real-Time Corruptor's corruption engines (Nightmare RANDOM/RANDOMTILT/TILT, Hellgenie, Distortion, Freeze, Pipe, Vector, Cluster) and its blast-radius modes (SPREAD/CHUNK/BURST) and BlastLayer idea (a recorded list of units, replayable and stackable). Source studied: RTCV, https://github.com/redscientistlabs/RTCV, MIT licence, (c) Red Scientist Labs. Lerp, smash, shift and swap are our own additions.
 
-## GBC video player ideas (, 2026-10-15)
+## GBC video player ideas (-10-15)
 
 `romrot/gb/gbvideo.asm` and `romrot/gbvideo.py` are our own code (no third-party code copied). Ideas taken from prior art surveyed in docs/RESEARCH.md (c):
 - LIJI32/GBVideoPlayer2, https://github.com/LIJI32/GBVideoPlayer2 (MIT): full-colour GBC video streamed from a large MBC5 cartridge, with palettes changed per frame. We use its "stream raw frames from MBC5" idea only; its LCD-timing tricks (hundreds of colours per frame) are not used.
@@ -27,7 +27,7 @@ Skipped: super-tilt-bro (not attempted this run, bigger toolchain); christopherp
 - Pan Docs (https://gbdev.io/pandocs/CGB_Registers.html, https://gbdev.io/pandocs/Tile_Data.html, https://gbdev.io/pandocs/Palettes.html): HDMA, VRAM banks, BG attributes, the $8000/$8800 tile addressing that lets two screen buffers share VRAM.
 
 
-## App starter carts (, 2026-11-05)
+## App starter carts (-11-05)
 
 `roms/starters/favourites.nes`, `favourites.gbc` and `favourites.gba` are the
 project's own art players containing Dawnia Darkstone / Letsglitchit's ten
@@ -37,7 +37,7 @@ The owner requested these demo art ROMs for the app. No commercial game or conso
 BIOS is included and no new ROM was downloaded.
 
 Copied read-only inputs (relative to
-`previews//`):
+`previews/`):
 
 - NES: `from-art/roms/art.nes` and its map (own ca65/ld65 slideshow player).
 - GBC: `gbc-tiles/art.gbc` and its map (own RGBDS tile player).
@@ -50,7 +50,7 @@ ship the developer's home-folder paths. SHA-256s and source origins are in
 modified. These are three console versions of the existing favourites selection,
 not three newly selected sets of artworks.
 
-### Prebuilt GBA players (follow-up, 2026-11-05)
+### Prebuilt GBA players ( follow-up, 2026-11-05)
 
 `roms/players/gba/video.bin` and `tiles.bin` are compiled from this project's
 unchanged `romrot/gba/crt0.s`, `player.c`, `tiles.c` and `gba.ld`. They contain no
@@ -61,7 +61,7 @@ them. The build uses `-nostdlib` with no library link arguments. No GCC/binutils
 executable is shipped with these assets. This records provenance, not a new licence
 grant for the project; the release licence decision remains open in APP-LICENCES.md.
 
-### Prebuilt NES slideshow banks (follow-up, 2026-11-05)
+### Prebuilt NES slideshow banks ( follow-up, 2026-11-05)
 
 `roms/players/nes/slideshow.bin.zlib` contains 89 compressed fixed banks from this
 project's unchanged `romrot/nes/slideshow.s` and `slideshow.cfg`. They contain only
@@ -72,7 +72,7 @@ collection and adjacent source/tool/output manifest; ca65/ld65 themselves are no
 included. This is provenance, not a new project licence grant. The final bundle's
 Python/zlib dependencies still need their own notices and binary inventory.
 
-### Prebuilt GBC players (follow-up, 2026-11-05)
+### Prebuilt GBC players ( follow-up, 2026-11-05)
 
 `roms/players/gbc/players.bin.zlib` contains three bank templates from the unchanged
 project assembly `romrot/gb/gbvideo.asm` and `tiles.asm`, plus the existing standard

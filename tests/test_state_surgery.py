@@ -1,4 +1,4 @@
-"""freeze-frame surgery: savestate stretches as live domains, poisonous states caught, replay-identical."""
+""" freeze-frame surgery: savestate stretches as live domains, poisonous states caught, replay-identical."""
 import json
 import subprocess
 import sys

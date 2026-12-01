@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import platform
 from .cores import core_for_rom, fetch_core
 from .runtime import system_dir
 
@@ -121,7 +122,7 @@ def _core_chatter_to_stderr():
         yield
     finally:
         try:
-            C.CDLL(None).fflush(None)   # push the C library's buffered text out while fd 1 is still redirected
+            platform.flush_c_stdio()   # push the C library's buffered text out while fd 1 is still redirected
         except (OSError, AttributeError):
             pass
         os.dup2(saved, 1)
@@ -130,16 +131,12 @@ def _core_chatter_to_stderr():
 
 def _block_sigchld():
     """Keep "a child process exited" (SIGCHLD) away from this thread and the threads a core starts from it.
-    The PlayStation and Mega Drive cores mark the process as traced (ps shows state TX; measured in ), and a
+    The PlayStation and Mega Drive cores mark the process as traced (ps shows state TX; measured in), and a
     traced process is STOPPED by every signal that reaches it, even ignored ones. So the first helper that exited
     (ffmpeg, the state-check worker) froze the whole run: the freeze. A blocked signal is never delivered.
     Python's subprocess does not need it (it waits on the child directly). Threads that already exist (a GUI's)
     are not covered, which is why the Workbench still routes helpers through romrot.spawn."""
-    import signal
-    try:
-        signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGCHLD})
-    except (AttributeError, ValueError, OSError):
-        pass
+    platform.block_child_exit_signal()
 
 
 class Emu:
@@ -150,9 +147,9 @@ class Emu:
         self.options = {k.encode(): str(v).encode() for k, v in (options or {}).items()}
         self.rom = bytes(rom_bytes) if rom_bytes is not None else Path(rom).read_bytes()
         self.core_name = core or core_for_rom(rom)
-        self.as_ = as_  # a named --as preset, resolved against the core's own option list at start-up
+        self.as_ = as_ # a named --as preset, resolved against the core's own option list at start-up
         _block_sigchld()
-        self.lib = C.CDLL(str(fetch_core(self.core_name)))
+        self.lib = platform.load_library(fetch_core(self.core_name))
         self.pixel_format = 0
         self.last = None
         self.buttons = 0  # bitmask of held joypad buttons (see BUTTONS)

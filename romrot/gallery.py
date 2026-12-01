@@ -326,7 +326,7 @@ def build_ladder(rom, data, kind, ref, work, log, label):
             fr = np.load(work / "l.npz")["frames"]
             sc, d = score(fr, ref)
             if d["blank"] >= 0.3:
-                break  # a plain fill (the flat grey NES step 5) is not a ladder step; stronger only stays flat
+                break # a plain fill (the flat grey NES step 5) is not a ladder step; stronger only stays flat
             got.append(dict(it=it, diff=d["diff"], detail=d, recs=recs, buf=buf, rom=cp, sig=signature(fr), score=sc))
             if d["diff"] > LADDER_TOP * 1.3:
                 break
@@ -429,7 +429,7 @@ def make_gallery(roms, out, count=36, picks_per_rom=16, seed=7, log=print, prese
                     tiles.append((title, d / stills[len(stills) // 2]))
                     (out / "recipes").mkdir(exist_ok=True)
                     rel = "recipes/%s-%s.preset.json" % (label, name)
-                    (out / rel).write_text(json.dumps(c, indent=1) + "\n")
+                    (out / rel).write_text(json.dumps(c, indent=1) + "\n", encoding="utf-8")
                     summary[label]["entries"].append(dict(name=name, title=title, dir="%s/%s" % (label, name), stills=stills,
                                                           video="%s/%s/clip.mp4" % (label, name), recipe=rel, stack=c["description"],
                                                           changed=None, damaged=None, preset=c["slug"]))
@@ -454,7 +454,7 @@ def make_gallery(roms, out, count=36, picks_per_rom=16, seed=7, log=print, prese
                 grec = make_recipe(rom, data, c["recs"], buf)
                 save_recipe(rpath, grec)
                 (d / ("corrupted" + rom.suffix)).write_bytes(buf)
-                from .prov import stamp_recipe  # stills + clip carry the record
+                from .prov import stamp_recipe # stills + clip carry the record
                 stamp_recipe(rpath, grec, kind="gallery", piece="%s-%s" % (label, name),
                              outputs=[d / "clip.mp4", d / ("corrupted" + rom.suffix)] + [d / x for x in stills])
                 stack = " + ".join("%s/%s(%d)" % (r["engine"], r["radius"], r["intensity"]) for r in c["recs"])
@@ -465,8 +465,8 @@ def make_gallery(roms, out, count=36, picks_per_rom=16, seed=7, log=print, prese
                 log("rendered %s %s" % (label, name))
         contact_sheet(tiles, out / ("contact-%s.png" % label))
         index.append("")
-    (out / "summary.json").write_text(json.dumps(summary, indent=1))
-    (out / "INDEX.md").write_text("\n".join(index) + "\n")
+    (out / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    (out / "INDEX.md").write_text("\n".join(index) + "\n", encoding="utf-8")
     return out / "INDEX.md"
 
 

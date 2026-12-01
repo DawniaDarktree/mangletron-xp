@@ -83,14 +83,14 @@ PARAMS = {p.name: p for p in [
     Param("wiggle_mode", "choice", options=WIGGLE_MODES, doc="wiggle the cart: dirty contact / slow sag / tap"),
     Param("wiggle_amount", "int", 1, 100, doc="wiggle: how often and how bad"),
     Param("wiggle_domain", "choice", options=lambda lv: ["auto"] + list(lv.domains), doc="what the flaky contact garbles"),
-    Param("dirty_pins", "text", doc="dirty cartridge contacts: tarnished pins, e.g. A3+D5 (A0..An address, D0..D7 data)"),
+    Param("dirty_pins", "text", doc=" dirty cartridge contacts: tarnished pins, e.g. A3+D5 (A0..An address, D0..D7 data)"),
     Param("dirty_amount", "int", 1, 100, doc="dirty contacts: how often the tarnished pins misread"),
     Param("dirty_code", "bool", doc="dirty contacts also hit the cart's program (authentic, usually crashes for good)"),
     Param("stride", "choice", options=(0,) + STEPS, doc="hit only every Nth byte of the domain (0 = off, byte-identical); nightmare/shift/lerp/swap only"),
     Param("offset", "int", 0, 255, doc="with stride, which byte of each N (0..stride-1)"),
     Param("bitmask", "choice", options=(0, 0x01, 0x03, 0x07, 0x0F, 0x1F, 0x3F, 0x7F, 0xFF), doc="change only these bits (0 = off, all bits)"),
-    Param("mute", "bool", doc="speaker: silence the console's sound in the window (recordings keep it)"),
-    Param("volume", "int", 0, 100, doc="speaker: loudness 0-100 (recordings keep the console's own level)"),
+    Param("mute", "bool", doc=" speaker: silence the console's sound in the window (recordings keep it)"),
+    Param("volume", "int", 0, 100, doc=" speaker: loudness 0-100 (recordings keep the console's own level)"),
 ]}
 # trigger name -> takes an argument?
 TRIGGERS = {"start": False, "stop": False, "restore": False, "clear": False, "stash": True, "save": True,
@@ -98,7 +98,7 @@ TRIGGERS = {"start": False, "stop": False, "restore": False, "clear": False, "st
             "wiggle": True, "wiggle_tap": False, "stutter": True, "surgery": True}
 
 
-SPEAKER = ("mute", "volume")  # what the window's speaker plays; recordings are not affected
+SPEAKER = ("mute", "volume") # what the window's speaker plays; recordings are not affected
 
 
 def speaker_state(live):
@@ -131,10 +131,10 @@ class ControlBus:
     def get(self, name):
         if name == "active":
             return bool(self.live.active)
-        if name in SPEAKER:  # an output setting kept beside Live, never in its recipe settings
+        if name in SPEAKER: # an output setting kept beside Live, never in its recipe settings
             return speaker_state(self.live)[name]
         v = self.live.s[name]
-        if name in ("stride", "bitmask") and v is None:  # Live stores "off" as None, the knob as 0
+        if name in ("stride", "bitmask") and v is None: # Live stores "off" as None, the knob as 0
             return 0
         return v
 
@@ -158,9 +158,9 @@ class ControlBus:
             return self.fire("start" if value else "stop", source=source)
         if name not in PARAMS:
             raise ValueError("unknown control %r" % name)
-        if name in ("stride", "bitmask") and value == 0:  # the knob's "off" -> Live's None
+        if name in ("stride", "bitmask") and value == 0: # the knob's "off" -> Live's None
             value = "none"
-        if name in SPEAKER:  # logged (so a session replays) but never reaches the core or the recipe
+        if name in SPEAKER: # logged (so a session replays) but never reaches the core or the recipe
             speaker_state(self.live)[name] = _speaker_value(name, value)
             return self._record(name, speaker_state(self.live)[name], source)
         self.live.event("%s=%s" % (name, value))
@@ -294,7 +294,7 @@ class KeyboardInput(Input):
             n = max(1, min(100, lv.s["wiggle_amount"] + (10 if name == "]" else -10)))
             bus.set("wiggle_amount", n, src)
             return "wiggle amount %d" % n
-        if name == "m":  # speaker
+        if name == "m": # speaker
             bus.set("mute", not speaker_state(lv)["mute"], src)
             return "sound " + ("muted" if speaker_state(lv)["mute"] else "on")
         if name in ("-", "="):
@@ -331,7 +331,8 @@ class Sink:
 
 
 class Mp4Sink(Sink):
-    """audio=(sample rate, console fps): the clip also gets the console's sound, passed as info["audio"] per frame; None = silent, byte-identical to before."""
+    """audio=(sample rate, console fps): the clip also gets the console's sound, passed as info["audio"] per frame
+; None = silent, byte-identical to before."""
 
     def __init__(self, path, fps=60, scale=3, audio=None):
         self.audio = audio

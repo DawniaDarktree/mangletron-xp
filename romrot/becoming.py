@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-from . import prov
+from . import platform, prov
 from .corrupt import corrupt, make_recipe, sha1
 
 GIF_LIMIT = 8 * 1024 * 1024
@@ -29,10 +29,12 @@ BG, INK, DIM = (14, 10, 18), (255, 236, 120), (150, 130, 170)
 
 
 def _font(size):
-    try:
-        return ImageFont.truetype(FONT, size)
-    except Exception:
-        return ImageFont.load_default()
+    for f in [FONT] + platform.mono_fonts():
+        try:
+            return ImageFont.truetype(f, size)
+        except Exception:
+            pass
+    return ImageFont.load_default()
 
 
 def _slug(s):
@@ -46,7 +48,7 @@ class Story:
         self.dir = Path(folder)
         self.dir.mkdir(parents=True, exist_ok=True)
         self.file = self.dir / "story.json"
-        self.data = json.loads(self.file.read_text()) if self.file.exists() else {"version": 1, "piece": piece, "steps": []}
+        self.data = json.loads(self.file.read_text(encoding="utf-8")) if self.file.exists() else {"version": 1, "piece": piece, "steps": []}
         if piece:
             self.data["piece"] = piece
 
@@ -76,7 +78,7 @@ class Story:
         self.save()
 
     def save(self):
-        self.file.write_text(json.dumps(self.data, indent=1) + "\n")
+        self.file.write_text(json.dumps(self.data, indent=1) + "\n", encoding="utf-8")
 
     def images(self, i):
         return [Image.open(self.dir / t).convert("RGB") for t in self.steps[i]["thumbs"]]
@@ -209,7 +211,7 @@ def render(story, out_base, log=print):
     rec = story.record()
     thumbs = [s["thumbs"][len(s["thumbs"]) // 2] for s in story.steps]
     prov.stamp([gif, mp4, strip], rec, dag_thumbs=thumbs)
-    prov.sidecar(base).write_text(json.dumps(prov.P.scrub(dict(rec)), indent=1) + "\n")
+    prov.sidecar(base).write_text(json.dumps(prov.P.scrub(dict(rec)), indent=1) + "\n", encoding="utf-8")
     log("becoming: %s (%.1f MB), %s, %s" % (gif.name, gif.stat().st_size / 1e6, mp4.name, strip.name))
     return {"gif": str(gif), "mp4": str(mp4), "strip": str(strip), "story": str(story.file)}
 
@@ -397,7 +399,7 @@ def becoming_from_art(sources, console, out_base, seed=1, layers=3, video=False,
         story.add("final monstrosity", [prev[f] for f in at], "final")
         recipe = make_recipe(rom, clean, recs, bytes(buf))
         recipe["rom"]["path"] = ""
-        (base.with_name(base.name + ".recipe.json")).write_text(json.dumps(recipe, indent=1) + "\n")
+        (base.with_name(base.name + ".recipe.json")).write_text(json.dumps(recipe, indent=1) + "\n", encoding="utf-8")
     rec = prov.record("becoming-" + kind, steps, seed=seed, sources=names, piece=base.name,
                       params={"console": console, "preset_look": slug, "layers": len(recs)},
                       recipe={"rom_sha1": sha1(clean), "output_sha1": sha1(bytes(buf))})

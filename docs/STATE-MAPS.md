@@ -117,7 +117,7 @@ turns striped (ps1-mesh-state-gpu.mp4). `freeze` on `state:vram` showed nothing 
 `pcsx_rearmed` and `blastem` leave their process **traced** (`ps` shows state `TX`). A traced process is *stopped*,
 not killed or left alone, by every signal that reaches it, even ignored ones. So:
 - the first helper process that exited (ffmpeg, the state-check worker, the spawn helper) sent "child exited"
-  (SIGCHLD, number 20 on macOS: the "exit by signal -20" of ) and the whole run sat stopped. `romrot state
+  (SIGCHLD, number 20 on macOS: the "exit by signal -20" of) and the whole run sat stopped. `romrot state
   <ps1 exe> --map` hung with no recording involved. Fix: `Emu` blocks SIGCHLD in its thread before loading any core
   (`emu._block_sigchld`); a blocked signal is never delivered. Threads that already exist (the Workbench's) are not
   covered, so the Workbench keeps `romrot.spawn`.
@@ -128,6 +128,6 @@ not killed or left alone, by every signal that reaches it, even ignored ones. So
   `kill -9`), and a crash while loading a *safe-listed* stretch directly would freeze rather than quit. None of the
   safe-listed stretches crashed in the sweeps.
 
-Evidence (previews/rom-workshop//, carts in `carts/`, every `.live.json` replays to the same frame hash with
+Evidence (previews/, carts in `carts/`, every `.live.json` replays to the same frame hash with
 `romrot live --recipe`): ps1-mesh-clean / -state-vram / -state-gpu, megadrive-clean / -state-latches / -state-vram,
 gbc-clean / -state-vram / -state-video.

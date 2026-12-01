@@ -5,7 +5,7 @@ stores each picture the way GBA games draw backgrounds (mode 0, BG0, 8bpp tiles)
   regs (32 B)       DISPCNT, BG0CNT, scroll X/Y, scroll drift X/Y per VBlank, MOSAIC, palette-rotate speed
   palette (512 B)   256 15-bit colours
   tilemap (2 KB)    32x32 entries: tile number (10 bits) + h/v flip bits; the screen shows 30x20
-  tiles (16 KB)     256 unique 8x8 tiles (k-means over the picture's tiles, so tiles repeat like on a NES)
+  tiles (16 KB) 256 unique 8x8 tiles (k-means over the picture's tiles, so tiles repeat like on a NES)
 A corrupted map entry moves/flips a tile, a corrupted tile changes every place it repeats, a corrupted colour
 recolours the whole picture, a corrupted register scrolls / mosaics / cycles colours. Deterministic (fixed resize,
 Pillow median-cut, seeded-free k-means). ROM layout: player 0x0-0x1FFF, header 0x2000, screens from 0x2100."""
@@ -64,7 +64,7 @@ def reduce_tiles(idx, pal, limit=TILES, iters=6):
     return uniq[reps].reshape(-1, 8, 8), lab[inv]
 
 
-PACKINGS = ("legacy", "rows", "columns", "hilbert")  # legacy = the original order; the rest are opt-in
+PACKINGS = ("legacy", "rows", "columns", "hilbert") # legacy = the original order; the rest are opt-in
 
 
 def _hilbert_rank(w=32):
@@ -200,7 +200,7 @@ def make_tiles_rom(images, out, seconds=4.0, previews=None, limit=TILES, packing
         meta["player_code_range"] = [0, PLAYER_MAX]
     from .hood import with_regions
     meta = with_regions(meta)
-    out.with_name(out.name + ".map.json").write_text(json.dumps(meta, indent=1))
+    out.with_name(out.name + ".map.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     if previews:
         pd = Path(previews)
         pd.mkdir(parents=True, exist_ok=True)

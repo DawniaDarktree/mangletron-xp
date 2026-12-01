@@ -18,7 +18,7 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 ROOT="${MXP_BUILD_ROOT:-/tmp/mangletron-xp-build}"
 CORES="${MXP_CORES:-$HOME/.romrot/cores}"
 PY="${MXP_PYTHON:-/usr/bin/python3}"
-VERSION="2.0.04"
+VERSION="2.0.05"
 SIGN=0
 PROFILE=""
 while [ $# -gt 0 ]; do

@@ -1,4 +1,4 @@
-; ROM Workshop hello-world NES ROM: NROM-256, CHR-ROM, prints "HELLO" on a blue backdrop.
+; Mangletron XP hello-world NES ROM: NROM-256, CHR-ROM, prints "HELLO" on a blue backdrop.
 .segment "HEADER"
     .byte "NES", $1A, 2, 1, 0, 0
 

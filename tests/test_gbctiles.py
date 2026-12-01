@@ -74,7 +74,7 @@ class TestGbcTiles(unittest.TestCase):
     def test_decode_close_to_picture(self):
         shown = decode_screen(self.blobs[0]).astype(int)
         ref = np.array(Image.open(self.imgs[0]).convert("RGB").resize((192, 144)))[:, 16:176].astype(int)
-        self.assertLess(np.abs(shown - ref).mean(), 70)  # 4 colours a tile is lossy but still the picture
+        self.assertLess(np.abs(shown - ref).mean(), 70) # 4 colours a tile is lossy but still the picture
 
     def test_attr_flip_and_map_entry_touch_one_tile(self):
         for at, val in ((MAP_AT + 33, 7), (ATTR_AT + 33, 0x20 | 3)):  # row 1 col 1: other tile / h-flip + palette 3

@@ -5,6 +5,7 @@ every tile is stored (no dedupe), so the screen is always full detail. The playe
 double-buffers two screens in VRAM and copies each frame with VBlank-only HDMA, per a schedule built here.
 Trade-off: VBlanks per frame (fps) vs tile rows per frame (picture height); see plan().
 Deterministic: fixed ffmpeg filters, seeded k-means, no other randomness."""
+from . import platform
 import json
 import math
 import shutil
@@ -82,9 +83,9 @@ def frame_size(rows):
 # ---------------------------------------------------------------- video in
 def read_video(path, fps, rows, seconds=None, start=0.0):
     """ffmpeg -> list of (8*rows, 160, 3) uint8 frames; centre-cropped, looped if the clip is shorter."""
-    ff = shutil.which("ffmpeg")
+    ff = platform.which_ffmpeg()
     if not ff:
-        raise RuntimeError("ffmpeg not found (brew install ffmpeg)")
+        raise RuntimeError(platform.ffmpeg_missing_message())
     h = 8 * rows
     cmd = [ff, "-v", "error", "-nostdin"]
     if seconds:
@@ -293,7 +294,7 @@ def make_video_rom(video, out, fps=15.0, rows=None, seconds=None, start=0.0, dit
                 frames=len(blobs), dither=dither, seconds=seconds, start=start, colours_in_clip=len(cands), **lay)
     from .hood import with_regions
     meta = with_regions(meta)
-    out.with_name(out.name + ".map.json").write_text(json.dumps(meta, indent=1))
+    out.with_name(out.name + ".map.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     if previews:
         from .frames import write_mp4
         write_mp4([decode_frame(b, rows) for b in blobs], previews, fps=real_fps, scale=3)

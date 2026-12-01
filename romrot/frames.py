@@ -1,4 +1,5 @@
 """Frame dumping helpers: PNG sequences and ffmpeg MP4."""
+from . import platform
 import shutil
 import subprocess
 from pathlib import Path
@@ -21,10 +22,7 @@ def dump_frames(frames, out_dir):
 
 def find_ffmpeg():
     """ffmpeg on PATH, else the usual Homebrew spots (a double-clicked app has a bare PATH and cannot see Homebrew)."""
-    for c in (shutil.which("ffmpeg"), "/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg"):
-        if c and Path(c).exists():
-            return c
-    return None
+    return platform.find_ffmpeg()
 
 
 class Mp4Writer:
@@ -44,7 +42,7 @@ class Mp4Writer:
         if self.p is None:
             ff = find_ffmpeg()
             if not ff:
-                raise RuntimeError("ffmpeg not found (brew install ffmpeg)")
+                raise RuntimeError(platform.ffmpeg_missing_message())
             h, w = f.shape[:2]
             cmd = [ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (w, h),
                    "-r", str(self.fps), "-i", "-"]
@@ -101,7 +99,7 @@ class AvWriter:
             cmd = [find_ffmpeg(), "-y", "-loglevel", "error", "-i", str(v),
                    "-f", "s16le", "-ar", str(int(round(self.rate))), "-ac", "2", "-i", str(self.tmp / "sound.s16"),
                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(self.path)]
-            from . import spawn  # the Workbench's clean helper process (no fork after a PSX/MD core ran)
+            from . import spawn # the Workbench's clean helper process (no fork after a PSX/MD core ran)
             try:
                 spawn.capture(cmd)
             except subprocess.CalledProcessError:
@@ -116,7 +114,7 @@ def wants_sound(rom):
     unless told not to; everything else stays silent unless asked (old outputs stay byte-identical)."""
     try:
         import json
-        return json.loads(Path(str(rom) + ".map.json").read_text()).get("kind") == "synesthesia"
+        return json.loads(Path(str(rom) + ".map.json").read_text(encoding="utf-8")).get("kind") == "synesthesia"
     except (OSError, ValueError, AttributeError):
         return False
 

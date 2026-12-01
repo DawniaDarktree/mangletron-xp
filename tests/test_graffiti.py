@@ -156,6 +156,20 @@ class TestSaveCart(unittest.TestCase):
             self.assertEqual(rec["save_before_sha1"], hashlib.sha1(s0).hexdigest())
             self.assertEqual(bytes(g.replay(rec, s0)), s1)
 
+    def test_press_producer_is_seeded(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            (td / "src").mkdir()
+            art(td / "src" / "a.png")
+            outs = []
+            for i in range(2):
+                out = td / ("p%d.png" % i)
+                subprocess.run([sys.executable, str(ROOT / "integration" / "glitch-collective" / "rom_workshop.py"),
+                                "graffiti", str(out), "22", "200", "250", "--sources", str(td / "src"), "--repo", str(ROOT)],
+                               check=True, stdout=subprocess.PIPE)
+                outs.append(np.asarray(Image.open(out)).tobytes()) # pixels: the embedded provenance carries the file name and time
+            self.assertEqual(outs[0], outs[1])
+            self.assertEqual(Image.open(td / "p0.png").size, (200, 250))
 
 
 if __name__ == "__main__":

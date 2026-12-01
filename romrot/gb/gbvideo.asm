@@ -1,4 +1,4 @@
-; ROM Workshop GBC video player. Assembled by romrot/gbvideo.py with a generated video.inc.
+; Mangletron XP GBC video player. Assembled by romrot/gbvideo.py with a generated video.inc.
 ;
 ; Every video frame is stored uncompressed in ROMX (MBC5, frames never cross a 16 KB bank):
 ;   [64 B BG palettes][ROWS x 32 B attribute map][tiles for VRAM bank 0][tiles for VRAM bank 1]

@@ -10,6 +10,8 @@ import subprocess
 import sys
 import threading
 
+from . import platform
+
 _srv = None
 _lock = threading.Lock()
 
@@ -33,6 +35,8 @@ def serve():
 def start():
     """Start the helper. Call before the first emulator core loads."""
     global _srv
+    if not platform.needs_spawn_helper():
+        return
     with _lock:
         if _srv is None:
             # frozen app: sys.executable is the app itself, which dispatches --romrot-worker (see app.main)

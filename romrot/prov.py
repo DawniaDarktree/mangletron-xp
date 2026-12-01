@@ -1,6 +1,6 @@
 """Provenance for every romrot piece: process records, recipe family trees, stamping files.
 
-Records use a shared provenance format (see romrot/provenance.py): they
+Records use the Glitch Collective's format (romrot/provenance.py is a vendored copy of press/provenance.py): they
 name the process and its parameters only, e.g. `nes-quantize -> chr-pack -> nightmare/tiles x12`, plus seeds,
 source file basenames and parent pieces. PNG/GIF/MP4 get the record embedded (pixels untouched); any other file
 (ROMs, saves, recipes) gets `<file>.provenance.json` beside it. PNGs also get the recipe family tree (DAG) in the
@@ -50,7 +50,7 @@ def rom_lineage(rom_path):
         mp = p.with_name(p.name + ".map.json")
         if not mp.exists():
             return [], []
-        meta = json.loads(mp.read_text())
+        meta = json.loads(mp.read_text(encoding="utf-8"))
         kind = cart_kind(meta)
         srcs = meta.get("sources") or ([meta["source"]] if meta.get("source") else []) or \
             [i.get("source") for i in meta.get("images", []) if i.get("source")]
@@ -229,7 +229,7 @@ def stamp(paths, rec, dag_thumbs=None, log=None):
                 if p.suffix.lower() == ".png":
                     embed_dag(p, dag(clean, dag_thumbs))
             else:
-                sidecar(p).write_text(json.dumps(clean, indent=1) + "\n")
+                sidecar(p).write_text(json.dumps(clean, indent=1) + "\n", encoding="utf-8")
             n += 1
         except Exception as e:
             say("provenance: could not stamp %s: %s" % (p, e))

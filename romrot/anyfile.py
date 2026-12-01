@@ -145,7 +145,7 @@ def build_corners(src, out, o):
 
     def go(t):
         f = t / "corners.obj"
-        f.write_text(obj)
+        f.write_text(obj, encoding="utf-8")
         tex = o.get("texture")
         make_mesh(f, out, texture=tex, path=o.get("path", "spin"), log=o["log"])
     _with_scratch(go)

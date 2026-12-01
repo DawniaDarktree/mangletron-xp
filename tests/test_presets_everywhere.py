@@ -1,5 +1,5 @@
 """the preset library everywhere: presets list|show|render|apply|pick, --preset on corrupt/live/window/vj/gallery/
-from-art, favourites/rejects weighting, hunt --refresh."""
+from-art, favourites/rejects weighting, hunt --refresh, the Glitch Collective wrapper."""
 import io
 import json
 import random
@@ -213,6 +213,13 @@ class RefreshTests(unittest.TestCase):
             rc, out, _ = cli("hunt", "--out", td, "--refresh")
             self.assertEqual(rc, 0)
             self.assertIn("presets: 0 new", out)
+
+
+class ProducerTests(unittest.TestCase):
+    def test_wrapper_declares_preset_flag(self):
+        src = (ROOT / "integration" / "glitch-collective" / "rom_workshop.py").read_text()
+        self.assertIn("--preset", src)
+        compile(src, "rom_workshop.py", "exec")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""beat repeat: a held stutter loops the last N output frames (forward / reverse / half speed), release is live
+""" beat repeat: a held stutter loops the last N output frames (forward / reverse / half speed), release is live
 again, and it replays identically from the bus log. One libretro core per process, so runs are subprocesses."""
 import json
 import subprocess

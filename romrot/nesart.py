@@ -288,7 +288,7 @@ def make_art_rom(images, out, dither="none", seconds=4.0, previews=None, strengt
     meta = dict(dither=dither, strength=strength, advance_seconds=seconds, images=layout)
     from .hood import with_regions
     meta = with_regions(meta)
-    out.with_name(out.name + ".map.json").write_text(json.dumps(meta, indent=1))
+    out.with_name(out.name + ".map.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     if previews:
         Path(previews).mkdir(parents=True, exist_ok=True)
         for i, s in enumerate(screens):

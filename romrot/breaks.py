@@ -26,7 +26,7 @@ def frame_metric(f, prev=None):
     return {"luma": float(luma.mean()), "max": float(luma.max()), "flat": flat, "same": same}
 
 
-MOSTLY_FLAT = 0.7   # one colour covering more than this share of the screen = a mostly-flat wash
+MOSTLY_FLAT = 0.7 # one colour covering more than this share of the screen = a mostly-flat wash
 MOSTLY_FLAT_GAIN = 0.15  # ...unless the clean picture was already that flat (a logo on a plain backdrop)
 
 
@@ -38,7 +38,7 @@ def dominant_share(f):
 
 
 def flat_reason(frame, clean=None):
-    """Why a kept still would read as "nothing there", or None (mash-art, graffiti):
+    """Why a kept still would read as "nothing there", or None ( mash-art graffiti):
     blank (one colour / no contrast), black, crash-grey (one colour over 90%), mostly-flat (one colour over 70%,
     and clearly flatter than `clean` when given). Field note 2026-10-26: graffiti landed flat grey, mash mostly green."""
     m = frame_metric(frame)

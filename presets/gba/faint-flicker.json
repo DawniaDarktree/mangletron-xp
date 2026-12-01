@@ -75,6 +75,6 @@
   "score": 0.9125,
   "related": 0.888
  },
- "source": "video-pool #c019: shift/frames:2100-27CD40 x16384 + vector/frames:2100-27CD40 x32768 + live pipe/rom x2048 e15",
+ "source": " video-pool #c019: shift/frames:2100-27CD40 x16384 + vector/frames:2100-27CD40 x32768 + live pipe/rom x2048 e15",
  "why": "The subtle GBA option; frames damaged sparsely."
 }

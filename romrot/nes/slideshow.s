@@ -1,4 +1,4 @@
-; ROM Workshop art slideshow (UNROM / mapper 2, CHR-RAM). This is the fixed 16 KB bank at $C000.
+; Mangletron XP art slideshow (UNROM / mapper 2, CHR-RAM). This is the fixed 16 KB bank at $C000.
 ; romrot.nesart writes images.inc (NUM_IMAGES, DELAY, img_bank/img_lo/img_hi) and puts the image data
 ; in the switchable banks: per image 4096 B tiles, 960 B nametable, 64 B attributes, 16 B palette.
 ; A / Start / Right = next image, B / Left = previous, and every DELAY frames it advances (0 = buttons only).

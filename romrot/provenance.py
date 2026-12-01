@@ -1,3 +1,6 @@
+# Vendored copy of ~/Documents/Glitch Collective/press/provenance.py (read-only source, copied 2026-10-23,
+# as its docstring invites). Keep it byte-compatible with the original: same record format, same banned-wording check.
+# To update: copy the collective's file over this one again and keep these two header lines.
 """provenance.py: embed / read a compact process record inside studio art files.
 
 Records describe the *process and parameters* (instrument, module, seed, palette, sources, parent piece),
@@ -10,8 +13,9 @@ stdlib only (Python 3.9+). Safe to import anywhere; embed() never raises unless 
   prov.read(path)                                                     # -> dict or None
   python3 provenance.py show FILE | check FILE... | embed FILE REC.json --out DEST | stamp FILE... --tool T --module M --seed N ...
 
-
+Keep a copy next to the Glitch Collective press (press/provenance.py): that folder is what pi-sync ships to the Pi.
 """
+from . import platform
 import datetime, html, json, os, re, shutil, struct, subprocess, sys, tempfile, zlib
 
 ARTIST = "Dawnia Darkstone (Letsglitchit)"
@@ -471,10 +475,7 @@ def _scan_marker(text):
 
 # ---- MP4 / MOV
 def _ffmpeg():
-    for c in (shutil.which("ffmpeg"), "/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg"):
-        if c and os.path.exists(c):
-            return c
-    return None
+    return platform.find_ffmpeg()
 
 
 def _embed_mp4(path, dest, rec, desc):

@@ -1,4 +1,4 @@
-"""part 1: --stride / --offset / --bitmask on nightmare, shift, lerp, swap."""
+""" part 1: --stride / --offset / --bitmask on nightmare, shift, lerp, swap."""
 import random
 
 import pytest

@@ -22,7 +22,7 @@ FLAGS = ["-mcpu=arm7tdmi", "-marm", "-O2", "-ffreestanding", "-nostdlib", "-fno-
 
 
 def compile_player(source, source_dir=SOURCES):
-    """The pre-compiler command, retained as the independent build oracle."""
+    """The pre compiler command, retained as the independent build oracle."""
     if source not in PLAYERS:
         raise ValueError("unknown GBA player: %s" % source)
     with tempfile.TemporaryDirectory(prefix="romrot-gba-player-") as td:

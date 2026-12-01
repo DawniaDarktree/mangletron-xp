@@ -338,7 +338,7 @@ def run_vj(roms, minutes, out, seed=1, timeline=None, window=False, log=None, pr
     Path(str(out) + ".timeline.json").write_text(json.dumps(tl, indent=1) + "\n")
     n = render(tl, out, window=window, log=log)
     tl["written_frames"] = n
-    try:  # the long MP4 + timeline carry a record: each segment's ROM and its live settings, in order
+    try: # the long MP4 + timeline carry a record: each segment's ROM and its live settings, in order
         from . import prov
         steps = [dict(tool="live %s/%s x%s" % (s.get("engine"), s.get("domain"), s.get("intensity")),
                       rom=Path(s["rom"]).name, seed=s.get("seed"), frames=s.get("frames")) for s in tl["segments"]]

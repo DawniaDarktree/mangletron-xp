@@ -1,7 +1,7 @@
 import struct, sys
 from PIL import Image
 src, out = sys.argv[1], sys.argv[2]
-LIVE = "--live" in sys.argv  # re-upload the RAM framebuffer to VRAM every VBlank, so RAM corruption shows
+LIVE = "--live" in sys.argv # re-upload the RAM framebuffer to VRAM every VBlank, so RAM corruption shows
 im = Image.open(src).convert("RGB").resize((256, 240))
 px = []
 for r, g, b in im.getdata():

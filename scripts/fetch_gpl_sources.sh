@@ -3,7 +3,7 @@
 # revisions pinned in packaging/sources.json, into one folder you can zip and attach to the itch.io page
 # (the GPL asks the distributor to provide the source, not only to point at someone else's server).
 #
-#   scripts/fetch_gpl_sources.sh [OUT_DIR]      # default OUT_DIR = ./gpl-sources
+#   scripts/fetch_gpl_sources.sh [OUT_DIR]      # default OUT_DIR = previews/90/gpl-sources
 #   scripts/fetch_gpl_sources.sh --list         # only print the URLs (no download)
 #   scripts/fetch_gpl_sources.sh --check        # HEAD-request every URL and report which resolve (no download)
 #

@@ -1,4 +1,4 @@
-; ROM Workshop GBC tile-mode slideshow player. Assembled by romrot/gbctiles.py with a generated tiles.inc.
+; Mangletron XP GBC tile-mode slideshow player. Assembled by romrot/gbctiles.py with a generated tiles.inc.
 ;
 ; Each picture ("screen", SSZ = $1900 bytes, two per 16 KB ROMX bank) is stored the way GBC games draw a background,
 ; in five separate structures, so a corrupted byte hits ONE of them:
@@ -62,7 +62,7 @@ Start:
     xor a
     ldh [rIE], a
     ldh [rIF], a
-    ; double speed (CGB mode only; see gbvideo.asm / )
+    ; double speed (CGB mode only; see gbvideo.asm /)
     ldh a, [rKEY1]
     inc a
     jr z, .wv

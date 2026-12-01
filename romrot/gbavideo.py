@@ -6,6 +6,7 @@ Bitmap video, every frame stored whole and uncompressed (so a corrupted byte is 
 The prebuilt player (source: romrot/gba/player.c) double-buffers the two bitmap pages
 and flips at VBlank, so frames never tear. ROM layout: player at 0x0-0x1FFF, clip header at 0x2000,
 frames from 0x2100. Deterministic: fixed ffmpeg filters and Pillow median-cut, no randomness."""
+from . import platform
 import json
 import shutil
 import struct
@@ -45,9 +46,9 @@ def max_frames(mode):
 def read_video(path, fps, mode, seconds=None, start=0.0):
     """ffmpeg -> list of (h, w, 3) uint8 frames in the mode's stored size, centre-cropped to the 3:2 screen.
     Mode 5 frames are squashed to 160x128 so the hardware stretch shows them at the right shape."""
-    ff = shutil.which("ffmpeg")
+    ff = platform.which_ffmpeg()
     if not ff:
-        raise RuntimeError("ffmpeg not found (brew install ffmpeg)")
+        raise RuntimeError(platform.ffmpeg_missing_message())
     w, h = MODES[mode]
     cmd = [ff, "-v", "error", "-nostdin"]
     if seconds:
@@ -186,7 +187,7 @@ def make_video_rom(video, out, fps=15.0, mode=4, seconds=None, start=0.0, dither
                 dither=dither, palette=palette if mode == 4 else "direct", seconds=seconds, start=start, rom_bytes=len(rom), **lay)
     from .hood import with_regions
     meta = with_regions(meta)
-    out.with_name(out.name + ".map.json").write_text(json.dumps(meta, indent=1))
+    out.with_name(out.name + ".map.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     if previews:
         from .frames import write_mp4
         write_mp4([from5(decode_frame(b, mode)) for b in blobs], previews, fps=real_fps, scale=3)

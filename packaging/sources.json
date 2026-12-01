@@ -1,6 +1,6 @@
 {
   "app": "Mangletron XP",
-  "version": "2.0.04",
+  "version": "2.0.05",
   "pinned": "2026-11-15",
   "notes": [
     "Exact revisions of every third-party part that ships inside Mangletron XP.app, for the GPL source offer.",
@@ -142,6 +142,51 @@
       "licence": "GPL-2.0 with exception",
       "licence_file": "PyInstaller-COPYING.txt",
       "source": "https://github.com/pyinstaller/pyinstaller/releases/tag/v6.16.0"
+    }
+  },
+  "windows": {
+    "notes": [
+      "Windows x64 parts for a Windows build, fetched by scripts/fetch_windows_deps.py (never committed).",
+      "Core zips come from the libretro 'latest' nightly folder, which moves: sha256 is of the zip as pinned, and the fetch script stops on a mismatch until re-pinned with --write.",
+      "genesis_plus_gx is never fetched (non-commercial licence). Corresponding source for each core is the repo in the macOS 'cores' entry above."
+    ],
+    "buildbot": "https://buildbot.libretro.com/nightly/windows/x86_64/latest/",
+    "pinned": "2026-12-01",
+    "cores": {
+      "fceumm": {
+        "file": "fceumm_libretro.dll.zip",
+        "sha256": "2551bb3952403ff8d02f6f98ddc4cc1088722e571f8f78b9e37f458c2b304ad7",
+        "licence": "GPL-2.0"
+      },
+      "sameboy": {
+        "file": "sameboy_libretro.dll.zip",
+        "sha256": "877ec8ee3e6dc8d5df432a0b4b047ec77841c35109a94cf445aaaa78171c0dc4",
+        "licence": "Expat (MIT)"
+      },
+      "mgba": {
+        "file": "mgba_libretro.dll.zip",
+        "sha256": "a6948c0f3e55c9ef71de68de13b594ad2a84dc235aebe43ff3c2c6a619648852",
+        "licence": "MPL-2.0"
+      },
+      "pcsx_rearmed": {
+        "file": "pcsx_rearmed_libretro.dll.zip",
+        "sha256": "71e4bc40be20b93d487e3cd22d68ed8197819f7b5919d7e8a20a7223195a34b1",
+        "licence": "GPL-2.0"
+      },
+      "blastem": {
+        "file": "blastem_libretro.dll.zip",
+        "sha256": "56a6cc04e5c60cd1015fb4417833c7ebed374d3752a878dc54f8be6f919b23bc",
+        "licence": "GPL-3.0"
+      }
+    },
+    "ffmpeg": {
+      "version": "n9.1-7-gb19b76de55",
+      "package": "BtbN FFmpeg-Builds win64 LGPL build (no GPL-only encoders such as libx264/libx265)",
+      "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-11-30-12-45/ffmpeg-n9.1-7-gb19b76de55-win64-lgpl-9.1.zip",
+      "sha256": "b6542fbb6d391bab3c52f77210e2403b3804b90241c3099f8497d8f4ca772536",
+      "member": "bin/ffmpeg.exe",
+      "licence": "LGPL-2.1-or-later (this build)",
+      "source": "https://github.com/BtbN/FFmpeg-Builds and https://ffmpeg.org/releases/"
     }
   }
 }

@@ -369,6 +369,6 @@ def make_art_rom(images, out, seconds=4.0, wave=0, hroll=False, vroll=False, cyc
             "ram_regions": {"vars": [VARS_AT, VARS_AT + 16], "regs": [REGS_AT, REGS_AT + 38], "palette": [PAL_AT, PAL_AT + 128],
                             "vscroll": [VS_AT, VS_AT + 80], "hscroll": [HS_AT, HS_AT + 896]},
             "regions": {k: {"ranges": v, "unit": UNIT[k], "what": WHAT[k]} for k, v in regions.items()}}
-    Path(str(out) + ".map.json").write_text(json.dumps(meta, indent=1) + "\n")
+    Path(str(out) + ".map.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     log("%s: %d slides, %.1f s each, %d KB" % (out, len(slides), seconds, len(rom) // 1024))
     return meta

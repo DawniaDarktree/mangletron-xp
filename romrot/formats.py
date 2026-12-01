@@ -34,7 +34,7 @@ def gb_header_checksum(d):
 
 
 def gb_header_problems(d):
-    """Reasons a GB/GBC image would stop at the boot logo (empty list = header is sound). """
+    """Reasons a GB/GBC image would stop at the boot logo (empty list = header is sound).."""
     out = []
     if len(d) < 0x150 or bytes(d[0x104:0x134]) != _NINTENDO_LOGO:
         return ["logo bytes are wrong"]

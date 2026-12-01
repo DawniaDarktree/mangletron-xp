@@ -10,6 +10,7 @@ Two halves:
 Skins live in romrot/skins/<name>/: skin.json (colours, names, painter) plus either faceplate.png, a painter.py with
 `paint(w, h, skin, rng) -> HxWx3 uint8`, or a built-in painter named in skin.json ("brushed"). All art is procedural.
 """
+from . import platform
 import json
 import os
 import random
@@ -28,8 +29,8 @@ from . import safety
 from .tour import STEPS as TOUR_STEPS
 
 LENGTHS = (2, 4, 16, 64, 256, 1024)  # RUN LENGTH selector stops (pipe/lerp/smash/shift/swap/freeze/cluster)
-STRIDES = (0,) + STEPS  # 0 = off (byte-identical)
-BITMASKS = (0, 0x01, 0x03, 0x07, 0x0F, 0x1F, 0x3F, 0x7F, 0xFF)  # 0 = off (all bits)
+STRIDES = (0,) + STEPS # 0 = off (byte-identical)
+BITMASKS = (0, 0x01, 0x03, 0x07, 0x0F, 0x1F, 0x3F, 0x7F, 0xFF) # 0 = off (all bits)
 
 LOGO_MAX_W = 300
 SKIN_DIR = resource_root() / "romrot" / "skins"
@@ -55,14 +56,14 @@ class Bench:
     def __init__(self, rom, seed=1, core=None, stash_dir="stockpile", rec_dir="recordings", live_factory=None,
                  harvest_dir="harvest", session=None, **settings):
         self.seed, self.core, self.settings0 = seed, core, settings
-        self.as_ = settings.pop("as_", None)  # the wrong-console preset (AS selector); None = the real machine
-        self.audio = settings.pop("audio", None)  # REC/HARVEST sound; None = only synesthesia carts
-        self.listen = False  # the window's speaker wants the sound every frame
+        self.as_ = settings.pop("as_", None) # the wrong-console preset (AS selector); None = the real machine
+        self.audio = settings.pop("audio", None) # REC/HARVEST sound; None = only synesthesia carts
+        self.listen = False # the window's speaker wants the sound every frame
         self.stash_dir, self.rec_dir = stash_dir, rec_dir
         self.harvest_root = Path(harvest_dir)
         self.session_dir = self.harvest_root / (session or time.strftime("session-%Y%m%d-%H%M%S"))
         self.make_console, self.pending, self.piece_n, self.art = "nes", [], 0, None
-        self.packing = "legacy"  # GBA tile-bank order for MAKE ROM; legacy = today's bytes
+        self.packing = "legacy" # GBA tile-bank order for MAKE ROM; legacy = today's bytes
         self.live_factory = live_factory
         self.sessions, self.rec, self.rec_path, self.rec_error = [], None, None, None
         self.preset_name, self.dice_n = "(none)", 0
@@ -187,12 +188,41 @@ class Bench:
         if self.mashed and Path(self.mashed["rom"]) == self.rom:  # keeping a MASH child: its recipe names the parents
             meta["mash"] = self.mashed
         from . import factory
+        cart = self._write_cart(d)
+        if cart:
+            meta["cart"], meta["cart_notes"] = cart
         factory.write_piece(d, frame, meta)
-        from .becoming import harvest_story  # provenance + becoming.gif/mp4/strip.png in the piece folder
+        from .becoming import harvest_story # provenance + becoming.gif/mp4/strip.png in the piece folder
         harvest_story(d, meta, frame, self.rom, log=lambda m: None)
         sink = Mp4Sink(d / "clip.mp4", fps=round(lv.emu.fps), scale=3, audio=self._clip_audio())
         self.pending.append({"sink": sink, "left": int(seconds * round(lv.emu.fps)), "dir": d})
         return "harvested piece %d (clip records for %ds)" % (self.piece_n, seconds)
+
+    def _write_cart(self, d):
+        """Save the glitched cartridge bytes as a playable file (cart.nes/.gb/.gbc/.gba/.md) for flash carts and real hardware.
+        Game Boy, GBA and Mega Drive header checksums are re-made so the cart is not refused for a stale checksum.
+        Only ROM damage is in the file: RAM/state-only glitches live in the recipe, not the cart.
+        Returns (file name, note list) or None."""
+        from . import formats
+        try:
+            orig = bytes(self.lv.rom.orig)
+            data = bytearray(self.lv.rom.current())
+        except Exception:
+            return None
+        if not data:
+            return None
+        notes = []
+        fmt = formats.detect(orig)
+        if fmt._fixup:
+            before = bytes(data)
+            fmt.fix(data)
+            if bytes(data) != before:
+                notes.append("header checksums re-made")
+        if fmt.name in ("gb", "gbc"):
+            notes += formats.gb_header_problems(data)
+        name = "cart" + (self.rom.suffix.lower() or ".bin")
+        (Path(d) / name).write_bytes(bytes(data))
+        return name, notes
 
     def _harvest_close(self, h):
         if h in self.pending:
@@ -288,7 +318,7 @@ class Bench:
             return "saved " + Path(p).name
         from .frames import find_ffmpeg
         if not find_ffmpeg():
-            return "REC needs ffmpeg (brew install ffmpeg)"
+            return "REC needs ffmpeg (%s)" % platform.install_hint()
         Path(self.rec_dir).mkdir(parents=True, exist_ok=True)
         self.rec_path = Path(self.rec_dir) / ("%s-%s.mp4" % (self.rom.stem, time.strftime("%H%M%S")))
         self.rec = Mp4Sink(self.rec_path, fps=round(self.lv.emu.fps), scale=3, audio=self._clip_audio())
@@ -303,7 +333,7 @@ class Bench:
         if getattr(self, "reveal_rec", False) and not getattr(self, "_rec_revealed", False) and out:
             self._rec_revealed = True
             try:
-                subprocess.Popen(["open", "-R", str(out)] if Path(out).exists() else ["open", str(self.rec_dir)])
+                platform.reveal(out, self.rec_dir)
             except OSError:
                 pass
         return out
@@ -341,7 +371,7 @@ class Bench:
             ev = "stop" if lv.active else "start"
             bus.fire(ev, source=src)
             return "BLAST!" if ev == "start" else "blast off"
-        if name == "as":  # run the cart as the WRONG machine; the cart restarts (a core option only takes at load)
+        if name == "as": # run the cart as the WRONG machine; the cart restarts (a core option only takes at load)
             from . import asmode
             names = [None] + asmode.names(lv.emu.core_name)
             if len(names) == 1:
@@ -355,7 +385,7 @@ class Bench:
                 self.load(self.rom)
                 return "AS refused: %s" % str(ex)[:40]
             return "AS %s: %s" % ((self.as_ or "real").upper(), asmode.PRESETS[self.lv.emu.core_name][self.as_][0] if self.as_ else "the real machine")
-        if name == "region":  # the PART selector; ALL first, then the cart's parts by name
+        if name == "region": # the PART selector; ALL first, then the cart's parts by name
             parts = self.parts()
             if not parts:
                 return "no parts known for this cart"
@@ -429,7 +459,7 @@ class Bench:
                 bus.fire("wiggle", "off", src)
                 return "let go: snapped clean"
             return None
-        if name == "pin":  # pin-picker: click a contact to tarnish / clean it
+        if name == "pin": # pin-picker: click a contact to tarnish / clean it
             pins = lv.toggle_pin(arg)
             bus.set("dirty_pins", pins or "none", src)
             return "dirty pins: " + (pins or "all clean")
@@ -452,7 +482,7 @@ class Bench:
             from .factory import CONSOLES as _made_for
             self.make_console = cycle(_made_for, self.make_console, -1 if (shift or (arg or 1) < 0) else 1)
             return "make for " + self.make_console.upper()
-        if name == "packing":  # 
+        if name == "packing": #
             if self.make_console != "gba":
                 return "PACKING only works for GBA picture carts: set MAKE FOR to GBA first"
             from .gbatiles import PACKINGS
@@ -540,17 +570,12 @@ class Speaker:
 
 def choose_rom():
     """macOS file dialog (osascript). Returns a path or None."""
-    r = subprocess.run(["osascript", "-e", 'POSIX path of (choose file with prompt "Feed the Mangletron a ROM")'],
-                       stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, universal_newlines=True)
-    p = r.stdout.strip()
-    return p or None
+    return platform.pick_file("Feed the Mangletron a ROM")
 
 
 def choose_art():
     """macOS file dialog for a still or a video (drop a folder on the window to use a whole folder)."""
-    r = subprocess.run(["osascript", "-e", 'POSIX path of (choose file with prompt "Feed the factory a picture, a video, a sound or a 3D model (.obj)")'],
-                       stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, universal_newlines=True)
-    return r.stdout.strip() or None
+    return platform.pick_file("Feed the factory a picture, a video, a sound or a 3D model (.obj)")
 
 
 def save_sessions(bench, path):
@@ -706,6 +731,8 @@ def parse_script(text):
         if not part:
             continue
         bits = part.split(":")
+        if len(bits) > 3 and bits[1] in ("drop", "shot"):
+            bits[2:] = [":".join(bits[2:])]  # a Windows path carries its own colon (C:\\...)
         rows.append((int(bits[0]), bits[1], bits[2] if len(bits) > 2 else None, bits[3] if len(bits) > 3 else None))
     return sorted(rows, key=lambda r: r[0])
 
@@ -1014,7 +1041,7 @@ class Painter:
                 self.text(surf, self.f_big, "AB"[list(picks).index(w.arg)], (x + 22, y + 24), c["vu_hot"])
 
     def pins(self, surf, widgets, lv):
-        """pin-picker: a cart's edge connector over the video well. Clean contacts are gold, tarnished ones are
+        """ pin-picker: a cart's edge connector over the video well. Clean contacts are gold, tarnished ones are
         dark green; a tarnished contact misreading this second glows hot in proportion to how bad it is."""
         pg, c = self.pg, self.c
         sx, sy, sw, sh = SCREEN
@@ -1106,10 +1133,10 @@ def run_bench(rom, skin="chrome", script="", max_frames=None, record_gui=None, l
     from .window import KEYS
     sk = load_skin(skin)
     from .emu import _block_sigchld
-    _block_sigchld()  # before SDL/pygame start their threads, so every thread inherits the mask (PSX/MD cores trace the process)
+    _block_sigchld() # before SDL/pygame start their threads, so every thread inherits the mask (PSX/MD cores trace the process)
     pygame.init()  # before the first core loads: the PlayStation core hangs the process if SDL starts up after it
     from . import spawn
-    spawn.start()  # while the process is clean: ffmpeg calls after a PSX/MD core ran are routed through it
+    spawn.start() # while the process is clean: ffmpeg calls after a PSX/MD core ran are routed through it
     interactive = not script and max_frames is None
     safety.install_crash_exit()  # a native crash in a core must end the process, not freeze it (romrot/safety.py)
     journal = safety.Journal() if interactive else None
@@ -1409,7 +1436,7 @@ def draw(pygame, screen, bg, P, widgets, bench, frame, tick, status, pressed, ho
     for w in widgets.values():
         if w.action == "region" and not has_parts:
             continue
-        grey = w.action == "packing" and bench.make_console != "gba"  # PACKING only changes GBA picture carts
+        grey = w.action == "packing" and bench.make_console != "gba" # PACKING only changes GBA picture carts
         if w.kind == "knob":
             P.knob(screen, w, bench.bus.norm(w.action))
         elif w.kind == "select":

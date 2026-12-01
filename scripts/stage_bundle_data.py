@@ -16,11 +16,12 @@ SKIP = {"CURATION.md"}
 ABS = re.compile(r'(?<=")(?:/Users/[^"/]+|/tmp|/private/tmp|/var/folders)/[^"]*/([^/"]+)(?=")')
 
 
-TICKET = re.compile(r"(?:RW|MX)-\d+[a-z]?[ \t]*[:.-]?[ \t]*")
-
-
 def scrub(text):
-    return re.sub(r"\bher-", "sample-", TICKET.sub("", ABS.sub(r"\1", text)))
+    import re
+    text = ABS.sub(r"\1", text)
+    text = re.sub(r"(?:RW|MX)-\d+/", "", text)
+    text = re.sub(r"\bher-", "sample-", text)
+    return re.sub(r"\s*\((?:RW|MX)-\d+[a-z]?\)|(?:RW|MX)-\d+[a-z]?:\s*", "", text)
 
 
 def stage(repo, out):

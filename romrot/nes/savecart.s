@@ -1,4 +1,4 @@
-; ROM Workshop save cart (NROM-256 + 8 KB CHR-RAM + 8 KB battery-backed PRG-RAM at $6000). 
+; Mangletron XP save cart (NROM-256 + 8 KB CHR-RAM + 8 KB battery-backed PRG-RAM at $6000)..
 ; The picture lives in the battery save, not in the ROM: on power-up the cart checks the save for its
 ; signature; if it is missing (a blank or wiped save) it writes the factory picture from PRG into the save
 ; first, like a game creating a new save file. Then it draws whatever the save holds, so scribbling on the

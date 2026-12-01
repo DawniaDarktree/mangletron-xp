@@ -47,6 +47,6 @@
   "score": 0.2244,
   "related": 0.909
  },
- "source": "first-pool #c062: cluster/chr:4010-6010 x512",
+ "source": " first-pool #c062: cluster/chr:4010-6010 x512",
  "why": "Static CHR cluster hitting the sky tile: whole screen changes from one tile."
 }

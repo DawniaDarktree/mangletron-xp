@@ -34,7 +34,7 @@ GRAFFITI_ENGINES = dict(ENGINES, spray="ours: --intensity random-walk strokes of
                                        "value already in the zone (on a save-cart map zone: strokes of one tile across "
                                        "the picture); rows are --width bytes wide")
 RECIPE_VERSION = 1
-RETRIES = 8  # flat-frame retries after the asked seed: 9 tries in all, like mash-art
+RETRIES = 8 # flat-frame retries after the asked seed: 9 tries in all, like mash-art
 
 
 def is_save_cart_save(sav):
@@ -204,7 +204,7 @@ def run(rom, out, sav=None, engine="spray", zone="all", intensity=10, seed=0, fr
         rec["used_seed"] = layer["seed"]
         rec["tries"] = tries
         rec["flat"] = all(t["rejected"] for t in tries)
-    Path(str(out) + ".recipe.json").write_text(json.dumps(rec, indent=1))
+    Path(str(out) + ".recipe.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
     if before_shot:
         save_png(clean, before_shot)
     if shot:

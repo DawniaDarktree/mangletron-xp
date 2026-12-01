@@ -1,4 +1,4 @@
-; ROM Workshop hello-world GB ROM: tiles for "HELLO" drawn on the background.
+; Mangletron XP hello-world GB ROM: tiles for "HELLO" drawn on the background.
 SECTION "Header", ROM0[$100]
     nop
     jp Start

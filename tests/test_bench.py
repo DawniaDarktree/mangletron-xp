@@ -59,6 +59,8 @@ def test_layout_and_script():
     assert ws["intensity"].hit(ws["intensity"].rect[:2])
     rows = parse_script("30:click:blast, 10:drag:intensity:80,40:key:shift+e,50:quit")
     assert [r[0] for r in rows] == [10, 30, 40, 50] and rows[0] == (10, "drag", "intensity", "80")
+    win = parse_script("20:drop:C:\\temp\\a b\\drop.png,30:shot:D:\\x.png,40:quit")
+    assert win[0] == (20, "drop", "C:\\temp\\a b\\drop.png", None) and win[1][2] == "D:\\x.png"
 
 
 def test_skins_paint():
@@ -86,7 +88,7 @@ def test_scripted_bench_both_skins(tmp_path):
     assert len(list((tmp_path / "rec").glob("*.mp4"))) == 2
 
 
-# ----------------------------------------------------------------- factory buttons
+# ---------------------------------------------------------------- factory buttons
 def _still(path):
     import numpy as np
     from PIL import Image
@@ -114,6 +116,8 @@ def test_factory_make_harvest_recall(tmp_path):
         d = tmp_path / "h" / "session-test" / "piece-01-art"
         for n in ("recipe.live.json", "still-4x.png", "thumb.png", "meta.json", "clip.mp4"):
             assert (d / n).exists(), n
+        cart = d / "cart.nes"
+        assert cart.exists() and cart.read_bytes()[:4] == b"NES\x1a"
         from PIL import Image
         assert Image.open(d / "still-4x.png").size[0] % 4 == 0
         meta = json.loads((d / "meta.json").read_text())
@@ -150,7 +154,7 @@ def test_scripted_drop_and_harvest_headless(tmp_path):
     assert len(json.loads((tmp_path / "l.json").read_text())["sessions"]) == 3  # test cart, made ROM, recalled
 
 
-# ----------------------------------------------------------------- MASH panel
+# ---------------------------------------------------------------- MASH panel
 def test_mash_two_pieces_preview_keep(tmp_path):
     b = Bench(str(NES), seed=3, stash_dir=str(tmp_path / "st"), harvest_dir=str(tmp_path / "h"), session="session-test")
     try:
@@ -190,3 +194,22 @@ def test_mash_two_pieces_preview_keep(tmp_path):
         assert b.act("mash_pick", 2).startswith("GRAFT #2 x #3"), "graft"
     finally:
         b.close()
+
+
+def test_harvest_cart_remakes_game_boy_checksums(tmp_path):
+    import types
+    from romrot import formats
+    from romrot.bench import Bench
+    d = bytearray(32768)
+    d[0x104:0x134] = formats._NINTENDO_LOGO
+    d[0x148] = 0
+    formats._fix_gb(d)
+    orig = bytes(d)
+    d[0x200] = 0x55  # ROM damage: the global checksum is now stale
+    d[0x14D] ^= 0xFF  # and the header checksum
+    stub = types.SimpleNamespace(lv=types.SimpleNamespace(rom=types.SimpleNamespace(orig=orig, current=lambda: bytes(d))),
+                                 rom=Path("x.gb"))
+    name, notes = Bench._write_cart(stub, tmp_path)
+    out = (tmp_path / name).read_bytes()
+    assert name == "cart.gb" and out[0x200] == 0x55
+    assert formats.gb_header_problems(out) == [] and notes == ["header checksums re-made"]

@@ -79,7 +79,7 @@ def test_cli_json_is_one_line_and_no_temp_left(tmp_path):
 
 
 def test_one_picture_is_enough(tmp_path):
-    """"a single-image mash-art"."""
+    """ field note: "a single-image mash-art"."""
     r = mashart.mash_art(pics(tmp_path, 1), tmp_path / "one.png", 5, "nes")
     rec = json.loads(Path(r["recipe"]).read_text())["mash_art"]
     assert len(rec["sources"]) == 1 and rec["picture_shown"] == 1

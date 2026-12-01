@@ -87,7 +87,7 @@ class TestGbaTiles(unittest.TestCase):
     def test_decode_close_to_picture(self):
         shown = from5(decode_screen(self.blobs[0])).astype(int)
         src = np.array(Image.open(self.imgs[0]).convert("RGB").resize((240, 180)))[10:170].astype(int)
-        self.assertLess(np.abs(shown - src).mean(), 60)  # 256 tiles is lossy but still the picture
+        self.assertLess(np.abs(shown - src).mean(), 60) # 256 tiles is lossy but still the picture
 
     def test_map_entry_moves_one_tile(self):
         b = bytearray(self.blobs[0])

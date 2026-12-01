@@ -1,4 +1,4 @@
-"""ONE BYTE WONDERS."""
+""" ONE BYTE WONDERS."""
 import json
 import subprocess
 import sys

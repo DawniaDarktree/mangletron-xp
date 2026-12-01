@@ -224,7 +224,7 @@ def piece_files(piece):
     if not still.exists():
         raise ValueError("no still %s for this piece" % still)
     rp = p.with_name(p.name + ".recipe.json")
-    rec = json.loads(rp.read_text()) if rp.exists() else {}
+    rec = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}
     return p, still, rec
 
 
@@ -270,5 +270,5 @@ def label(piece, seed=None, title=None, rom=None):
         f = base.with_name("%s.%s.png" % (base.name, kind))
         im.save(f)
         out["files"][kind] = f.name
-    base.with_name(base.name + ".label.json").write_text(json.dumps(out, indent=1) + "\n")
+    base.with_name(base.name + ".label.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     return out

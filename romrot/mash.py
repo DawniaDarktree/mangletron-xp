@@ -42,7 +42,7 @@ def load_source(ref):
         if p is None:
             raise FileNotFoundError("%s has no recipe.json / recipe.live.json" % ref)
     if p.suffix == ".json":
-        rec = json.loads(p.read_text())
+        rec = json.loads(p.read_text(encoding="utf-8"))
         if rec.get("romrot_live"):
             lay = rec.get("rom_layer")
             if lay:

@@ -1,4 +1,4 @@
-# Mac app preparation
+# — Mac app preparation
 
 2026-11-15: **the app builds and passes a clean-user smoke test** (see “The app build”). 2026-11-05 history follows. The first run delivered the first-launch runtime and three starter art carts. Follow-ups deliver compiler-free GBA picture/video and tile-cart players, NES picture/slideshow conversion, and GBC video/tile conversion (details below). remains the first open queue item. No signing, keychain access, entitlements, notarization or uploads were performed.
 
@@ -46,7 +46,7 @@ The future executable wrapper must import and call `romrot.app.main()`, then flu
 
 Decision: keep user work outside resources and copy starter ROMs to stable user paths because saved recipes reference ROM filenames; revisit if a future portable-project format replaces these references.
 
-Decision: preserve the three existing cart binaries because they already contain Dawnia's picks and avoid a new visual conversion decision; revisit if different opening artwork is wanted.
+Decision: preserve the three existing cart binaries because they already contain Dawnia's picks and avoid a new visual conversion decision.
 
 ## The app build (2026-11-15)
 
@@ -67,7 +67,7 @@ scripts/build_app.sh                    # ad-hoc signed .app + zip in /tmp/mangl
   if a core is missing, or if the bundled ffmpeg does not run.
 - `--sign` signs with a "Developer ID Application" identity (hardened runtime; library validation off and
   unsigned executable memory allowed, for the cores) **only if one exists**; `--notarize PROFILE` notarizes and
-  staples **only if** that notarytool profile exists. Neither has been run.
+  staples **only if** that notarytool profile exists. Neither was run by the agent.
 - `romrot.app --frame-hash FILE` (hidden test option) writes a SHA-256 over every emulated frame.
 
 Decision: bundle Homebrew's GPL ffmpeg, relinked into the app, instead of a separate static build, because
@@ -96,7 +96,7 @@ source archive folder for the itch page (see APP-LICENCES.md).
 Found while testing (also in the queue): a **video drop straight after a PlayStation or Mega Drive session**
 killed the process in a source run too (exit by signal), so it is a Workbench bug, not a packaging one.
 
-## Owner steps (not run yet)
+## Owner steps (not run by the agent)
 
 ```sh
 security find-identity -v -p codesigning   # 1. shows whether a "Developer ID Application" certificate exists
@@ -215,3 +215,14 @@ player format deliberately changes timing or layout. This milestone does not
 supply portable ffmpeg, a standalone app, or release evidence. See
 APP-VALIDATION.md for compiler parity, playback and picture-drop checks.
 
+## Lower-cost handoff
+
+The core packaging work warrants the current high-effort tier. Once binaries are fixed, licence inventory and page-copy preparation can use **GPT-6.1 Sol, low effort**. Handoff prompt:
+
+> Read AGENTS.md, docs/APP-BUILD.md, docs/APP-LICENCES.md and the actual bundle manifest. Do one documentation-only pass: resolve each binary's upstream licence and source revision, record every source URL in docs/RESEARCH.md, and draft itch text that claims only verified behavior. Do not change code, install, sign, inspect credentials, publish, or mark complete. Flag unresolved rights and missing evidence explicitly. Follow the runner's JSON finish format.
+
+## Windows build (unsigned, files only)
+
+`scripts/build_app_win.ps1` fetches the pinned Windows cores and an LGPL `ffmpeg.exe` (`scripts/fetch_windows_deps.py`), builds with `packaging/mangletron_win.spec` (onedir, windowed; cores in `_internal/cores/*.dll`, `ffmpeg.exe` in `_internal/bin/`, same data as the Mac spec) and zips `Mangletron-XP-<version>-win-x64.zip`. `.github/workflows/windows-build.yml` runs it on `windows-latest` (Python 3.11), runs `packaging/smoke_app.py` against the built folder (headless, SDL dummy drivers), and uploads the zip as an artifact. It is manual (`workflow_dispatch`) or on pull requests touching packaging.
+
+Not yet run on Windows: the spec, the PowerShell script, the workflow and the smoke test's Windows branch were written and syntax-checked on a Mac. Expect to fix small things on the first CI run. Only a real desktop can confirm the window opens, the cores load, file dialogs, drag-and-drop, and that SmartScreen/antivirus allow an unsigned exe.

@@ -60,9 +60,9 @@ def from_art(src, out, candidates=40, picks=12, seed=7, seconds=10.0, log=print,
         roms += [("gbc", pg, "gbc", [v.name]), ("gba", pa, "gba", [v.name])]
     gdir = out / "gallery"
     make_gallery([(l, p, k) for l, p, k, _ in roms], gdir, candidates, picks, seed, log=log, presets=presets)
-    summary = json.loads((gdir / "summary.json").read_text())
+    summary = json.loads((gdir / "summary.json").read_text(encoding="utf-8"))
     page = out / "index.html"
-    page.write_text(render_html(summary, roms, notes, Path(src), seed, out))
+    page.write_text(render_html(summary, roms, notes, Path(src), seed, out), encoding="utf-8")
     return page
 
 

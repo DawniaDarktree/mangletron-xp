@@ -941,7 +941,7 @@ def _main(argv=None):
             try:
                 rr = region_ranges(rp, a.region)
                 unit = a.unit
-                if a.engine == "units" and unit is None:  # the region knows its own item size
+                if a.engine == "units" and unit is None: # the region knows its own item size
                     from .hood import regions as _regions
                     unit = int(_regions(rp)[a.region].get("unit") or 1)
                 buf, layers = corrupt_ranges(data, rr, a.engine, a.intensity, a.seed, mode=a.mode,
@@ -1055,7 +1055,7 @@ def _mash(a):
     from . import mash as M
     try:
         if a.mode in ("replay", "toggle"):
-            rec = json.loads(Path(a.inputs[0]).read_text())
+            rec = json.loads(Path(a.inputs[0]).read_text(encoding="utf-8"))
             if "mash" not in rec:
                 raise ValueError("%s is not a mash recipe" % a.inputs[0])
             if a.mode == "toggle":
@@ -1282,7 +1282,7 @@ def _live_inner(a, td):
         lv, h = run_live(rom, record=a.record, save=a.save, scale=a.scale, log=lambda m: print(m, file=sys.stderr),
                          audio=a.audio, auto_rewind=a.auto_rewind, auto_rewind_mode=a.auto_rewind_mode, metrics=mets, **kw)
         if a.metrics:
-            Path(a.metrics).write_text("".join(json.dumps(m) + "\n" for m in mets))
+            Path(a.metrics).write_text("".join(json.dumps(m) + "\n" for m in mets), encoding="utf-8")
     except ValueError as e:
         print("romrot live: %s" % e, file=sys.stderr)
         return 2

@@ -1,4 +1,4 @@
-"""parts 2 (ppu_regs) and 3 (pointer_swizzle): verified against Pan Docs (gbdev.io), GBATEK and the nesdev
+""" parts 2 (ppu_regs) and 3 (pointer_swizzle): verified against Pan Docs (gbdev.io), GBATEK and the nesdev
 wiki, and against real libretro cores (mgba always; gambatte/nestopia standing in for SameBoy/fceumm -- see
 artifacts/cloud//README.md for why, and for the empirical finding that a real mgba core does not honour raw
 memory-map writes to its PPU registers). Part 1 (stride/offset/bitmask) is covered by test_stride.py; this file

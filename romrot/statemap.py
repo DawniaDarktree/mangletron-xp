@@ -216,24 +216,9 @@ def _worker_cmd():
 
 
 def _end(p):
-    """Kill the check child for good. A traced child sitting in a signal stop ignores SIGKILL from its parent
-    (measured on macOS 26: it stayed in state TX); the parent has to end it through ptrace(PT_KILL)."""
-    import ctypes
-    import time
-    try:
-        p.kill()
-        ctypes.CDLL(None).ptrace(8, p.pid, None, 0)  # PT_KILL; fails harmlessly when the child is not traced
-    except (OSError, AttributeError):
-        pass
-    end = time.time() + 2
-    while time.time() < end:
-        try:
-            pid, status = os.waitpid(p.pid, os.WNOHANG | os.WUNTRACED)
-        except ChildProcessError:
-            return
-        if pid and not os.WIFSTOPPED(status):
-            return
-        time.sleep(0.01)
+    """Kill the check child for good (see platform.kill_process: ptrace on a Mac, TerminateProcess on Windows)."""
+    from . import platform
+    platform.kill_process(p)
 
 
 def worker_main(argv):
@@ -245,16 +230,17 @@ def worker_main(argv):
     stopped process can time out. The supervisor sees the stop (or the time limit) and kills it."""
     if os.environ.get("ROMROT_STATECHECK") != "1":
         import time
+        from . import platform
         p = subprocess.Popen(_worker_cmd() + list(argv), env=dict(os.environ, ROMROT_STATECHECK="1"),
                              stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         end = time.time() + CHECK_SECONDS
         while True:
-            pid, status = os.waitpid(p.pid, os.WNOHANG | os.WUNTRACED)
-            if pid:
-                if os.WIFSTOPPED(status):
+            done, stopped, code = platform.poll_child(p)
+            if done:
+                if stopped:
                     _end(p)
                     os._exit(5)
-                os._exit(os.WEXITSTATUS(status) if os.WIFEXITED(status) else 5)
+                os._exit(code)
             if time.time() > end:
                 _end(p)
                 os._exit(4)

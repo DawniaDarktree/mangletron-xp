@@ -90,6 +90,6 @@
   "score": 0.488,
   "related": 0.691
  },
- "source": "first-pool #c027: live hellgenie/palette x4 e4 + live pipe/oam x128 e1 + live smash/ram x64 e30 + live pipe/rom x8 e15",
+ "source": " first-pool #c027: live hellgenie/palette x4 e4 + live pipe/oam x128 e1 + live smash/ram x64 e30 + live pipe/rom x8 e15",
  "why": "The wildest NES keeper: a four-layer stack where the triangle pattern comes from the RAM pipe; it never goes black or freezes."
 }

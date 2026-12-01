@@ -48,6 +48,6 @@
   "score": 0.41,
   "related": 0.809
  },
- "source": "first-pool #c140: cluster/bank0:150-4000 x512",
+ "source": " first-pool #c140: cluster/bank0:150-4000 x512",
  "why": "Static cluster on bank0: colour attribute damage that looks like a broken CRT."
 }

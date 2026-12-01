@@ -1,4 +1,5 @@
 """Locations shared by source runs and the future frozen Mac application."""
+from . import platform
 import os
 import sys
 from pathlib import Path
@@ -14,11 +15,11 @@ def resource_root():
 
 
 def support_dir():
-    return Path.home() / "Library" / "Application Support" / "Mangletron XP"
+    return platform.user_data_dir()
 
 
 def movies_dir():
-    return Path.home() / "Movies" / "Mangletron XP"
+    return platform.user_video_dir()
 
 
 def system_dir():

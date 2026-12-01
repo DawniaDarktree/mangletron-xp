@@ -48,6 +48,6 @@
   "score": 0.2041,
   "related": 0.876
  },
- "source": "first-pool #c084: vector/bank0:150-4000 x256",
+ "source": " first-pool #c084: vector/bank0:150-4000 x256",
  "why": "Static vector on bank0: hits the map-drawing code so whole rows repeat. Clear and graphic."
 }

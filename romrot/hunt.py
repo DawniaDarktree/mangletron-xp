@@ -1,4 +1,4 @@
-"""`romrot hunt`: the candidate machine (part 1). No ML, no LLM, fully seeded.
+"""`romrot hunt`: the candidate machine ( part 1). No ML, no LLM, fully seeded.
 
 For each ROM it plays the clean game once (the reference), then for many engine x domain pairs (static ROM zones and
 live RAM/VRAM/ROM/... domains) it bisects intensity on a log2 scale toward the edge where the picture is clearly
@@ -58,12 +58,12 @@ MIN_DIFF, MAX_DIFF = 2.0, 75.0  # mean pixel change: below = no visible change, 
 
 
 def kind_of(path):
-    """nes | gbc | gba | md | psx | syn (a GBA synesthesia cart: its map file says so) | raw. """
+    """nes | gbc | gba | md | psx | syn (a GBA synesthesia cart: its map file says so) | raw.."""
     s = Path(path).suffix.lower()
     k = {".nes": "nes", ".gb": "gbc", ".gbc": "gbc", ".gba": "gba", ".gen": "md", ".md": "md", ".exe": "psx"}.get(s, "raw")
     if k == "gba":
         try:
-            if json.loads(Path(str(path) + ".map.json").read_text()).get("kind") == "synesthesia":
+            if json.loads(Path(str(path) + ".map.json").read_text(encoding="utf-8")).get("kind") == "synesthesia":
                 return "syn"
         except (OSError, ValueError, AttributeError):
             pass
@@ -209,7 +209,7 @@ def _cur(i, start, swap, n):
 
 def _worker(args):
     """args: cand.json out.npz [json opts]; opts: backoff, mp4=<path>, stills=<dir>. Prints the info json."""
-    cand = json.loads(Path(args[0]).read_text())
+    cand = json.loads(Path(args[0]).read_text(encoding="utf-8"))
     opts = json.loads(args[2]) if len(args) > 2 else {}
     full = bool(opts.get("mp4") or opts.get("stills"))
     with tempfile.TemporaryDirectory(prefix="romrot-hunt-") as td:
@@ -231,7 +231,7 @@ def _worker(args):
 def run_worker(cand, work, tag, opts=None, timeout=300):
     """Run one candidate in a fresh process. Returns (sampled frames, info) or (None, None) if the core died."""
     cj, npz = Path(work) / ("%s.json" % tag), Path(work) / ("%s.npz" % tag)
-    cj.write_text(json.dumps(cand))
+    cj.write_text(json.dumps(cand), encoding="utf-8")
     cmd = [sys.executable, "-m", "romrot", "_hunt", str(cj), str(npz)] + ([json.dumps(opts)] if opts else [])
     env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parent.parent))
     try:
@@ -293,7 +293,7 @@ def static_layer(zone_lohi, engine, intensity, seed, radius, step, zone_name="ro
 def live_layer(domain, engine, intensity, every, radius, step, stride=None, offset=0, bitmask=None):
     L = {"engine": engine, "domain": domain, "intensity": int(intensity), "every": int(every), "radius": radius,
          "step": step, "mode": "random", "length": 4}
-    if stride or bitmask is not None:  # only present when actually used, so old candidates stay byte-identical
+    if stride or bitmask is not None: # only present when actually used, so old candidates stay byte-identical
         L.update(stride=stride, offset=offset, bitmask=bitmask)
     return L
 
@@ -543,7 +543,7 @@ def render_one(job, work):
     if c is None:
         return None
     c["rerender_identical"] = bool(info is not None and info["frames_sha1"] == c.get("frames_sha1"))
-    (d / "recipe.json").write_text(json.dumps(c, indent=1) + "\n")
+    (d / "recipe.json").write_text(json.dumps(c, indent=1) + "\n", encoding="utf-8")
     return c
 
 
@@ -551,7 +551,7 @@ def reindex(out, work, jobs=6, log=print):
     """Rebuild index.json + sheets from the cNNN/recipe.json files of a pool; candidates not marked identical (or
     missing stills) are re-rendered once more first."""
     out = Path(out)
-    cands = sorted((json.loads(p.read_text()) for p in out.glob("c[0-9]*/recipe.json")), key=lambda c: c["tile"])
+    cands = sorted((json.loads(p.read_text(encoding="utf-8")) for p in out.glob("c[0-9]*/recipe.json")), key=lambda c: c["tile"])
     redo = [c for c in cands if not c.get("rerender_identical") or not (out / c["id"] / ("f%03d.png" % STILLS[1])).exists()]
     log("reindex: %d candidates, re-rendering %d" % (len(cands), len(redo)))
     with ThreadPoolExecutor(jobs) as ex:
@@ -599,7 +599,7 @@ def finish_pool(out, index, done, log):
                        "identical": sum(1 for c in index["candidates"] if c["rerender_identical"]),
                        "by_kind": {k: sum(1 for c in index["candidates"] for r in index["roms"]
                                           if r["label"] == c["label"] and r["kind"] == k) for k in ("nes", "gbc", "gba", "md", "psx", "syn")}}
-    (out / "index.json").write_text(json.dumps(index, indent=1) + "\n")
+    (out / "index.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8")
     log("pool: %s" % index["totals"])
     return index
 
@@ -607,7 +607,7 @@ def finish_pool(out, index, done, log):
 def mutate(recipe, k, seed=1):
     """K seeded neighbours of a candidate: each layer's intensity x 2^[-1, 1], fresh seeds, sometimes another radius
     or rate."""
-    base = json.loads(Path(recipe).read_text()) if not isinstance(recipe, dict) else recipe
+    base = json.loads(Path(recipe).read_text(encoding="utf-8")) if not isinstance(recipe, dict) else recipe
     out = []
     for i in range(k):
         rng = random.Random(seed_for(base.get("frames_sha1", ""), "mutate", seed, i))
@@ -638,7 +638,7 @@ def hunt(roms, out, budget=160, engines=None, domains=None, combos=12, jobs=6, w
 
 
 def hunt_mutants(recipe, k, out, seed=1, jobs=6, work=None, log=print):
-    base = json.loads(Path(recipe).read_text())
+    base = json.loads(Path(recipe).read_text(encoding="utf-8"))
     kind = base["rom"]["kind"]
     with tempfile.TemporaryDirectory(prefix="romrot-hunt-", dir=work) as td:
         h = Hunter(td, jobs, log)

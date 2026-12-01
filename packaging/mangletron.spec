@@ -8,7 +8,7 @@ from PyInstaller.utils.hooks import collect_submodules
 REPO = Path(os.environ["MXP_REPO"])
 CORES = Path(os.environ["MXP_CORES"])
 FFMPEG = os.environ.get("MXP_FFMPEG", "")
-VERSION = os.environ.get("MXP_VERSION", "2.0.04")
+VERSION = os.environ.get("MXP_VERSION", "2.0.05")
 
 # Libretro cores the Workbench loads (romrot/cores.py DEFAULT_CORE). Never genesis_plus_gx (non-commercial licence).
 CORE_NAMES = ("fceumm", "sameboy", "mgba", "pcsx_rearmed", "blastem")

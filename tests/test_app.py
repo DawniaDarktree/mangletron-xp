@@ -1,4 +1,4 @@
-"""first-launch foundation. These are NOT tests of a packaged .app."""
+""" first-launch foundation. These are NOT tests of a packaged .app."""
 import json
 import os
 from pathlib import Path
@@ -198,7 +198,7 @@ def test_licences_and_source_offer_ship_with_the_app(capsys):
         assert pin.check(data, core_dir) == []
     assert app.main(["--licences"]) == 0
     out = capsys.readouterr().out
-    assert out.startswith("Mangletron XP 2.0.04")
+    assert out.startswith("Mangletron XP 2.0.05")
     for needle in ("GNU GENERAL PUBLIC LICENSE", "Mozilla Public License", "libretro-fceumm/tree/", "x264", "pygame-LGPL.txt"):
         assert needle in out
     assert app.main(["--credits"]) == 0

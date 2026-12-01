@@ -18,7 +18,7 @@ from .runtime import resource_root
 PRESET_VERSION = 1
 ROOT = resource_root()
 PRESET_DIR = ROOT / "presets"
-CONSOLES = ("nes", "gbc", "gba", "md", "psx", "syn")  # append only: added md, psx and syn (GBA synesthesia carts)
+CONSOLES = ("nes", "gbc", "gba", "md", "psx", "syn") # append only: added md, psx and syn (GBA synesthesia carts)
 LOOKS = ("subtle", "melty", "shattered", "rhythmic", "chaos")
 ZONE_ALIASES = {"chr": "bank0", "bank0": "chr", "frames": "all", "player": "all"}  # CHR-ROM vs CHR-RAM art ROMs, GBA
 
@@ -60,11 +60,11 @@ def load(p):
                 return named
             raise FileNotFoundError("no preset called %r (try `romrot presets list`)" % str(p))
         p = hits[0]
-    return json.loads(p.read_text())
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def all_presets(d=PRESET_DIR):
-    return [(p, json.loads(p.read_text())) for p in sorted(Path(d).glob("*/*.json"))]
+    return [(p, json.loads(p.read_text(encoding="utf-8"))) for p in sorted(Path(d).glob("*/*.json"))]
 
 
 def static_layers(preset, data, kind, rom=None):
@@ -124,7 +124,7 @@ FAV_WEIGHT = 5  # a favourite is this many times likelier than an ordinary prese
 def read_names(path):
     """One name per line (slug or display name); blank lines and # comments ignored."""
     try:
-        lines = Path(path).read_text().splitlines()
+        lines = Path(path).read_text(encoding="utf-8").splitlines()
     except OSError:
         return []
     return [ln.split("#")[0].strip() for ln in lines if ln.split("#")[0].strip()]
@@ -236,14 +236,14 @@ def refresh(pool, d=PRESET_DIR, log=print):
     hash) or on REJECTED.txt is skipped. New slugs are `hunt-<console>-<hash6>`, stable across runs, and are meant to be
     renamed by a person later. Returns the slugs added."""
     pool = Path(pool)
-    idx = json.loads((pool / "index.json").read_text())
+    idx = json.loads((pool / "index.json").read_text(encoding="utf-8"))
     have = {x["frames_sha1"] for _, x in all_presets(d)}
     _, rejs = lists(d)
     added = []
     for c in idx["candidates"]:
         if not c.get("rerender_identical"):
             continue
-        cand = json.loads((pool / c["recipe"]).read_text())
+        cand = json.loads((pool / c["recipe"]).read_text(encoding="utf-8"))
         fs = cand.get("frames_sha1")
         kind = cand["rom"]["kind"]
         slug = "hunt-%s-%s" % (kind, (fs or "")[:6])
@@ -256,7 +256,7 @@ def refresh(pool, d=PRESET_DIR, log=print):
         if out.exists():
             continue
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(x, indent=1) + "\n")
+        out.write_text(json.dumps(x, indent=1) + "\n", encoding="utf-8")
         have.add(fs)
         added.append(slug)
         log("added %s (%s)" % (slug, H.describe(cand)))

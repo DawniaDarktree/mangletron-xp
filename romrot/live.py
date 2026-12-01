@@ -69,7 +69,7 @@ from . import statemap
 LIVE_VERSION = 1
 INFINITE = ("hellgenie", "freeze", "pipe")
 ROM_DOMAINS = ("rom", "prg", "chr", "bank0", "banked")
-CONTIGUOUS_ROM = ("sameboy",)  # verified: the map's bank-0 pointer is the start of the whole ROM image
+CONTIGUOUS_ROM = ("sameboy",) # verified: the map's bank-0 pointer is the start of the whole ROM image
 DESC_NAMES = {"NTARAM": "nametable", "PALRAM": "palette", "OAM": "oam"}
 DESC_BY_START = {("mgba", 0x2000000): "ewram", ("mgba", 0x5000000): "palette", ("mgba", 0x7000000): "oam",
                  ("sameboy", 0xFE00): "oam", ("sameboy", 0xFF80): "hram"}
@@ -85,7 +85,7 @@ DEFAULTS = dict(engine="nightmare", mode="random", domain="ram", every=30, inten
                 wiggle_mode="dirty", wiggle_amount=40, wiggle_domain="auto",
                 stutter_len=8, stutter_reverse=False, stutter_half=False,
                 stride=None, offset=0, bitmask=None, dirty_pins="", dirty_amount=40, dirty_code=False,
-                unit=16, op="any", chunks=4)  # unit/op/chunks: units engine (whole items moved)
+                unit=16, op="any", chunks=4) # unit/op/chunks: units engine (whole items moved)
 STUTTER_MAX = 64  # frames of output history kept for the beat repeat
 _TRUE = ("1", "true", "on", "yes")
 WIGGLE_MODES = ("dirty", "sag", "tap")
@@ -200,8 +200,8 @@ class RomImage:
 
 
 def _ppu_regs_domain(emu, fmt_name):
-    """part 2: find a SET_MEMORY_MAPS descriptor that fully covers this console's PPU register window and
-    return a Domain windowed onto it. Verified live (evidence): a real mgba core DOES expose this window
+    """ part 2: find a SET_MEMORY_MAPS descriptor that fully covers this console's PPU register window and
+    return a Domain windowed onto it. Verified live ( evidence): a real mgba core DOES expose this window
     (descriptor at 0x04000000, len 0x400) but writes through it are NOT honoured by its renderer (DISPCNT forced
     blank, BG0HOFS scroll and a mode 3->4 switch all read back as written and had zero visible effect over 120
     frames) -- so this is implemented byte-accurately and is replayable, but is not shown to glitch the picture on
@@ -364,7 +364,7 @@ class Live:
         self.recent = deque(maxlen=STUTTER_MAX)  # last output frames the beat repeat can loop
         self.stut = None        # {"buf": frames, "tick": n} while a stutter is held
         self.stutter_log = []   # every stutter: start frame, length, stop frame
-        self.last_audio = b""   # the console's sound for the frame frame() returned last (s16le stereo), b"" = not hearing
+        self.last_audio = b"" # the console's sound for the frame frame() returned last (s16le stereo), b"" = not hearing
         self.recent_audio = deque(maxlen=STUTTER_MAX)  # sound beside each frame in `recent` (the beat repeat loops both)
         self.audio_jumps = 0    # bumps on every jump through time (rewind, restore, slot, stutter): a speaker drops its queue
         self.s["dirty_pins"] = parse_pins(self.s["dirty_pins"])
@@ -788,7 +788,7 @@ class Live:
             fmt = detect(self.rom.orig)
             plo, phi = fmt.zones.get("prg", (0, 0))
             # NES art carts: onebyte names the last 8 KB, but the whole UNROM fixed bank (last 16 KB, vectors too) is
-            # the player and its tables; a bad read there stalls the slideshow (verified )
+            # the player and its tables; a bad read there stalls the slideshow (verified)
             self._code = [(max(plo, phi - 0x4000), phi) if hi == phi - 6 else (lo, hi)
                           for z, lo, hi in zones_for(self.rom_path, self.rom.orig) if z == "code"]
         return self._code
@@ -853,7 +853,7 @@ class Live:
         """Blast range: the domain (a ROM zone) narrowed by lo/hi, which are offsets in the domain (file offsets for ROM)."""
         lo, hi = dom.lo, dom.hi
         spans = self.region_spans(dom)
-        if spans:  # one named part; a part in several pieces gets one piece per blast, by size
+        if spans: # one named part; a part in several pieces gets one piece per blast, by size
             w = [max(0, min(b, hi) - max(a, lo)) for a, b in spans]
             if sum(w):
                 a, b = self.rng.choices(spans, weights=w)[0]
@@ -1036,7 +1036,7 @@ class Live:
         rec = {"romrot_live": LIVE_VERSION,
                "rom": {"path": str(self.rom_path.resolve()), "name": self.rom_path.name, "sha1": sha1(self.rom.orig),
                        "size": len(self.rom.orig), "core": self.emu.core_name,
-                       **({"as": self.emu.as_} if self.emu.as_ else {})},  # the wrong-console preset is part of the recipe
+                       **({"as": self.emu.as_} if self.emu.as_ else {})}, # the wrong-console preset is part of the recipe
                "initial": getattr(self, "initial", self.settings()),
                "events": events if events is not None else getattr(self, "script", []),
                "frames": self.n if frames is None else frames,
@@ -1052,7 +1052,7 @@ class Live:
         Path(path).write_text(json.dumps(rec, indent=1) + "\n")
         if units:
             Path(path).with_name(Path(path).stem.replace(".live", "") + ".rom.recipe.json").write_text(json.dumps(rec["rom_layer"], indent=1) + "\n")
-        from .prov import stamp_recipe  # <live.json>.provenance.json beside it
+        from .prov import stamp_recipe # <live.json>.provenance.json beside it
         stamp_recipe(path, rec)
         return rec
 

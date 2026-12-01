@@ -51,6 +51,6 @@
   "score": 0.4125,
   "related": 0.743
  },
- "source": "first-pool #c086: live cluster/vram x256 e15",
+ "source": " first-pool #c086: live cluster/vram x256 e15",
  "why": "Live VRAM cluster: tile data erodes in patches, face still a face."
 }

@@ -1,4 +1,4 @@
-"""dirty cartridge contacts: tarnished address/data pins misread ROM bytes only for the frame they flicker in,
+""" dirty cartridge contacts: tarnished address/data pins misread ROM bytes only for the frame they flicker in,
 the cart's program is spared by default, every roll is a pure function of (seed, pin, frame), and the pin events in a
 recipe / bench bus log replay identically. Each emulator run that needs a fresh core is its own process."""
 import json

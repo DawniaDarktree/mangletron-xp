@@ -80,6 +80,6 @@
   "score": 0.3884,
   "related": 0.383
  },
- "source": "first-pool #c025: live hellgenie/palette x2 e4 + live distortion/nametable x128 e15 + live pipe/ram x4 e1",
+ "source": " first-pool #c025: live hellgenie/palette x2 e4 + live distortion/nametable x128 e15 + live pipe/ram x4 e1",
  "why": "Combo of palette + nametable + pipe: the colour and the tile damage take turns, so it pulses."
 }

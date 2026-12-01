@@ -1,4 +1,4 @@
-"""boot logo art: the Pan Docs logo layout round-trips, words/pictures fit 48x8, checksums stay valid, and
+""" boot logo art: the Pan Docs logo layout round-trips, words/pictures fit 48x8, checksums stay valid, and
 SameBoy's boot draws the new logo then runs the cart exactly as before. Emulator runs are their own processes."""
 import hashlib
 import json

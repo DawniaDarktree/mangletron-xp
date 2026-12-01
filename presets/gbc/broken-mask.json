@@ -74,6 +74,6 @@
   "score": 0.3747,
   "related": 0.771
  },
- "source": "first-pool #c148: tileflip/bank0:150-4000 x32 + live nightmare/oam x8 e1 + live cluster/vram x181 e2",
+ "source": " first-pool #c148: tileflip/bank0:150-4000 x32 + live nightmare/oam x8 e1 + live cluster/vram x181 e2",
  "why": "Combo of tileflip + OAM + VRAM: shattered but every piece is from the original."
 }

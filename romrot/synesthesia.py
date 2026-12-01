@@ -18,6 +18,7 @@ Real hardware path: mode 4 bitmap copied by DMA 3, Direct Sound A fed by DMA 1 f
 as the sample clock. Sample rates are the ones that give a whole number of samples per screen refresh, so sound
 and picture never drift. Regions for --region: samples (the shared bytes), palette, header.
 """
+from . import platform
 import json
 import shutil
 import struct
@@ -63,9 +64,9 @@ def pick_rate(hz):
 
 
 def _ffmpeg():
-    ff = shutil.which("ffmpeg")
+    ff = platform.which_ffmpeg()
     if not ff:
-        raise RuntimeError("ffmpeg not found (brew install ffmpeg)")
+        raise RuntimeError(platform.ffmpeg_missing_message())
     return ff
 
 
@@ -199,6 +200,6 @@ def make(sources, out, rate=18157, seconds=None, look="scope", palette_from=None
                 "palette": {"offset": PAL_AT, "length": 512, "unit": 2, "what": "256 colours, 2 bytes each (changes the look, not the sound)"},
                 "header": {"offset": HEADER_AT + 4, "length": 24, "unit": 4,
                            "what": "refreshes per pass, sample clock, sound bytes per refresh, view step, view snap, flags"}}}
-    Path(str(out) + ".map.json").write_text(json.dumps(meta, indent=1) + "\n")
+    Path(str(out) + ".map.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     log("%s: %s, %.1f s per pass at %d Hz, %d KB" % (out, kind, meta["seconds"], round(hz), len(rom) // 1024))
     return meta

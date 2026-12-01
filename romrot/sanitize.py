@@ -154,7 +154,7 @@ def sanitize(recipe_file, rom=None, frames_at=DEFAULT_FRAMES, threshold=None, go
 
 # ------------------------------------------------------------------ stockpile
 def _entry_dir(root, name):
-    if not name or "/" in name or name.startswith("."):
+    if not name or "/" in name or "\\" in name or name.startswith("."):
         raise ValueError("bad stash name %r" % name)
     return Path(root) / name
 
@@ -190,14 +190,14 @@ def stockpile_add(root, name, recipe_file, rom=None, frame=240, note=""):
     shutil.copy2(str(recipe_file), str(d / "recipe.json"))
     meta = {"name": name, "rom": rec["rom"]["name"], "rom_sha1": rec["rom"]["sha1"], "units": sum(len(L["units"]) for L in rec["layers"]),
             "frame": frame, "output_sha1": rec["output_sha1"], "note": note, "added": time.strftime("%Y-%m-%d %H:%M:%S")}
-    (d / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
+    (d / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     return meta
 
 
 def stockpile_list(root):
     out = []
     for m in sorted(Path(root).glob("*/meta.json")) if Path(root).is_dir() else []:
-        out.append(json.loads(m.read_text()))
+        out.append(json.loads(m.read_text(encoding="utf-8")))
     return out
 
 
@@ -212,7 +212,7 @@ def stockpile_render(root, name, out_mp4, rom=None, frames=300, scale=3):
     res, ok = replay(d / "recipe.json", None, rom)
     if not ok:
         raise ValueError("stash %r no longer rebuilds byte-identically" % name)
-    meta = json.loads((d / "meta.json").read_text())
+    meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
     tmp = Path(tempfile.mkdtemp())
     try:
         romf = tmp / ("stash" + Path(meta["rom"]).suffix)

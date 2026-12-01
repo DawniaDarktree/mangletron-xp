@@ -144,7 +144,7 @@ checksums (GB header + global, GBA complement, Mega Drive ROM sum) so the cart s
 recipe (`<out>.recipe.json`) holds the byte writes as a layer marked `"lie": true`, so `romrot replay` rebuilds it
 byte for byte (a normal blast layer may never write the protected header; a lie layer may). `romrot lie ROM --list`
 prints the fields. Fields, and what the libretro core really does with each (measured by `scripts/lie_sweep.py`
-on our art carts + the three test ROMs; sheets in `previews/rom-workshop//`):
+on our art carts + the three test ROMs; sheets in `previews/`):
 
 | Console | Field (`--about`) | Header bytes | Source | What the core does |
 |---|---|---|---|---|

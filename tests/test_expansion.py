@@ -230,7 +230,7 @@ def test_regions_for_old_and_new_carts(tmp_path):
         assert set(regs) == want
         size = (ROOT / "roms" / "starters" / name).stat().st_size
         assert all(0 <= s < e <= size for r in regs.values() for s, e in r["ranges"])
-    assert set(hood.regions(ROOT / "roms" / "hello" / "gba" / "hello.gba")) == {"header", "body"}  # derived from the format
+    assert set(hood.regions(ROOT / "roms" / "hello" / "gba" / "hello.gba")) == {"header", "body"} # derived from the format
     with pytest.raises(ValueError):
         hood.region_ranges(ROOT / "roms" / "hello" / "gba" / "hello.gba", "tiles")
     with pytest.raises(ValueError):

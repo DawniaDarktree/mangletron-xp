@@ -24,7 +24,7 @@ from .mashart import PER, fit, grab, judge
 
 IMG_EXT = (".png", ".jpg", ".jpeg")
 CONSOLES = ("nes", "gbc", "gba")   # the default rotation: unchanged, so every old seed still makes the same piece
-ROUND1_CONSOLES = ("md", "psx", "syn")  # Mega Drive picture show, PlayStation relief, GBA pictures-you-can-hear
+ROUND1_CONSOLES = ("md", "psx", "syn") # Mega Drive picture show, PlayStation relief, GBA pictures-you-can-hear
 ALL_CONSOLES = CONSOLES + ROUND1_CONSOLES  # append only; `--consoles` accepts any of these
 EXT = {"nes": "nes", "gbc": "gbc", "gba": "gba", "md": "gen", "psx": "exe", "syn": "gba"}
 ROUND1 = {"md": ("md", "md-picture"), "psx": ("psx", "ps1-relief"), "syn": ("gba", "gba-heard-picture")}  # console -> (cart console, way)
@@ -112,7 +112,7 @@ def make_piece(sources, console, seed, out_base, preset=None, size=(960, 1200), 
         td = Path(td)
         rom = td / ("clean." + EXT[console])
         zones, _ = B.build_cart(console, sources, rom, seconds=SECONDS)
-        if rom_override:  # replay a saved piece from its own clean cart (the source pool may have changed since)
+        if rom_override: # replay a saved piece from its own clean cart (the source pool may have changed since)
             rom.write_bytes(Path(rom_override).read_bytes())
         clean = rom.read_bytes()
         q, t = {"nes": B._nes_steps, "gbc": B._gbc_steps, "gba": B._gba_steps}[console](sources)
@@ -171,8 +171,8 @@ def make_piece(sources, console, seed, out_base, preset=None, size=(960, 1200), 
                           recipe={"rom_sha1": sha1(clean), "output_sha1": info["frames_sha1"]})
         story.set(record=rec)
         recipe["output_sha1"] = hashlib.sha1(out_png.read_bytes()).hexdigest()
-        rpath.write_text(json.dumps(recipe, indent=1) + "\n")
-        # the piece keeps its clean cart (the preset replays on it; `romrot label` titles it), 
+        rpath.write_text(json.dumps(recipe, indent=1) + "\n", encoding="utf-8")
+        # the piece keeps its clean cart (the preset replays on it; `romrot label` titles it)
         base.with_name("%s.%s" % (base.name, EXT[console])).write_bytes(clean)
     prov.stamp([rpath], rec)
     prov.stamp([out_png], rec, dag_thumbs=[s["thumbs"][len(s["thumbs"]) // 2] for s in story.steps])
@@ -297,12 +297,12 @@ def make_piece_round1(sources, console, seed, base, preset, size, log, rom_overr
                           recipe={"rom_sha1": sha1(clean), "output_sha1": info["frames_sha1"]})
         story.set(record=rec)
         recipe["output_sha1"] = hashlib.sha1(out_png.read_bytes()).hexdigest()
-        rpath.write_text(json.dumps(recipe, indent=1) + "\n")
+        rpath.write_text(json.dumps(recipe, indent=1) + "\n", encoding="utf-8")
         cart = base.with_name("%s.%s" % (base.name, EXT[console]))
         cart.write_bytes(clean)
         mp = Path(str(rom) + ".map.json")
         if mp.exists():  # the map names the cart's parts (and tells a synesthesia cart from any other GBA ROM)
-            Path(str(cart) + ".map.json").write_text(mp.read_text())
+            Path(str(cart) + ".map.json").write_text(mp.read_text(encoding="utf-8"))
     prov.stamp([rpath], rec)
     prov.stamp([out_png], rec, dag_thumbs=[s["thumbs"][len(s["thumbs"]) // 2] for s in story.steps])
     files = B.render(story, base, log=log)
@@ -352,7 +352,7 @@ def index_html(items, meta, out):
                    '<style>body{background:#0e0a12;color:#ffec78;font:13px Menlo,monospace;margin:20px}'
                    'figure{display:inline-block;vertical-align:top;margin:8px;max-width:310px}a{color:#9cf}</style>'
                    '<h1>romrot batch: %d pieces (seed %s)</h1><p>%s</p><p><img src="contact-sheet.png" width="900"></p>%s'
-                   % (len(items), meta["seed"], html.escape(meta["command"]), cards))
+                   % (len(items), meta["seed"], html.escape(meta["command"]), cards), encoding="utf-8")
     return out
 
 
@@ -367,7 +367,7 @@ def batch(sources, n, out, seed=1, consoles=CONSOLES, singles_only=False, log=pr
         done = base.with_name(base.name + ".recipe.json")
         try:
             if done.exists() and base.with_name(base.name + ".gif").exists():
-                item = json.loads(done.read_text())
+                item = json.loads(done.read_text(encoding="utf-8"))
                 item.update(name=row["name"], png=row["name"] + ".png", recipe_file=done.name, gif=row["name"] + ".gif",
                             mp4=row["name"] + ".mp4", strip=row["name"] + ".strip.png", preset_name=item.get("preset_name"))
                 log("[%d/%d] %s already made; kept" % (row["i"], n, row["name"]))
@@ -378,7 +378,7 @@ def batch(sources, n, out, seed=1, consoles=CONSOLES, singles_only=False, log=pr
             log("[%d/%d] %s FAILED: %s" % (row["i"], n, row["name"], str(e)[:300]))
             failed.append(dict(name=row["name"], error=str(e)[:300]))
             continue
-        try:  # every piece gets a title in its cart header + a label, box front and sticker
+        try: # every piece gets a title in its cart header + a label, box front and sticker
             from .label import label
             lab = label(base, seed=row["seed"])
             item.update(title=lab["title"], label=lab["files"]["label"], box=lab["files"]["box"], cart=(lab.get("cart") or {}).get("file"))
@@ -396,6 +396,6 @@ def batch(sources, n, out, seed=1, consoles=CONSOLES, singles_only=False, log=pr
             contact_sheet(labelled, out / "labels-sheet.png", cell=(300, 240))
         index_html(items, meta, out / "index.html")
     (out / "batch.json").write_text(json.dumps(dict(meta, pieces=[{k: v for k, v in it.items() if not k.startswith("_")} for it in items]),
-                                               indent=1) + "\n")
+                                               indent=1) + "\n", encoding="utf-8")
     log("batch: %d/%d pieces -> %s" % (len(items), n, out))
     return meta

@@ -26,6 +26,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from .breaks import flat_reason
 from .corrupt import make_recipe, run_layers, save_recipe, sha1
+from . import platform
 from .formats import detect
 
 VERSION = 1
@@ -60,7 +61,7 @@ def zones_for(rom, data):
     """[(name, lo, hi)] byte ranges worth one-byte edits, from the cart's own map when we built it."""
     rom, fmt, n = Path(rom), detect(data), len(data)
     side = rom.with_name(rom.name + ".map.json")
-    meta = json.loads(side.read_text()) if side.exists() else {}
+    meta = json.loads(side.read_text(encoding="utf-8")) if side.exists() else {}
     out = []
     if fmt.name in ("ines", "nes2"):
         imgs = meta.get("images") or []
@@ -271,7 +272,7 @@ def pick_distinct(scored, top):
 
 # ------------------------------------------------------------------ output
 def _font(size):
-    for f in ("/System/Library/Fonts/Menlo.ttc", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"):
+    for f in platform.mono_fonts():
         try:
             return ImageFont.truetype(f, size)
         except OSError:
@@ -318,7 +319,7 @@ code{font-size:11px;color:#9cf}</style>
 <h1>One byte wonders: %s</h1><p>%d single-byte / single-bit edits tried, %d kept (seed %d). Clean ROM first.</p>
 <figure><img src="clean.png" alt="clean"><figcaption><b>clean ROM</b></figcaption></figure>
 %s""" % (html.escape(rom_name), html.escape(rom_name), meta["tried"], len(finds), meta["seed"], "\n".join(rows))
-    (Path(out) / "gallery.html").write_text(page)
+    (Path(out) / "gallery.html").write_text(page, encoding="utf-8")
 
 
 def onebyte(rom, out, top=24, seed=1, budget=160, jobs=None, gallery=False, log=lambda m: None):
@@ -386,7 +387,7 @@ def onebyte(rom, out, top=24, seed=1, budget=160, jobs=None, gallery=False, log=
             "tried": len(edits), "usable": len(scored), "kept": len(finds), "rejected": rejected,
             "finds": [{k: f[k] for k in ("rank", "name", "score", "edit", "output_sha1")} for f in finds],
             "tries": tried}
-    (out / "onebyte.json").write_text(json.dumps(meta, indent=1))
+    (out / "onebyte.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     if gallery:
         write_gallery(out, rom.name, finds, meta)
     return meta

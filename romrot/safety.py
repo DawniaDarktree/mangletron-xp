@@ -13,6 +13,7 @@ state that `kill -9` and Force Quit cannot clear, and the window hangs around un
 4. `supervise()` - `romrot bench` runs the real Workbench as a child; if the child dies of one of the above, the
    crash is logged (Logs/crashes.log), a notification says so, and the same ROM is reopened clean.
 """
+from . import platform
 import ctypes
 import json
 import os
@@ -116,7 +117,7 @@ class Journal:
                     "preset": bench.preset_name, "when": time.strftime("%Y-%m-%d %H:%M:%S"),
                     "settings": {k: v for k, v in lv.s.items() if isinstance(v, (int, float, str, bool, type(None)))}}
             tmp = self.path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(data))
+            tmp.write_text(json.dumps(data), encoding="utf-8")
             os.replace(tmp, self.path)
         except Exception:
             pass
@@ -130,7 +131,7 @@ class Journal:
 
 def read_journal():
     try:
-        return json.loads(journal_path().read_text())
+        return json.loads(journal_path().read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
 
@@ -138,8 +139,7 @@ def read_journal():
 # ------------------------------------------------------------------ 4. supervisor
 def notify(msg):
     try:
-        subprocess.run(["osascript", "-e", 'display notification "%s" with title "Mangletron XP"' % msg.replace('"', "'")],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
+        platform.notify(msg)
     except Exception:
         pass
 

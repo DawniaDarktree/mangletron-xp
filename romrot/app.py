@@ -136,7 +136,7 @@ def main(argv=None):
         if argv[1:2] == ["_spawnd"]:
             from .spawn import serve
             return serve()
-        if argv[1:2] == ["_statecheck"]:  # test-load an edited savestate in this disposable process
+        if argv[1:2] == ["_statecheck"]: # test-load an edited savestate in this disposable process
             from .statemap import worker_main
             return worker_main(argv[2:])
         if len(argv) < 2 or argv[1] != "_mashgrab":

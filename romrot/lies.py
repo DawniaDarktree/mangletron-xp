@@ -11,7 +11,7 @@ from .formats import detect, _fix_gb, _fix_gba, _fix_md
 
 # Per-console field tables: name -> dict(about, choices, ignored)
 #   choices: list of (label, value) the lie may take (what `random` draws from, and what the sweep tries)
-#   ignored: text when the core is known to disregard the field (measured in ), else ""
+# ignored: text when the core is known to disregard the field (measured in), else ""
 
 
 def _nes_console(fmt):

@@ -1,6 +1,6 @@
 """`romrot mash-art`: 1-6 pictures -> ONE art cartridge -> corrupt it -> play to a settled frame -> keep that frame.
 
-Everything is seeded: the console (when `any`), the preset the look is
+Built for D.I.C.K.'s Breeding pen (Combine). Everything is seeded: the console (when `any`), the preset the look is
 borrowed from (biased to presets/FAVOURITES.txt), the picture that is on screen, where and how hard the cart is
 smashed, and the retry seeds. The working ROMs live in a TemporaryDirectory. One still comes out, 960x1200, with
 the pixels kept crisp (nearest-neighbour), plus OUT.recipe.json (a normal romrot recipe + a `mash_art` block)."""
@@ -234,7 +234,7 @@ def mash_art(pictures, out, seed=1, console="any", keep_rom=None, log=lambda m: 
         rpath = out.with_name(out.stem + ".recipe.json")
         save_recipe(rpath, rec)
         from .prov import stamp_recipe
-        stamp_recipe(rpath, rec, outputs=[out])  # the PNG carries its record too
+        stamp_recipe(rpath, rec, outputs=[out]) # the PNG carries its record too
         rec["mash_art"]["image_sha1"] = sha1(out.read_bytes())
         save_recipe(rpath, rec)
         if keep_rom:

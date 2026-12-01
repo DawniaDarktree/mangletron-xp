@@ -14,7 +14,7 @@ separate thing to corrupt (file offsets are in <out>.map.json under "regions"):
     faces     one 36-byte GPU packet per triangle: command+colour, three corner slots, texture coordinates.
               Damage = wrong colours, swapped corners, triangles that turn into other GPU commands.
     order     which triangle is drawn when (back to front), per frame. Damage = inside-out, missing skin.
-    texture   the picture, 256x256, 15-bit. Damage = classic pixel rot, but wrapped round the model.
+    texture the picture, 256x256, 15-bit. Damage = classic pixel rot, but wrapped round the model.
     pre       the two screen set-up lists (draw area, clear colour, which buffer shows). Damage = feedback trails.
     timing    how many screen refreshes each frame is held.
 
@@ -49,7 +49,7 @@ def load_obj(path):
     """Wavefront OBJ -> (verts (N,3) float, corner_uv list or None, faces [(a,b,c)], face_uv [(ta,tb,tc)] or None).
     Polygons are fan-triangulated; negative indices are honoured; everything else in the file is ignored."""
     vs, vts, faces, fuv = [], [], [], []
-    for line in Path(path).read_text(errors="replace").splitlines():
+    for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
         p = line.split()
         if not p:
             continue
@@ -412,7 +412,7 @@ def make_mesh(src=None, out="mesh.exe", texture=None, shape_name=None, frames=12
             "ram_offset_of_file_offset": "ram = file - 0x800 + 0x10000",
             "ram_regions": {n: [o - 0x800 + 0x10000, o - 0x800 + 0x10000 + ln] for n, (o, ln) in regions.items()},
             "regions": {n: {"offset": o, "length": ln, "unit": UNIT[n], "what": WHAT[n]} for n, (o, ln) in regions.items()}}
-    Path(str(out) + ".map.json").write_text(json.dumps(meta, indent=1) + "\n")
+    Path(str(out) + ".map.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     log("%s: %s, %d corners, %d triangles, %d frames (%s), %d KB" % (out, kind, len(v), len(f), frames, path, len(exe) // 1024))
     return meta
 

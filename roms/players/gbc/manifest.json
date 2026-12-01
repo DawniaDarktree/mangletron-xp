@@ -5,8 +5,8 @@
   "sha256": "d6e77617e3cf3ab50541ae6d2cf6e332788d96529ae1cd2926cbfbbdedbcfe43",
   "unpacked_size": 49152,
   "sources": {
-    "gbvideo.asm": "8b78bcb4bcd36a648dfda5618564d2e01b863a40cc3e8e1c10d9c79644ab84e7",
-    "tiles.asm": "293bc7efd142afb6b41ccd02aaf2c002ecbee70c9c06b23ebdcd3301d2ff2145"
+    "gbvideo.asm": "d6541683c0a312123dd842bd0aa11bc6fe516d1e2e379bf69ba726c4799b3a01",
+    "tiles.asm": "5d5b60d7479e325e621b17f18bf72dfae8dafa9d2a1a46669cb56cc303685e15"
   },
   "tools": {
     "rgbasm": "rgbasm v1.0.4",

@@ -113,7 +113,8 @@ STEPS = [
      "corners, camera, triangles, draw order, texture or lens with the usual controls.",
      ("ids", ["make"])),
     ("HARVEST",
-     "Keeps this moment as a piece: the recipe, a 4x still and a 10-second MP4. The button counts down while the "
+     "Keeps this moment as a piece: the recipe, a 4x still, a 10-second MP4 and the glitched cartridge itself "
+     "(cart.nes / .gb / .gbc / .gba) with its header checksums re-made, to copy to a flash cart or a hardware player. The button counts down while the "
      "clip records.", ("ids", ["harvest"])),
     ("STOCKPILE",
      "Opens the drawer of pieces you have harvested. Click a thumbnail to bring that piece back.",

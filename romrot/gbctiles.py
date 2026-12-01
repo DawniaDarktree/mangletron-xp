@@ -4,7 +4,7 @@ The gb-video cart stores every frame's tiles once each (no repeats), so a corrup
 one frame. This cart stores each picture the way GBC games draw backgrounds, in five separate structures:
   regs (16 B)        SCX, SCY, scroll drift X/Y per VBlank, palette-rotate speed, LCDC xor (map select / tile mode)
   palettes (64 B)    8 BG palettes x 4 15-bit colours
-  tile map (1 KB)    32x32 tile numbers (the 20x18 picture wraps, so scroll glitches show more of the art)
+  tile map (1 KB) 32x32 tile numbers (the 20x18 picture wraps, so scroll glitches show more of the art)
   attributes (1 KB)  32x32: palette, VRAM bank (set = the other picture's tiles), h/v flip
   tiles (4 KB)       up to 256 2bpp tiles, brightness-sorted and k-means-merged so they repeat like on a NES
 A corrupted map entry moves a tile, an attribute recolours / flips it or pulls a tile from the other picture, a
@@ -145,7 +145,7 @@ def make_tiles_rom(images, out, seconds=4.0, previews=None, limit=DEFAULT_TILES)
                 rom_bytes=len(rom), layout=dict(regs=REGS_AT, palette=PAL_AT, map=MAP_AT, attr=ATTR_AT, tiles=TILES_AT))
     from .hood import with_regions
     meta = with_regions(meta)
-    out.with_name(out.name + ".map.json").write_text(json.dumps(meta, indent=1))
+    out.with_name(out.name + ".map.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     if previews:
         pd = Path(previews)
         pd.mkdir(parents=True, exist_ok=True)

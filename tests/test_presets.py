@@ -19,7 +19,7 @@ def _playable(pr):
 
 class PresetLibraryTests(unittest.TestCase):
     def test_library_shape(self):
-        self.assertTrue(24 <= len(LIB) <= 70, len(LIB))  # +24 for md, psx, syn
+        self.assertTrue(24 <= len(LIB) <= 70, len(LIB)) # +24 for md, psx, syn
         slugs, names = set(), set()
         for path, pr in LIB:
             with self.subTest(preset=path.name):

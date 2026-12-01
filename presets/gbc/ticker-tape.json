@@ -48,6 +48,6 @@
   "score": 0.2314,
   "related": 0.389
  },
- "source": "first-pool #c129: pipe/bank0:150-4000 x2048",
+ "source": " first-pool #c129: pipe/bank0:150-4000 x2048",
  "why": "Static pipe on bank0 of the colour test ROM; loud but the face's position survives."
 }

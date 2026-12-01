@@ -47,6 +47,6 @@
   "score": 0.322,
   "related": 0.859
  },
- "source": "first-pool #c098: lerp/bank0:150-4000 x128",
+ "source": " first-pool #c098: lerp/bank0:150-4000 x128",
  "why": "Static lerp on bank0 points the map at the font tiles."
 }

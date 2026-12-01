@@ -6,8 +6,8 @@ Verified on this Mac (Apple Silicon, macOS 26, system Python 3.9.6, numpy 2.0.2,
 
 ```
 brew install cc65 rgbds ffmpeg     # NES + GB/GBC toolchains, video encoding
-brew install arm-none-eabi-gcc     # GBA
-pip3 install numpy pillow pytest pygame   # host + tests; pygame 2.6.1 (window)
+brew install arm-none-eabi-gcc # GBA
+pip3 install numpy pillow pytest pygame # host + tests; pygame 2.6.1 ( window)
 ```
 
 | Tool | Version | Licence | Used for |
@@ -19,23 +19,23 @@ pip3 install numpy pillow pytest pygame   # host + tests; pygame 2.6.1 (window)
 
 Build the hello ROMs: `make -C roms/hello` (NES, GB) and `python3 roms/hello/gba/build.py`.
 
-follow-up (2026-11-05): GBA art/video conversion now loads the two checked-in
+ follow-up (2026-11-05): GBA art/video conversion now loads the two checked-in
 players in `roms/players/gba/`; ARM GCC/binutils are needed only to rebuild/verify
 those assets with `python3 scripts/build_gba_players.py [--write]`, not to make a
 cart. Verified build tools: `arm-none-eabi-gcc (GCC) 16.2.0` and
 `GNU objcopy (GNU Binutils) 2.47.20260726`. No tools were installed this run.
 The manifest records the original freestanding, `-nostdlib` build flags and hashes.
-Use `TMPDIR=/tmp/mangletron-work` for unattended builds; intermediate
+Use `TMPDIR=/tmp/mangletron-build` for unattended builds; intermediate
 files are automatically removed. ffmpeg remains a runtime tool; the GBC follow-up below removes RGBDS from conversion.
 
-NES follow-up (2026-11-05): NES picture/slideshow conversion now loads
+ NES follow-up (2026-11-05): NES picture/slideshow conversion now loads
 `roms/players/nes/slideshow.bin.zlib` plus its manifest. Rebuild/verify with
 `python3 scripts/build_nes_players.py [--write]`; both installed tools report
 `V2.18 - N/A` (`ca65`, `ld65`). No tools were installed. All 89 variants and the
 manifest reproduce exactly with this toolchain. cc65 remains a development
 requirement and is still used by the separate graffiti/save-cart CLI builder.
 
-GBC follow-up (2026-11-05): GBC video/picture-drop/tile conversion now loads
+ GBC follow-up (2026-11-05): GBC video/picture-drop/tile conversion now loads
 `roms/players/gbc/players.bin.zlib` and its manifest. Rebuild/verify with
 `python3 scripts/build_gbc_players.py [--write]` in the existing Python/numpy
 environment; `rgbasm`, `rgblink` and `rgbfix` each report `v1.0.4`. All templates
@@ -185,3 +185,18 @@ Host quirks found: BlastEm prints on stdout from C (fd 1 is pointed at stderr wh
 Mega Drive cores expose 68000 RAM as host-order words; a Mega Drive changes picture size during start-up
 (`frames.conform`); pcsx_rearmed must load after SDL has started and segfaults on some random GP0 commands.
 
+
+## Windows dependencies (x64)
+
+`python3 scripts/fetch_windows_deps.py --dry-run` prints each resolved URL and HEAD-checks it; without the flag it downloads, verifies SHA-256 against `packaging/sources.json` (`windows` section), and unpacks into `windows-deps/` (gitignored). Nothing downloaded is committed. `--write` re-pins the hashes.
+
+| Part | Source | Licence |
+|---|---|---|
+| FCEUmm | libretro buildbot `windows/x86_64/latest` | GPL-2.0 |
+| SameBoy | libretro buildbot | Expat (MIT) |
+| mGBA | libretro buildbot | MPL-2.0 |
+| PCSX-ReARMed | libretro buildbot | GPL-2.0 |
+| BlastEm | libretro buildbot | GPL-3.0 |
+| ffmpeg.exe (n9.1-7-gb19b76de55) | BtbN FFmpeg-Builds, win64 **LGPL** build, tagged release | LGPL-2.1-or-later |
+
+Genesis Plus GX is never fetched (non-commercial licence). The buildbot's `latest` folder moves, so a core hash mismatch stops the fetch until the new build is checked and re-pinned. Whether these mingw cores need extra runtime DLLs is unverified (see `docs/WINDOWS-PORT.md`). Verified 2026-12-01 on macOS: all six URLs answer HTTP 200, all hashes match, archives unpack.

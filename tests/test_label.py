@@ -1,4 +1,4 @@
-"""CART LABEL MAKER."""
+""" CART LABEL MAKER."""
 import json
 import shutil
 from pathlib import Path

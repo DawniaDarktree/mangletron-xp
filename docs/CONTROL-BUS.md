@@ -53,7 +53,7 @@ A flaky-cartridge mode, separate from blasts (its own seeded RNG, so a session's
 While wiggling, `wiggle_domain` (`auto` = `vram`, else the NES `nametable`, else `chr`/`rom`) gets XOR garbage just
 before the core runs a frame, and the bytes are put back right after it (a byte the game rewrote during the frame keeps
 the game's value). Nothing persists, so when the wiggle stops the next frame is pixel-identical to a clean run
-(evidence: 9 runs, 0 changed pixels after release). Caveat: during a GBC boot logo the boot ROM reads VRAM back,
+( evidence: 9 runs, 0 changed pixels after release). Caveat: during a GBC boot logo the boot ROM reads VRAM back,
 so damage there can last until the boot ends.
 
 - Params: `wiggle_mode` (`dirty` = random 1-6 frame bursts while held, `sag` = damage piles up while held and snaps
@@ -92,7 +92,7 @@ and flickers frame to frame. Every roll is a pure function of (seed, pin, output
 
 ## Beat repeat
 
-Hold to loop the last moment, release to go live. Control names (stable, for the MIDI input ): trigger `stutter`
+Hold to loop the last moment, release to go live. Control names (stable, for the MIDI input): trigger `stutter`
 `on`/`off` (hold), params `stutter_len` (1-64 frames, free; the usual 2/4/8/16/32), `stutter_reverse`, `stutter_half`.
 Events: `stutter=on`, `stutter=off`, `stutter_len=8`, `stutter_reverse=1`. Keys in `romrot window`: hold **T**,
 **Shift+T** next length (2/4/8/16/32), **V** reverse, **G** half speed. Headless: `romrot live ... --events
@@ -112,7 +112,7 @@ turns that off) and only with `--audio` elsewhere, so older outputs stay byte-id
 
 Decision: the loop replays the last N *output frames* kept in a small history (64 frames), not a savestate
 reload. The game keeps running underneath (like a DAW beat repeat), so release lands where play would have been, and
-the ring's 15-frame snapshots are too coarse to loop 2 frames. Rewinds/slot loads end a stutter. Evidence: 
+the ring's 15-frame snapshots are too coarse to loop 2 frames. Rewinds/slot loads end a stutter. Evidence:
 6 s MP4 (live, 8-frame loop, reverse loop, live); two runs give the same frame hash. Tests: `tests/test_stutter.py`.
 
 ## Rewind ring and slots

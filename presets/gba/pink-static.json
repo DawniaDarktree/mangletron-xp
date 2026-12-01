@@ -47,6 +47,6 @@
   "score": 1.0,
   "related": 0.768
  },
- "source": "video-pool #c004: shift/frames:2100-27CD40 x131072",
+ "source": " video-pool #c004: shift/frames:2100-27CD40 x131072",
  "why": "Static shift over the video frames: per-pixel damage that keeps the clip's motion."
 }

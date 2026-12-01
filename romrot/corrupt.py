@@ -34,7 +34,7 @@ ENGINES = {
     "shift": "ours: a --length region is rotated by a random byte count",
     "tileflip": "ours: whole 8x8 2bpp tiles (16 B, aligned) are mirrored, flipped, bitplane-swapped or colour-inverted in their real layout (NES planar / Game Boy interleaved); --op hflip|vflip|planeswap|invert|any",
     "swap": "ours: two --length chunks trade places (transplant)",
-    "pointer_swizzle": "ours (part 3): a 2-byte little-endian value that already looks like a valid code/data "
+    "pointer_swizzle": "ours ( part 3): a 2-byte little-endian value that already looks like a valid code/data "
                         "pointer for this ROM's own address space is replaced by another value in that same range, "
                         "so pointer tables jump somewhere else real instead of nowhere "
                         "(NES PRG $8000-$FFFF; GB/GBC ROM $0000-$7FFF -- $8000+ is VRAM, not ROM; GBA ROM $08000000-$09FFFFFF)",
@@ -53,7 +53,7 @@ for _n, (_about, _fn, _src) in USER_ENGINES.items():
     if _n not in ENGINES:
         ENGINES[_n] = "yours: " + _about
 TILE_OPS = ("hflip", "vflip", "planeswap", "invert")
-UNIT_OPS = ("shuffle", "reverse", "rotate", "hold", "sort", "swap")  # 
+UNIT_OPS = ("shuffle", "reverse", "rotate", "hold", "sort", "swap") #
 _REV = bytes(int("{:08b}".format(i)[::-1], 2) for i in range(256))
 
 # part 3: valid pointer-value ranges per ROM format, verified against Pan Docs (gbdev.io: ROM $0000-$7FFF,
@@ -353,7 +353,7 @@ def apply_writes(buf, units, fmt, header_ok=False):
         buf[u["addr"]:u["addr"] + len(d)] = d
 
 
-MASKABLE = ("nightmare", "shift", "lerp", "swap")  # engines that take --stride/--offset/--bitmask
+MASKABLE = ("nightmare", "shift", "lerp", "swap") # engines that take --stride/--offset/--bitmask
 
 
 def _mask_write(buf, a, b, lo, stride, offset, bitmask):
@@ -490,7 +490,7 @@ def run_layers(data, layers):
     for L in layers:
         if L.get("on", True) is False:  # a switched-off blast layer (romrot mash toggle)
             continue
-        apply_writes(buf, L["units"], fmt, header_ok=bool(L.get("lie")))  # a header lie may write the header
+        apply_writes(buf, L["units"], fmt, header_ok=bool(L.get("lie"))) # a header lie may write the header
         if L["units"]:
             fmt.fix(buf)
     return buf
@@ -502,13 +502,13 @@ def recipe_path_for(out):
 
 
 def save_recipe(path, rec):
-    Path(path).write_text(json.dumps(rec, indent=1) + "\n")
-    from .prov import stamp_recipe  # every recipe gets <recipe>.provenance.json beside it
+    Path(path).write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
+    from .prov import stamp_recipe # every recipe gets <recipe>.provenance.json beside it
     stamp_recipe(path, rec)
 
 
 def load_recipe(path):
-    rec = json.loads(Path(path).read_text())
+    rec = json.loads(Path(path).read_text(encoding="utf-8"))
     if rec.get("romrot_recipe") != RECIPE_VERSION:
         raise ValueError("%s is not a romrot recipe" % path)
     return rec

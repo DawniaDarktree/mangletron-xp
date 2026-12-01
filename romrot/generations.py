@@ -147,7 +147,7 @@ def generations(source, out, steps=5, chain="nes,gbc,md,psx,gba", seed=1, sound=
         clean, hit, layers, aim, engine = mild(cart, gseed)
         recipe = make_recipe(cart, clean, layers, hit)
         recipe["rom"]["path"] = ""
-        (gdir / "recipe.json").write_text(json.dumps(recipe, indent=1) + "\n")
+        (gdir / "recipe.json").write_text(json.dumps(recipe, indent=1) + "\n", encoding="utf-8")
         frame = gdir / "frame.png"
         wav = gdir / "sound.wav" if sound else None
         play(cart, 120 if sound else FRAME_AT, frame, str(wav) if wav else None,
@@ -180,6 +180,6 @@ def generations(source, out, steps=5, chain="nes,gbc,md,psx,gba", seed=1, sound=
     meta = {"romrot_generations": 1, "source": src.name, "seed": seed, "chain": cons, "steps": steps, "sound": sound,
             "generations": gens, "strip": Path(res["strip"]).name, "gif": Path(res["gif"]).name,
             "mp4": Path(res["mp4"]).name}
-    (out / "generations.json").write_text(json.dumps(meta, indent=1) + "\n")
+    (out / "generations.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     prov.stamp(out / "generations.json", rec)
     return meta

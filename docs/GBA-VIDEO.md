@@ -20,11 +20,11 @@ The player (`romrot/gba/crt0.s`, `player.c`, `gba.ld`; 556 bytes) is compiled on
 
 ## Verified
 
-`tests/test_gbavideo.py` (8 tests): deterministic build, header/layout, encode/decode for both modes, corruption keeps the clip header, and the mgba libretro core shows every converted frame **pixel-exactly** (compared at 5 bits per channel), in order, for exactly N VBlanks, then loops: mode 4 at 15 fps, mode 5 at 15 fps, and mode 4 at 60 fps (fs dither + clip palette). On the 16 s clip (`_sources/rw6-clip.mp4`) all 239 frames matched in all three variants (`previews/rom-workshop//REPORT.txt`).
+`tests/test_gbavideo.py` (8 tests): deterministic build, header/layout, encode/decode for both modes, corruption keeps the clip header, and the mgba libretro core shows every converted frame **pixel-exactly** (compared at 5 bits per channel), in order, for exactly N VBlanks, then loops: mode 4 at 15 fps, mode 5 at 15 fps, and mode 4 at 60 fps (fs dither + clip palette). On a 16 s clip (`a sample clip`) all 239 frames matched in all three variants (`previews/REPORT.txt`).
 
 ## Corrupting it
 
-`formats.detect` recognises these ROMs by the `RVID` clip header (they have no Nintendo logo) and protects 0x0-0xBF plus the clip header 0x2000-0x20FF. Zones: `frames` (pixels + palettes), `player` (the code: expect freezes and crashes), `all`. Because frames are uncompressed, one byte = one pixel (mode 4) or half a pixel (mode 5); a hit in a mode 4 palette recolours a whole frame. Engines that move bytes between frames (`swap`, `shift`, `cluster`) are the strongest: pixels from one frame land under another frame's palette. Examples with recipes: `previews/rom-workshop//corrupt/`.
+`formats.detect` recognises these ROMs by the `RVID` clip header (they have no Nintendo logo) and protects 0x0-0xBF plus the clip header 0x2000-0x20FF. Zones: `frames` (pixels + palettes), `player` (the code: expect freezes and crashes), `all`. Because frames are uncompressed, one byte = one pixel (mode 4) or half a pixel (mode 5); a hit in a mode 4 palette recolours a whole frame. Engines that move bytes between frames (`swap`, `shift`, `cluster`) are the strongest: pixels from one frame land under another frame's palette. Examples with recipes: `previews/corrupt/`.
 
 ## Compared with the GBA Video paks (2004-2007)
 
@@ -38,4 +38,4 @@ The player (`romrot/gba/crt0.s`, `player.c`, `gba.ld`; 556 bytes) is compiled on
 
 Sources: the Wikipedia article and homebrew players cited in `docs/RESEARCH.md` section (c).
 
-Decision: uncompressed bitmaps first, because the point of this ROM is to be corrupted: an uncompressed byte hit stays a local pixel glitch you can aim with `map.json`, and frames can be played back pixel-exactly against the converter. A compressed stream (BIOS LZ77/RLE, or difference frames like CryZe's and CompuMaxx's players) would hold several times more video and glitch differently: one hit smears until the next keyframe. Revisit as a `--codec lz77` option if she wants longer clips or that smear look.
+Decision: uncompressed bitmaps first, because the point of this ROM is to be corrupted: an uncompressed byte hit stays a local pixel glitch you can aim with `map.json`, and frames can be played back pixel-exactly against the converter. A compressed stream (BIOS LZ77/RLE, or difference frames like CryZe's and CompuMaxx's players) would hold several times more video and glitch differently: one hit smears until the next keyframe. Revisit as a `--codec lz77` option if longer clips are wanted or that smear look.
